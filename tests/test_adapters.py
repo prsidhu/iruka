@@ -59,6 +59,21 @@ class LangExtract(unittest.TestCase):
         self.assertIsNone(from_langextract([doc()], name="none")[0][0]["facts"][0]["name"])
         self.assertIsNone(from_langextract([doc()], name="attr:absent")[0][0]["facts"][0]["name"])
 
+    def test_a_list_valued_attribute_is_a_name_only_when_it_holds_one_item(self):
+        def with_attrs(**attrs):
+            return [doc(extractions=[dict(doc()["extractions"][0], attributes=attrs)])]
+
+        fact = from_langextract(with_attrs(generic=["warfarin"], status=["active"]), name="attr:generic",
+                                intent_attr="status")[0][0]["facts"][0]
+        self.assertEqual((fact["name"], fact["intent"]), ("warfarin", "active"))
+        with self.assertRaises(ConfigError):
+            from_langextract(with_attrs(generic=["warfarin", "coumadin"]), name="attr:generic")
+        with self.assertRaises(ConfigError):
+            from_langextract(with_attrs(status=["active", "planned"]), intent_attr="status")
+        # a list is fine where a list is meant
+        fact = from_langextract(with_attrs(teeth=["36", "37"]))[0][0]["facts"][0]
+        self.assertEqual(fact["attributes"], {"teeth": ["36", "37"]})
+
     def test_gold_role_keeps_the_text_and_pred_drops_it(self):
         self.assertEqual(from_langextract([doc()], role="gold")[0][0]["text"], "Takes Coumadin daily.")
         self.assertNotIn("text", from_langextract([doc()])[0][0])

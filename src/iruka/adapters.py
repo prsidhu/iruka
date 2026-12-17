@@ -39,6 +39,16 @@ def _offsets(ext, where):
     return [[start, end]]
 
 
+def _one_text(value, key, where):
+    """An attribute used as a name or an intent must be one piece of text. LangExtract allows lists."""
+    if isinstance(value, list) and len(value) == 1:
+        value = value[0]
+    if value is None or isinstance(value, str):
+        return value
+    raise ConfigError("%s: attribute %r is not a single piece of text, so it cannot be a name or an intent"
+                      % (where, key))
+
+
 def from_langextract(records, role="pred", name=NAME_FROM_TEXT, intent_attr=None, concept_attr=None,
                      type_map=None):
     """LangExtract documents -> (Iruka records, counts).
@@ -97,9 +107,9 @@ def from_langextract(records, role="pred", name=NAME_FROM_TEXT, intent_attr=None
             elif source == NAME_NONE:
                 fact["name"] = None
             else:
-                fact["name"] = attrs.pop(name_key, None)
+                fact["name"] = _one_text(attrs.pop(name_key, None), name_key, at)
             if intent_attr:
-                fact["intent"] = attrs.pop(intent_attr, None)
+                fact["intent"] = _one_text(attrs.pop(intent_attr, None), intent_attr, at)
             if concept_attr:
                 ids = attrs.pop(concept_attr, None)
                 if ids is not None:
