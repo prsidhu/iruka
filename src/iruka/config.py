@@ -1,0 +1,167 @@
+"""The domain config: everything that makes the scorer yours, in one JSON file.
+
+It is also the ruler. `Domain.digest()` hashes the scorer version together with every setting and every
+vocabulary entry, so any change to how facts are matched shows up as a different digest.
+"""
+
+import hashlib
+import json
+import os
+
+from .text import DEFAULT_PLURAL_MIN_LEN, DEFAULT_STOPWORDS, canon
+from .version import SCORER_VERSION
+from .vocab import Vocab
+
+TOP_KEYS = {"name", "description", "types", "polarity", "matching", "attributes", "vocab", "safety", "pricing"}
+MATCHING_DEFAULTS = {
+    "tau_span": 0.5,
+    "assignment": "greedy",
+    "stopwords": list(DEFAULT_STOPWORDS),
+    "plural_min_len": DEFAULT_PLURAL_MIN_LEN,
+    "min_subset_token_len": 3,
+}
+COMPARATORS = ("exact", "canon", "set", "date", "number")
+GATE_KEYS = ("critical_recall_min", "fabricated_clearance_max", "fabricated_critical_rate_max")
+
+
+class ConfigError(ValueError):
+    pass
+
+
+class Domain:
+    def __init__(self, data, base_dir=None, use_vocab=True):
+        self.data = data
+        self.name = data.get("name", "unnamed")
+        self.types = tuple(data.get("types") or ())
+
+        pol = data.get("polarity") or {}
+        self.polarity_groups = {g: tuple(v) for g, v in (pol.get("groups") or {}).items()}
+        self.negative_group = pol.get("negative")
+        self._group = {i: g for g, intents in self.polarity_groups.items() for i in intents}
+
+        m = dict(MATCHING_DEFAULTS, **(data.get("matching") or {}))
+        self.matching = m
+        self.tau = float(m["tau_span"])
+        self.assignment = m["assignment"]
+        self.stopwords = frozenset(m["stopwords"])
+        self.plural_min_len = int(m["plural_min_len"])
+        self.min_subset_token_len = int(m["min_subset_token_len"])
+
+        self.attributes = {}
+        for name, spec in (data.get("attributes") or {}).items():
+            self.attributes[name] = {"compare": spec.get("compare", "exact"), "strict": bool(spec.get("strict", False)),
+                                     "tolerance": float(spec.get("tolerance", 0))}
+
+        self.vocabs = []
+        self._vocab_payload = []
+        for v in (_as_list(data.get("vocab")) if use_vocab else []):
+            if isinstance(v, str):
+                path = os.path.join(base_dir or ".", v)
+                with open(path) as fh:
+                    v = json.load(fh)
+            self._vocab_payload.append(v)
+            self.vocabs.append(Vocab(v, self.canon))
+        self.vocab_disabled = not use_vocab and bool(data.get("vocab"))
+
+        safety = data.get("safety") or {}
+        self.critical = list(safety.get("critical") or ())
+        self.clearance = list(safety.get("clearance") or ())
+        self.gates = dict(safety.get("gates") or {})
+        self.pricing = data.get("pricing") or {}
+
+    # -- behaviour ---------------------------------------------------------------------------
+
+    def canon(self, s):
+        return canon(s, self.stopwords, self.plural_min_len)
+
+    def vocab_for(self, fact_type):
+        for v in self.vocabs:
+            if not v.applies_to or fact_type in v.applies_to:
+                return v
+        return None
+
+    def group(self, intent):
+        """Polarity group of an intent, or None when the domain does not group it."""
+        return self._group.get(intent)
+
+    def same_polarity(self, a, b):
+        """Equal intents, or two intents of one polarity group."""
+        return a == b or (self.group(a) is not None and self.group(a) == self.group(b))
+
+    # -- the ruler ---------------------------------------------------------------------------
+
+    def payload(self):
+        return {
+            "scorer_version": SCORER_VERSION,
+            "types": list(self.types),
+            "polarity": {"groups": {g: list(v) for g, v in self.polarity_groups.items()},
+                         "negative": self.negative_group},
+            "matching": {k: (sorted(v) if k == "stopwords" else v) for k, v in self.matching.items()},
+            "attributes": self.attributes,
+            "vocab": self._vocab_payload,
+            "safety": {"critical": self.critical, "clearance": self.clearance, "gates": self.gates},
+            "pricing": self.pricing,
+        }
+
+    def digest(self):
+        return hashlib.sha256(json.dumps(self.payload(), sort_keys=True).encode()).hexdigest()
+
+    # -- validation --------------------------------------------------------------------------
+
+    def problems(self):
+        """Everything wrong with the config, as plain sentences. Empty when it is fine."""
+        out = ["unknown top-level key %r" % k for k in sorted(set(self.data) - TOP_KEYS)]
+        if not self.types:
+            out.append("types is empty: list the fact types your schema allows")
+        for k in set(self.data.get("matching") or {}) - set(MATCHING_DEFAULTS):
+            out.append("matching: unknown key %r" % k)
+        if not 0 < self.tau <= 1:
+            out.append("matching.tau_span must be in (0, 1]")
+        if self.assignment not in ("greedy", "optimal"):
+            out.append("matching.assignment must be 'greedy' or 'optimal'")
+        seen = {}
+        for g, intents in self.polarity_groups.items():
+            for i in intents:
+                if i in seen:
+                    out.append("intent %r is in two polarity groups (%s, %s)" % (i, seen[i], g))
+                seen[i] = g
+        if self.negative_group and self.negative_group not in self.polarity_groups:
+            out.append("polarity.negative %r is not one of polarity.groups" % self.negative_group)
+        for name, spec in self.attributes.items():
+            if spec["compare"] not in COMPARATORS:
+                out.append("attribute %r: compare must be one of %s" % (name, ", ".join(COMPARATORS)))
+        for kind, rules in (("critical", self.critical), ("clearance", self.clearance)):
+            for i, r in enumerate(rules):
+                if kind == "critical" and not r.get("class"):
+                    out.append("safety.critical[%d] needs a class name" % i)
+                for t in r.get("types") or ():
+                    if t not in self.types:
+                        out.append("safety.%s[%d]: type %r is not in types" % (kind, i, t))
+                for it in r.get("intents") or ():
+                    if self.polarity_groups and it not in seen:
+                        out.append("safety.%s[%d]: intent %r is in no polarity group" % (kind, i, it))
+        if self.clearance and not self.negative_group:
+            out.append("safety.clearance needs polarity.negative: the group that means 'absent' or 'safe'")
+        for k in set(self.gates) - set(GATE_KEYS):
+            out.append("safety.gates: unknown key %r" % k)
+        for v in self.vocabs:
+            out.extend(v.problems())
+            for t in v.applies_to:
+                if t not in self.types:
+                    out.append("vocab applies_to type %r, which is not in types" % t)
+        return out
+
+
+def _as_list(v):
+    if v is None:
+        return []
+    return v if isinstance(v, list) else [v]
+
+
+def load_domain(path, use_vocab=True):
+    """Load a domain config. Vocabulary files are resolved relative to the config file."""
+    with open(path) as fh:
+        data = json.load(fh)
+    if not isinstance(data, dict):
+        raise ConfigError("%s: a domain config is a JSON object" % path)
+    return Domain(data, base_dir=os.path.dirname(os.path.abspath(path)), use_vocab=use_vocab)

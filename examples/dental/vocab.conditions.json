@@ -1,0 +1,10 @@
+{
+  "version": "demo-1",
+  "description": "Synthetic demo vocabulary for chart shorthand.",
+  "applies_to": ["condition"],
+  "entries": [
+    {"canonical": "atrial fibrillation", "aliases": ["afib", "a fib"]},
+    {"canonical": "hypertension", "aliases": ["htn", "high blood pressure"]},
+    {"canonical": "type 2 diabetes", "aliases": ["t2dm", "type ii diabetes"]}
+  ]
+}

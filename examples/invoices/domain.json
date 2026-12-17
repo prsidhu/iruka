@@ -1,0 +1,21 @@
+{
+  "name": "synthetic-invoices",
+  "description": "A second domain, to show nothing in the scorer is clinical. No intents, no safety block.",
+  "types": ["vendor", "total", "due_date", "line_item"],
+  "attributes": {
+    "amount": {"compare": "number", "strict": true, "tolerance": 0.005},
+    "date": {"compare": "date", "strict": true},
+    "currency": {"compare": "canon", "strict": false}
+  },
+  "vocab": [
+    {
+      "version": "demo-1",
+      "applies_to": ["vendor"],
+      "entries": [
+        {"canonical": "northwind traders", "aliases": ["northwind", "northwind traders ltd", "nw traders"]},
+        {"canonical": "acme corporation", "aliases": ["acme", "acme corp"]}
+      ],
+      "drop_words": ["inc", "ltd", "llc"]
+    }
+  ]
+}

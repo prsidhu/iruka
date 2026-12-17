@@ -1,0 +1,10 @@
+{
+  "gold_sha256": "b7089a6657dbea3943372818fff4b96aa8ede57d25592b2d79a1016b5005407f",
+  "ruler_digest": "c28b9e765fb8d2e5e9b3014b2bb5f9f381d47a2b20889a629b91441d4a6dcf66",
+  "scorer_version": "1.0.0",
+  "domain": "synthetic-dental",
+  "gold_documents": 10,
+  "gold_facts": 54,
+  "frozen_on": "2026-12-16",
+  "note": "demo gold v1"
+}

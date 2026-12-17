@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.DS_Store
+
+# Run outputs. Scorecards are text-free, but detail files and review sheets hold your data.
+out/
+*.detail.jsonl
+review-sheet.csv
+review-key.json

@@ -1,0 +1,33 @@
+{
+  "version": "demo-1",
+  "description": "Synthetic demo vocabulary: a few public brand/generic pairs. Not a clinical reference.",
+  "applies_to": ["medication", "allergy"],
+  "entries": [
+    {"canonical": "warfarin", "aliases": ["coumadin", "jantoven"], "category": "anticoagulant", "tags": ["high_risk"]},
+    {"canonical": "apixaban", "aliases": ["eliquis"], "category": "anticoagulant", "tags": ["high_risk"]},
+    {"canonical": "rivaroxaban", "aliases": ["xarelto"], "category": "anticoagulant", "tags": ["high_risk"]},
+    {"canonical": "clopidogrel", "aliases": ["plavix"], "category": "antiplatelet", "tags": ["high_risk"]},
+    {"canonical": "alendronate", "aliases": ["fosamax"], "category": "antiresorptive", "tags": ["high_risk"]},
+    {"canonical": "denosumab", "aliases": ["prolia", "xgeva"], "category": "antiresorptive", "tags": ["high_risk"]},
+    {"canonical": "aspirin", "aliases": ["asa", "acetylsalicylic acid"]},
+    {"canonical": "salbutamol", "aliases": ["albuterol", "ventolin"]},
+    {"canonical": "sulfonamide", "aliases": ["sulfa", "sulfa drug"]},
+    {"canonical": "penicillin", "aliases": ["pcn"]},
+    {"canonical": "amoxicillin", "aliases": ["amoxil"]},
+    {"canonical": "ibuprofen", "aliases": ["advil", "motrin"]},
+    {"canonical": "epinephrine", "aliases": ["adrenaline"]},
+    {"canonical": "metformin", "aliases": ["glucophage"]},
+    {"canonical": "levothyroxine", "aliases": ["synthroid"]},
+    {"canonical": "atorvastatin", "aliases": ["lipitor"]},
+    {"canonical": "paroxetine", "aliases": ["paxil"]},
+    {"canonical": "latex", "aliases": ["natural rubber latex"]}
+  ],
+  "categories": {
+    "anticoagulant": ["blood thinner"],
+    "antiplatelet": ["anti platelet"],
+    "antiresorptive": ["bone drug"]
+  },
+  "ambiguous": ["ms", "mtx"],
+  "look_alikes": [["plavix", "paxil"], ["metformin", "metronidazole"]],
+  "drop_words": ["allergy", "allergic", "to", "hcl", "hydrochloride"]
+}

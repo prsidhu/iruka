@@ -1,0 +1,41 @@
+{
+  "name": "synthetic-dental",
+  "description": "Worked demo on invented clinical notes. Swap the types, intents and vocabulary for your own domain.",
+  "types": ["medication", "allergy", "condition", "procedure", "finding"],
+  "polarity": {
+    "groups": {
+      "POS": ["active", "historical", "planned", "completed"],
+      "NEG": ["negated", "declined"],
+      "CONTRA": ["contraindicated"]
+    },
+    "negative": "NEG"
+  },
+  "matching": {"tau_span": 0.5, "assignment": "greedy"},
+  "attributes": {
+    "tooth": {"compare": "set", "strict": true},
+    "date": {"compare": "date", "strict": false}
+  },
+  "vocab": ["vocab.drugs.json", "vocab.conditions.json"],
+  "safety": {
+    "critical": [
+      {"class": "contraindicated", "intents": ["contraindicated"]},
+      {"class": "allergy", "types": ["allergy"], "intents": ["active", "historical"]},
+      {"class": "high_risk_medication", "types": ["medication"], "intents": ["active", "planned"], "tags": ["high_risk"]}
+    ],
+    "clearance": [
+      {"types": ["allergy"]},
+      {"types": ["medication"], "tags": ["high_risk"]}
+    ],
+    "gates": {
+      "critical_recall_min": 0.98,
+      "fabricated_clearance_max": 0,
+      "fabricated_critical_rate_max": 0.05
+    }
+  },
+  "pricing": {
+    "as_of": "2026-01-01",
+    "models": {
+      "hosted-large": {"in": 3.0, "out": 15.0, "cache_read": 0.3, "cache_write": 3.75}
+    }
+  }
+}
