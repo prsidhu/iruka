@@ -1,0 +1,3920 @@
+{
+ "applies_to": [
+  "disease"
+ ],
+ "entries": [
+  {
+   "aliases": [
+    "mesenchymal tumors"
+   ],
+   "canonical": "malignant mesenchymal tumors"
+  },
+  {
+   "aliases": [
+    "vacuolar degeneration"
+   ],
+   "canonical": "vacuolar degeneration of myocardial cells"
+  },
+  {
+   "aliases": [
+    "idiopathic generalized epilepsies",
+    "ige"
+   ],
+   "canonical": "idiopathic epilepsy"
+  },
+  {
+   "aliases": [
+    "esophageal squamous cell carcinoma"
+   ],
+   "canonical": "squamous cell esophageal carcinoma"
+  },
+  {
+   "aliases": [
+    "acute tubulo-interstitial nephritis"
+   ],
+   "canonical": "atin"
+  },
+  {
+   "aliases": [
+    "congenital anomalies"
+   ],
+   "canonical": "congenital abnormalities"
+  },
+  {
+   "aliases": [
+    "malformations",
+    "developmental anomalies"
+   ],
+   "canonical": "birth defects"
+  },
+  {
+   "aliases": [
+    "acidosis"
+   ],
+   "canonical": "metabolic acidosis"
+  },
+  {
+   "aliases": [
+    "acquired immunodeficiency syndrome"
+   ],
+   "canonical": "aids"
+  },
+  {
+   "aliases": [
+    "acromegaly"
+   ],
+   "canonical": "acromegalic"
+  },
+  {
+   "aliases": [
+    "adenocarcinoma"
+   ],
+   "canonical": "prostatic adenocarcinoma"
+  },
+  {
+   "aliases": [
+    "adenovirus infection"
+   ],
+   "canonical": "adenovirus disease"
+  },
+  {
+   "aliases": [
+    "granulocytopenia"
+   ],
+   "canonical": "agranulocytosis"
+  },
+  {
+   "aliases": [
+    "airway obstruction"
+   ],
+   "canonical": "upper-airway obstruction"
+  },
+  {
+   "aliases": [
+    "alcohol abuse"
+   ],
+   "canonical": "alcohol dependence"
+  },
+  {
+   "aliases": [
+    "alkalosis"
+   ],
+   "canonical": "metabolic alkalosis"
+  },
+  {
+   "aliases": [
+    "alzheimer"
+   ],
+   "canonical": "alzheimer's disease"
+  },
+  {
+   "aliases": [
+    "amnesic",
+    "inability to repeat words",
+    "amnestic syndrome"
+   ],
+   "canonical": "amnesia"
+  },
+  {
+   "aliases": [
+    "anaemia",
+    "anemic"
+   ],
+   "canonical": "anemia"
+  },
+  {
+   "aliases": [
+    "aplastic anaemia"
+   ],
+   "canonical": "aplastic anemia"
+  },
+  {
+   "aliases": [
+    "riha",
+    "maha",
+    "microangiopathic hemolytic anemia",
+    "haemolytic anaemia"
+   ],
+   "canonical": "hemolytic anemia"
+  },
+  {
+   "aliases": [
+    "angina pectoris",
+    "anginal",
+    "anginal attacks"
+   ],
+   "canonical": "angina"
+  },
+  {
+   "aliases": [
+    "coronary spastic angina",
+    "prinzmetal's angina"
+   ],
+   "canonical": "variant angina"
+  },
+  {
+   "aliases": [
+    "angio-oedema",
+    "angioneurotic edema",
+    "quincke's disease"
+   ],
+   "canonical": "angioedema"
+  },
+  {
+   "aliases": [
+    "reduction of food intake"
+   ],
+   "canonical": "anorexia"
+  },
+  {
+   "aliases": [
+    "olfactory disorder"
+   ],
+   "canonical": "dysosmia"
+  },
+  {
+   "aliases": [
+    "hypoxaemia",
+    "hypoxemia",
+    "hypoxic"
+   ],
+   "canonical": "hypoxia"
+  },
+  {
+   "aliases": [
+    "antisocial personality",
+    "antisocial disorder"
+   ],
+   "canonical": "antisocial personality disorder"
+  },
+  {
+   "aliases": [
+    "psychological disturbance",
+    "anxiety disorders",
+    "anxious behaviour",
+    "anxiety neurosis"
+   ],
+   "canonical": "anxiety"
+  },
+  {
+   "aliases": [
+    "aortic insufficiency"
+   ],
+   "canonical": "aortic regurgitation"
+  },
+  {
+   "aliases": [
+    "apnoea",
+    "neonatal apnea",
+    "desaturation"
+   ],
+   "canonical": "apnea"
+  },
+  {
+   "aliases": [
+    "decreased appetite",
+    "loss of appetite"
+   ],
+   "canonical": "eating disorders"
+  },
+  {
+   "aliases": [
+    "ventricular arrhythmias",
+    "cardiac arrhythmias",
+    "dysrhythmias",
+    "arrhythmic",
+    "accelerated junctional rhythms",
+    "cardiac dysrhythmias",
+    "cardiovascular arrhythmias",
+    "ventricular dysrhythmias",
+    "adrenaline arrhythmia",
+    "irregular heart beat",
+    "irregular heartbeat"
+   ],
+   "canonical": "arrhythmia"
+  },
+  {
+   "aliases": [
+    "alternating rhythm"
+   ],
+   "canonical": "alternating sinus rhythm"
+  },
+  {
+   "aliases": [
+    "occlusion of the left internal carotid artery",
+    "arterial occlusion"
+   ],
+   "canonical": "aortic occlusion"
+  },
+  {
+   "aliases": [
+    "asthmatic",
+    "bronchial asthma"
+   ],
+   "canonical": "asthma"
+  },
+  {
+   "aliases": [
+    "incoordination",
+    "ataxic movements",
+    "clumsiness"
+   ],
+   "canonical": "ataxia"
+  },
+  {
+   "aliases": [
+    "fibrillation"
+   ],
+   "canonical": "atrial fibrillation"
+  },
+  {
+   "aliases": [
+    "afl"
+   ],
+   "canonical": "atrial flutter"
+  },
+  {
+   "aliases": [
+    "adhd",
+    "attention deficit disorder"
+   ],
+   "canonical": "attention-deficit/hyperactivity disorder"
+  },
+  {
+   "aliases": [
+    "impaired auditory location discrimination",
+    "impairment in auditory discrimination",
+    "deficits in auditory discrimination"
+   ],
+   "canonical": "impairment in auditory location discrimination"
+  },
+  {
+   "aliases": [
+    "autistic disorder"
+   ],
+   "canonical": "autism"
+  },
+  {
+   "aliases": [
+    "autoimmunity"
+   ],
+   "canonical": "autoimmune diseases"
+  },
+  {
+   "aliases": [
+    "leg and/or back pain",
+    "leg and back pain"
+   ],
+   "canonical": "pain in the legs and/or back"
+  },
+  {
+   "aliases": [
+    "extrapyramidal symptoms",
+    "rabbit syndrome",
+    "extrapyramidal syndrome",
+    "axonal damage",
+    "extrapyramidal signs",
+    "extrapyramidal concomitant symptoms",
+    "decreased basal ganglia perfusion",
+    "neurotransmitter dysfunction",
+    "injury in the cortex",
+    "axonal injury"
+   ],
+   "canonical": "eps"
+  },
+  {
+   "aliases": [
+    "irritability",
+    "aggression",
+    "aggressiveness",
+    "neuropsychiatric-like behaviors",
+    "psychiatric disorders",
+    "mental disorders",
+    "neuropsychiatric symptoms",
+    "behavioral abnormalities",
+    "a reduced locomotor activity",
+    "neuropsychiatric disorders",
+    "behavioral impairment",
+    "repetitive behaviors",
+    "violent behavior",
+    "hallucinosis",
+    "psychopaths"
+   ],
+   "canonical": "psychiatric"
+  },
+  {
+   "aliases": [
+    "vanishing bile duct",
+    "bile duct destruction"
+   ],
+   "canonical": "vanishing bile duct syndrome"
+  },
+  {
+   "aliases": [
+    "biliary pseudolithiasis"
+   ],
+   "canonical": "pseudolithiasis"
+  },
+  {
+   "aliases": [
+    "manic",
+    "bipolar disorder",
+    "bipolar",
+    "bipolar mania",
+    "hypomania",
+    "antibiomania",
+    "bipolar ii",
+    "hypomanic",
+    "bipolar depression",
+    "bipolar i disorder",
+    "dsm-iv bipolar i",
+    "manic depression",
+    "bipolar i"
+   ],
+   "canonical": "mania"
+  },
+  {
+   "aliases": [
+    "bladder irritation",
+    "urinary bladder retention",
+    "lesions of the urinary bladder",
+    "urinary abnormalities",
+    "bladder dysfunction",
+    "bladder damage"
+   ],
+   "canonical": "urothelial toxicity"
+  },
+  {
+   "aliases": [
+    "bladder tumors",
+    "bladder carcinomas",
+    "carcinomas of the urinary bladder",
+    "urinary bladder cancer",
+    "bladder tumours"
+   ],
+   "canonical": "bladder cancer"
+  },
+  {
+   "aliases": [
+    "blind"
+   ],
+   "canonical": "blindness"
+  },
+  {
+   "aliases": [
+    "blood coagulation"
+   ],
+   "canonical": "coagulopathy"
+  },
+  {
+   "aliases": [
+    "a falling platelet count"
+   ],
+   "canonical": "platelet aggregation"
+  },
+  {
+   "aliases": [
+    "low bone turnover",
+    "suppression of bone turnover",
+    "osteopenia"
+   ],
+   "canonical": "adynamic bone disease"
+  },
+  {
+   "aliases": [
+    "bone marrow suppression",
+    "hypocellular marrow",
+    "bone marrow depression",
+    "bone marrow hypoplasia",
+    "bone marrow toxicity",
+    "bone marrow necrosis",
+    "hyperplastic marrow",
+    "marrow suppression",
+    "marrow toxicity",
+    "myelotoxicity"
+   ],
+   "canonical": "myelosuppression"
+  },
+  {
+   "aliases": [
+    "bradyarrhythmia",
+    "bradydysrhythmias",
+    "bradycardiac",
+    "bradycardic"
+   ],
+   "canonical": "bradycardia"
+  },
+  {
+   "aliases": [
+    "deficit in fear recognition"
+   ],
+   "canonical": "impaired fear recognition"
+  },
+  {
+   "aliases": [
+    "inferior colliculus lesions",
+    "myeloencephalopathy",
+    "structural damage to the frontal lobe",
+    "cortical laminar necrosis",
+    "structural lesions of the brain",
+    "cerebral abnormalities",
+    "frontal lobe syndrome",
+    "callosal lesion",
+    "cerebral damage",
+    "cerebral lesions",
+    "encephalopathic",
+    "injury to the brain"
+   ],
+   "canonical": "encephalopathy"
+  },
+  {
+   "aliases": [
+    "brain edema",
+    "vasogenic edema",
+    "cytotoxic oedema within cerebral white matter",
+    "white matter edema"
+   ],
+   "canonical": "cerebral edema"
+  },
+  {
+   "aliases": [
+    "brain injury",
+    "ischemic brain injury",
+    "hippocampal injury",
+    "abnormalities in the cortex, hippocampus, white matter, and ventricles",
+    "damage of substantia nigra pars reticulata",
+    "structural deficits in the human brain",
+    "cerebral ischemic injury",
+    "traumatic brain injury",
+    "damage of neuronal cells",
+    "hippocampal damage",
+    "brain trauma",
+    "lesioned snr",
+    "damage of snr"
+   ],
+   "canonical": "brain damage"
+  },
+  {
+   "aliases": [
+    "brain tumour"
+   ],
+   "canonical": "brain tumors"
+  },
+  {
+   "aliases": [
+    "breast carcinoma",
+    "mbc",
+    "carcinoma of the breast",
+    "breast tumors"
+   ],
+   "canonical": "breast cancer"
+  },
+  {
+   "aliases": [
+    "bronchopneumonia"
+   ],
+   "canonical": "hemorrhagic bronchopneumonia"
+  },
+  {
+   "aliases": [
+    "right bundle branch block",
+    "bundle branch block"
+   ],
+   "canonical": "left bundle branch block"
+  },
+  {
+   "aliases": [
+    "burkitt lymphoma"
+   ],
+   "canonical": "burkitt-type malignant lymphoma"
+  },
+  {
+   "aliases": [
+    "oral candidiasis"
+   ],
+   "canonical": "thrush"
+  },
+  {
+   "aliases": [
+    "undifferentiated carcinoma"
+   ],
+   "canonical": "carcinoma"
+  },
+  {
+   "aliases": [
+    "non-small cell lung cancer",
+    "nonsmall cell lung carcinoma"
+   ],
+   "canonical": "nsclc"
+  },
+  {
+   "aliases": [
+    "renal carcinomas",
+    "renal cell carsinom",
+    "renal cell cancer"
+   ],
+   "canonical": "renal cell carcinoma"
+  },
+  {
+   "aliases": [
+    "squamous carcinoma"
+   ],
+   "canonical": "squamous cell carcinoma"
+  },
+  {
+   "aliases": [
+    "decrease in cardiac output",
+    "decreased cardiac output"
+   ],
+   "canonical": "left ventricular end-diastolic volume falls"
+  },
+  {
+   "aliases": [
+    "idiopathic dilated cardiomyopathy",
+    "dcm",
+    "idiopathic cardiomyopathy",
+    "ventricular dilation",
+    "cardiac dilation"
+   ],
+   "canonical": "dilated cardiomyopathy"
+  },
+  {
+   "aliases": [
+    "cvd",
+    "cardiovascular toxicity",
+    "cardiovascular complications",
+    "disturbances within the cardiovascular system",
+    "acute cardiovascular failure",
+    "cardiovascular dysfunction",
+    "cardiovascular depression",
+    "cardiovascular impairments",
+    "thrombotic cardiovascular",
+    "cardiovascular toxicities",
+    "cardiovascular collapse",
+    "sinuatrial disease"
+   ],
+   "canonical": "cardiovascular disease"
+  },
+  {
+   "aliases": [
+    "cataleptic",
+    "parkinsonian catalepsy"
+   ],
+   "canonical": "catalepsy"
+  },
+  {
+   "aliases": [
+    "neurological complications",
+    "central nervous system (cns) complications",
+    "central nervous system complications",
+    "disorders of the central nervous system",
+    "toxic to the central nervous system",
+    "central nervous system disease",
+    "weakness of the central nervous system",
+    "neurocognitive defects",
+    "meningeal disease"
+   ],
+   "canonical": "central nervous system leukemia"
+  },
+  {
+   "aliases": [
+    "cerebellar dysfunction",
+    "cerebellar disorders",
+    "cerebellum damage"
+   ],
+   "canonical": "cerebellar atrophy"
+  },
+  {
+   "aliases": [
+    "cerebral aneurysms",
+    "artery aneurysms"
+   ],
+   "canonical": "intracranial aneurysms"
+  },
+  {
+   "aliases": [
+    "cerebral hypoxia",
+    "cerebral anoxia"
+   ],
+   "canonical": "reduces frontal lobe oxygenation"
+  },
+  {
+   "aliases": [
+    "intracerebral hemorrhage",
+    "cerebral haemorrhage",
+    "cerebral hemorrhage",
+    "cranial hemorrhage"
+   ],
+   "canonical": "ich"
+  },
+  {
+   "aliases": [
+    "ischemic stroke",
+    "ischaemic strokes",
+    "cerebrovascular accidents",
+    "infarcts in substantia nigra pars reticulata",
+    "cerebral ischemic infarction"
+   ],
+   "canonical": "cerebral infarction"
+  },
+  {
+   "aliases": [
+    "ischemia of the globus pallidus",
+    "ischemic hemisphere",
+    "cerebral ischaemia"
+   ],
+   "canonical": "cerebral ischemia"
+  },
+  {
+   "aliases": [
+    "transient ischaemic attacks",
+    "transient ischemic attack",
+    "brain ischemic"
+   ],
+   "canonical": "tia"
+  },
+  {
+   "aliases": [
+    "cerebrovascular disease"
+   ],
+   "canonical": "intracranial vascular disturbances"
+  },
+  {
+   "aliases": [
+    "precordial pain"
+   ],
+   "canonical": "chest pain"
+  },
+  {
+   "aliases": [
+    "behavioral dyscontrol",
+    "behavior disorder"
+   ],
+   "canonical": "behavioral deterioration"
+  },
+  {
+   "aliases": [
+    "cholestatic",
+    "bile duct injury",
+    "cholestatic syndrome",
+    "cholestatic disease",
+    "cholestatic injury"
+   ],
+   "canonical": "cholestasis"
+  },
+  {
+   "aliases": [
+    "chondrodysplasia punctata"
+   ],
+   "canonical": "stippled epiphyses"
+  },
+  {
+   "aliases": [
+    "choreoathetoid movements",
+    "choreatic dyskinesias"
+   ],
+   "canonical": "chorea"
+  },
+  {
+   "aliases": [
+    "cognitive deficits",
+    "cognitive dysfunction",
+    "impaired cognitive functions",
+    "cognitive deterioration",
+    "functional impairments",
+    "loss of creativity",
+    "mental slowing",
+    "mental slowness",
+    "impaired social and emotional judgement processes",
+    "cognitive, motivational, or creative deficits",
+    "deterioration of cognitive functions",
+    "cognitive and functional impairments",
+    "impairment of cognitive function",
+    "cognitive and functional deficits",
+    "decline of cognitive function",
+    "impairment of learning and memory",
+    "cognitive disorders",
+    "attention problems",
+    "cognition deficits",
+    "cognitive decline",
+    "delusions"
+   ],
+   "canonical": "cognitive impairment"
+  },
+  {
+   "aliases": [
+    "colon carcinoma"
+   ],
+   "canonical": "colon cancer"
+  },
+  {
+   "aliases": [
+    "comatose"
+   ],
+   "canonical": "coma"
+  },
+  {
+   "aliases": [
+    "disorientation"
+   ],
+   "canonical": "confusion"
+  },
+  {
+   "aliases": [
+    "conjunctivitis"
+   ],
+   "canonical": "blepharoconjunctivitis"
+  },
+  {
+   "aliases": [
+    "constipating"
+   ],
+   "canonical": "constipation"
+  },
+  {
+   "aliases": [
+    "corneal disease"
+   ],
+   "canonical": "corneal abrasion"
+  },
+  {
+   "aliases": [
+    "cad",
+    "coronary arterial disease",
+    "coronary arteriosclerosis"
+   ],
+   "canonical": "coronary artery disease"
+  },
+  {
+   "aliases": [
+    "coronary disease",
+    "epicardial coronary disease"
+   ],
+   "canonical": "coronary heart disease"
+  },
+  {
+   "aliases": [
+    "coronary thrombosis"
+   ],
+   "canonical": "atrial thrombosis"
+  },
+  {
+   "aliases": [
+    "coronary spasm",
+    "coronary vasospasm",
+    "coronary artery vasospasm"
+   ],
+   "canonical": "coronary artery spasm"
+  },
+  {
+   "aliases": [
+    "cranial nerve dysfunction",
+    "cranial nerve deficits",
+    "cranial neuropathy"
+   ],
+   "canonical": "multiple cranial-nerve involvement"
+  },
+  {
+   "aliases": [
+    "urinary bladder inflammation"
+   ],
+   "canonical": "cystitis"
+  },
+  {
+   "aliases": [
+    "cmv infection"
+   ],
+   "canonical": "cytomegalovirus infections"
+  },
+  {
+   "aliases": [
+    "deafness"
+   ],
+   "canonical": "permanent disability"
+  },
+  {
+   "aliases": [
+    "cardiac death"
+   ],
+   "canonical": "death"
+  },
+  {
+   "aliases": [
+    "dehydrated"
+   ],
+   "canonical": "dehydration"
+  },
+  {
+   "aliases": [
+    "edds"
+   ],
+   "canonical": "delirium"
+  },
+  {
+   "aliases": [
+    "loss of myelination"
+   ],
+   "canonical": "demyelinating disorder"
+  },
+  {
+   "aliases": [
+    "carious lesions",
+    "caries"
+   ],
+   "canonical": "carious episodes"
+  },
+  {
+   "aliases": [
+    "major depression disorder",
+    "major depressive disorder"
+   ],
+   "canonical": "major depression"
+  },
+  {
+   "aliases": [
+    "depressed",
+    "depressive",
+    "depressive disorders",
+    "depressive symptoms",
+    "depressed mood",
+    "neurologic depression",
+    "depression disorder",
+    "unipolar depression",
+    "depressive episode",
+    "depressive illness"
+   ],
+   "canonical": "depression"
+  },
+  {
+   "aliases": [
+    "macro-papular rash",
+    "cutaneous reactions",
+    "toxic dermatitis",
+    "eruptions"
+   ],
+   "canonical": "maculopapular eruption"
+  },
+  {
+   "aliases": [
+    "diabetes-insipidus-like syndrome"
+   ],
+   "canonical": "diabetes insipidus"
+  },
+  {
+   "aliases": [
+    "diabetes",
+    "diabetes mellitus"
+   ],
+   "canonical": "diabetic"
+  },
+  {
+   "aliases": [
+    "(insulin-dependent) diabetes mellitus",
+    "type 1 diabetes"
+   ],
+   "canonical": "iddm"
+  },
+  {
+   "aliases": [
+    "non-insulin-dependent diabetes mellitus",
+    "type ii diabetes mellitus",
+    "adult-onset diabetes",
+    "type 2 diabetic"
+   ],
+   "canonical": "type 2 diabetes"
+  },
+  {
+   "aliases": [
+    "diabetic autonomic neuropathy"
+   ],
+   "canonical": "diabetic neuropathy"
+  },
+  {
+   "aliases": [
+    "diarrhoea"
+   ],
+   "canonical": "diarrhea"
+  },
+  {
+   "aliases": [
+    "neuropathological damages",
+    "tubulointerstial disease"
+   ],
+   "canonical": "pseudoacromegaly"
+  },
+  {
+   "aliases": [
+    "disseminated intravascular coagulation",
+    "consumption coagulopathies"
+   ],
+   "canonical": "intravascular coagulation"
+  },
+  {
+   "aliases": [
+    "giddiness"
+   ],
+   "canonical": "dizziness"
+  },
+  {
+   "aliases": [
+    "allergic reactions",
+    "allergic",
+    "allergy",
+    "drug hypersensitivity",
+    "drug-induced allergic reaction",
+    "drug allergies"
+   ],
+   "canonical": "hypersensitivity"
+  },
+  {
+   "aliases": [
+    "lid",
+    "dyskinetic",
+    "tardive dyskinesia",
+    "akinesia",
+    "abnormal involuntary movements",
+    "orofacial dyskinesia",
+    "abnormal movements",
+    "drug-induced dyskinesias",
+    "involuntary movements",
+    "palpebral twitching",
+    "abnormal involuntary motor movements",
+    "decreased the locomotor activity",
+    "orofacial diskinesia",
+    "dyskinetic movements",
+    "tardive dsykinesia"
+   ],
+   "canonical": "dyskinesias"
+  },
+  {
+   "aliases": [
+    "dyspnoea",
+    "shortness of breath"
+   ],
+   "canonical": "dyspnea"
+  },
+  {
+   "aliases": [
+    "tardive dystonia"
+   ],
+   "canonical": "dystonia"
+  },
+  {
+   "aliases": [
+    "swelling",
+    "oedema",
+    "edematous"
+   ],
+   "canonical": "edema"
+  },
+  {
+   "aliases": [
+    "embolism"
+   ],
+   "canonical": "embolic events"
+  },
+  {
+   "aliases": [
+    "fulminant eosinophilic",
+    "hypereosinophilia",
+    "eosinophilic"
+   ],
+   "canonical": "eosinophilia"
+  },
+  {
+   "aliases": [
+    "epileptic",
+    "epileptiform activity",
+    "epileptic seizures",
+    "refractory seizures",
+    "seizure disorder",
+    "epilepsies"
+   ],
+   "canonical": "epilepsy"
+  },
+  {
+   "aliases": [
+    "clonic-tonic convulsions",
+    "grand mal seizures",
+    "tonic clonic convulsions",
+    "gtcs"
+   ],
+   "canonical": "tonic-clonic seizures"
+  },
+  {
+   "aliases": [
+    "absence epilepsy"
+   ],
+   "canonical": "absence seizures"
+  },
+  {
+   "aliases": [
+    "tle"
+   ],
+   "canonical": "temporal lobe epilepsy"
+  },
+  {
+   "aliases": [
+    "erythematous nodules"
+   ],
+   "canonical": "erythema nodosum"
+  },
+  {
+   "aliases": [
+    "skin rash",
+    "skin rashes",
+    "exanthema"
+   ],
+   "canonical": "rash"
+  },
+  {
+   "aliases": [
+    "red eyes",
+    "vfd"
+   ],
+   "canonical": "ocular toxicity"
+  },
+  {
+   "aliases": [
+    "inflammatory facial dermatoses",
+    "facial dermatitis"
+   ],
+   "canonical": "facial inflammatory dermatoses"
+  },
+  {
+   "aliases": [
+    "renal fanconi syndrome",
+    "renal tubular dysfunction",
+    "tubular dysfunction",
+    "fanconi's syndrome",
+    "tdfs"
+   ],
+   "canonical": "fanconi syndrome"
+  },
+  {
+   "aliases": [
+    "muscle fasciculations"
+   ],
+   "canonical": "fasciculation"
+  },
+  {
+   "aliases": [
+    "malaise",
+    "fatiguability",
+    "tiredness"
+   ],
+   "canonical": "fatigue"
+  },
+  {
+   "aliases": [
+    "steatosis",
+    "fatty change"
+   ],
+   "canonical": "fatty liver"
+  },
+  {
+   "aliases": [
+    "embryopathy"
+   ],
+   "canonical": "fetal anomalies"
+  },
+  {
+   "aliases": [
+    "iugr",
+    "intrauterine growth retardation"
+   ],
+   "canonical": "growth retardation"
+  },
+  {
+   "aliases": [
+    "hyperthermia",
+    "febrile illness",
+    "pyrexia"
+   ],
+   "canonical": "fever"
+  },
+  {
+   "aliases": [
+    "cirrhosis",
+    "interstitial fibrosis",
+    "cirrhotic"
+   ],
+   "canonical": "fibrosis"
+  },
+  {
+   "aliases": [
+    "flushing of the face",
+    "facial flush"
+   ],
+   "canonical": "flushing"
+  },
+  {
+   "aliases": [
+    "gallbladder dysfunction"
+   ],
+   "canonical": "gallbladder disease"
+  },
+  {
+   "aliases": [
+    "reflux esophagitis"
+   ],
+   "canonical": "gastroesophageal reflux disorder"
+  },
+  {
+   "aliases": [
+    "gastrointestinal disorders",
+    "gastrointestinal toxicity",
+    "disordered gastrointestinal motility",
+    "gastrointestinal abnormalities",
+    "gastrointestinal (gi) toxicity",
+    "gastrointestinal toxicosis",
+    "gi toxicity"
+   ],
+   "canonical": "gi aes"
+  },
+  {
+   "aliases": [
+    "corticosteroid glaucoma",
+    "steroid glaucoma",
+    "glaucomatous"
+   ],
+   "canonical": "glaucoma"
+  },
+  {
+   "aliases": [
+    "gbm",
+    "glioblastoma multiforme"
+   ],
+   "canonical": "glioblastoma"
+  },
+  {
+   "aliases": [
+    "glioma"
+   ],
+   "canonical": "malignant glioma"
+  },
+  {
+   "aliases": [
+    "glomerulosclerosis",
+    "rpgn"
+   ],
+   "canonical": "glomerulonephritis"
+  },
+  {
+   "aliases": [
+    "fsgs",
+    "focal glomerulosclerosis",
+    "segmental necrotizing glomerulonephritis",
+    "focal segmental glomerular sclerosis"
+   ],
+   "canonical": "focal segmental glomerulosclerosis"
+  },
+  {
+   "aliases": [
+    "graft-versus-host disease"
+   ],
+   "canonical": "gvhd"
+  },
+  {
+   "aliases": [
+    "reduced cerebellar growth",
+    "growth impairment",
+    "growth failure"
+   ],
+   "canonical": "decreased cranial to body growth"
+  },
+  {
+   "aliases": [
+    "visual hallucinations",
+    "auditory hallucinations",
+    "hallucinatory"
+   ],
+   "canonical": "hallucinations"
+  },
+  {
+   "aliases": [
+    "seasonal allergic rhinitis",
+    "hay fever"
+   ],
+   "canonical": "spring allergic rhinitis"
+  },
+  {
+   "aliases": [
+    "head and neck carcinoma"
+   ],
+   "canonical": "head and neck cancer"
+  },
+  {
+   "aliases": [
+    "head trauma"
+   ],
+   "canonical": "head injury"
+  },
+  {
+   "aliases": [
+    "ototoxic",
+    "auditory dysfunction",
+    "auditory neurotoxicity",
+    "auditory abnormality",
+    "auditory toxicity"
+   ],
+   "canonical": "ototoxicity"
+  },
+  {
+   "aliases": [
+    "high-frequency hearing loss"
+   ],
+   "canonical": "abnormal audiograms with deficits mostly in the high frequency range of 4,000 to 8,000 hz"
+  },
+  {
+   "aliases": [
+    "snhl",
+    "neurosensorial hearing loss"
+   ],
+   "canonical": "sensorineural hearing loss"
+  },
+  {
+   "aliases": [
+    "asystole",
+    "cardiorespiratory arrest",
+    "asystolic",
+    "cardiopulmonary arrest",
+    "cardiac asystole"
+   ],
+   "canonical": "cardiac arrest"
+  },
+  {
+   "aliases": [
+    "atrio-ventricular dissociation",
+    "intra-hisian block"
+   ],
+   "canonical": "heart block"
+  },
+  {
+   "aliases": [
+    "heart disease",
+    "cardiac disease",
+    "cardiac damage",
+    "congenital heart disease",
+    "cardiac disturbances",
+    "cardiac injury",
+    "heart damage",
+    "impaired heart function",
+    "acute cardiac syndrome",
+    "cardiac disarrangement",
+    "cardiac abnormalities",
+    "cardiac malformations",
+    "systolic dysfunction",
+    "cardiac inotropic",
+    "cardiac apoptosis",
+    "cardiac disorders"
+   ],
+   "canonical": "cardiac dysfunction"
+  },
+  {
+   "aliases": [
+    "myocardial hypertrophy",
+    "heart hypertrophy",
+    "lv hypertrophy",
+    "hypertrophied hearts",
+    "hypertrophic hearts",
+    "cardiomegaly"
+   ],
+   "canonical": "cardiac hypertrophy"
+  },
+  {
+   "aliases": [
+    "chf",
+    "congestive heart failure",
+    "cardiac failure",
+    "failing left ventricle",
+    "right heart failure"
+   ],
+   "canonical": "heart failure"
+  },
+  {
+   "aliases": [
+    "ventricular septal defect",
+    "intraventricular conduction abnormalities"
+   ],
+   "canonical": "vsd"
+  },
+  {
+   "aliases": [
+    "valvular heart abnormalities",
+    "valvular heart abnormality",
+    "valvular regurgitation",
+    "valvular abnormalities",
+    "valve regurgitation",
+    "valvular disease",
+    "valvulopathy"
+   ],
+   "canonical": "valvular heart disease"
+  },
+  {
+   "aliases": [
+    "cytopenias",
+    "hematologic toxicity",
+    "hematological disorders",
+    "hematotoxicity",
+    "hematological abnormalities",
+    "haematological toxicity",
+    "hematologic disturbances",
+    "hematologic toxicities",
+    "hematologic syndrome"
+   ],
+   "canonical": "blood dyscrasias"
+  },
+  {
+   "aliases": [
+    "haematuria"
+   ],
+   "canonical": "hematuria"
+  },
+  {
+   "aliases": [
+    "bitemporal hemianopia"
+   ],
+   "canonical": "homonymous hemianopsia"
+  },
+  {
+   "aliases": [
+    "hemolytic",
+    "haemolysis"
+   ],
+   "canonical": "hemolysis"
+  },
+  {
+   "aliases": [
+    "hus",
+    "haemolytic-uraemic syndrome",
+    "uremic"
+   ],
+   "canonical": "hemolytic uremic syndrome"
+  },
+  {
+   "aliases": [
+    "hemorrhage",
+    "hemorrhagic",
+    "haemorrhage",
+    "hem",
+    "hemorrhaging",
+    "submucosal hemorrhage",
+    "haemorrhagic"
+   ],
+   "canonical": "bleeding"
+  },
+  {
+   "aliases": [
+    "gastrointestinal bleeding",
+    "gastric hemorrhagic",
+    "gi bleeding",
+    "gastrointestinal (gi) bleeding",
+    "gastrointestinal haemorrhage",
+    "gastrointestinal bleed"
+   ],
+   "canonical": "gastric hemorrhage"
+  },
+  {
+   "aliases": [
+    "argentine hemorrhagic fever"
+   ],
+   "canonical": "ahf"
+  },
+  {
+   "aliases": [
+    "hemosiderosis",
+    "hemosiderin"
+   ],
+   "canonical": "hemosiderotic"
+  },
+  {
+   "aliases": [
+    "hepatic veno-occlusive disease",
+    "veno-occlusive disease of the liver",
+    "sos",
+    "veno-occlusive liver disease"
+   ],
+   "canonical": "sinusoidal obstruction syndrome"
+  },
+  {
+   "aliases": [
+    "type b hepatitis",
+    "infection by hepatitis b virus",
+    "hepatitis b virus (hbv) infection",
+    "hepatitis b virus (hbv) infected",
+    "hepatitis b infection",
+    "hbv mono-infected",
+    "hbv infection",
+    "hbv infected"
+   ],
+   "canonical": "hepatitis b"
+  },
+  {
+   "aliases": [
+    "chronic active (aggressive) hepatitis"
+   ],
+   "canonical": "chronic active hepatitis"
+  },
+  {
+   "aliases": [
+    "hepatitis virus infection"
+   ],
+   "canonical": "viral hepatitis"
+  },
+  {
+   "aliases": [
+    "hepatitis c",
+    "hepatitis c virus infection",
+    "hepatitis c virus infected",
+    "infected with hepatitis c virus"
+   ],
+   "canonical": "hcv infection"
+  },
+  {
+   "aliases": [
+    "wilson disease"
+   ],
+   "canonical": "wilson's disease"
+  },
+  {
+   "aliases": [
+    "hepatoma"
+   ],
+   "canonical": "hepatocellular carcinoma"
+  },
+  {
+   "aliases": [
+    "enlargement of the liver",
+    "liver enlargement"
+   ],
+   "canonical": "hepatomegaly"
+  },
+  {
+   "aliases": [
+    "hodgkin lymphoma"
+   ],
+   "canonical": "hodgkin disease"
+  },
+  {
+   "aliases": [
+    "hydronephrosis"
+   ],
+   "canonical": "hydroureteronephrosis"
+  },
+  {
+   "aliases": [
+    "allodynia",
+    "oih",
+    "secondary hyperalgesia",
+    "hyperalgesic",
+    "mechanical hyperalgesia",
+    "neurogenic hyperalgesia",
+    "diabetic hyperalgesia",
+    "thermal hyperalgesia",
+    "pain-intolerant",
+    "allodynic"
+   ],
+   "canonical": "hyperalgesia"
+  },
+  {
+   "aliases": [
+    "milk-alkali syndrome",
+    "hypercalcemic",
+    "hypercalcemic emergency",
+    "hypercalcaemia"
+   ],
+   "canonical": "hypercalcemia"
+  },
+  {
+   "aliases": [
+    "hypercapnic"
+   ],
+   "canonical": "hypercapnia"
+  },
+  {
+   "aliases": [
+    "hypercholesterolaemia"
+   ],
+   "canonical": "hypercholesterolemia"
+  },
+  {
+   "aliases": [
+    "increases in dural and cortical blood flow",
+    "increases in dural blood flow",
+    "venous congestion",
+    "hyperemic"
+   ],
+   "canonical": "hyperemia"
+  },
+  {
+   "aliases": [
+    "hyperglycemic"
+   ],
+   "canonical": "hyperglycemia"
+  },
+  {
+   "aliases": [
+    "hyperkalaemia"
+   ],
+   "canonical": "hyperkalemia"
+  },
+  {
+   "aliases": [
+    "increase in locomotor activity",
+    "hypolocomotion",
+    "hyperkinesia",
+    "hyperkinetic",
+    "hyperkinesis",
+    "behavioral cross-sensitization",
+    "hyper",
+    "hyperactive"
+   ],
+   "canonical": "hyperactivity"
+  },
+  {
+   "aliases": [
+    "hyperlipemia",
+    "lipidemia"
+   ],
+   "canonical": "hyperlipidemia"
+  },
+  {
+   "aliases": [
+    "hyperprolactinemic"
+   ],
+   "canonical": "hyperprolactinemia"
+  },
+  {
+   "aliases": [
+    "drowsiness"
+   ],
+   "canonical": "somnolence"
+  },
+  {
+   "aliases": [
+    "hypertensive",
+    "htn",
+    "increase in blood pressure",
+    "a significant rise in systolic blood pressure",
+    "rise in resting blood pressure",
+    "enlargement of pulse pressure",
+    "elevated blood pressures",
+    "increase in map",
+    "increased sbp"
+   ],
+   "canonical": "hypertension"
+  },
+  {
+   "aliases": [
+    "primary pulmonary hypertension",
+    "pph",
+    "pulmonary hypertension syndrome"
+   ],
+   "canonical": "pulmonary hypertension"
+  },
+  {
+   "aliases": [
+    "hypertrophic",
+    "hypertrophied"
+   ],
+   "canonical": "hypertrophy"
+  },
+  {
+   "aliases": [
+    "loss of sensation"
+   ],
+   "canonical": "numbness"
+  },
+  {
+   "aliases": [
+    "hyporeninemic hypoaidosteronism",
+    "type iv renal tubular acidosis"
+   ],
+   "canonical": "hypoaldosteronism"
+  },
+  {
+   "aliases": [
+    "hypocalcaemia"
+   ],
+   "canonical": "hypocalcemia"
+  },
+  {
+   "aliases": [
+    "hypoglycemia"
+   ],
+   "canonical": "hypoglycaemia"
+  },
+  {
+   "aliases": [
+    "hypokalaemia"
+   ],
+   "canonical": "hypokalemia"
+  },
+  {
+   "aliases": [
+    "hyponatraemia"
+   ],
+   "canonical": "hyponatremia"
+  },
+  {
+   "aliases": [
+    "hypotensive",
+    "decreases in arterial blood pressure",
+    "drop in blood pressure",
+    "dbp reduction",
+    "reductions in mean arterial blood pressure",
+    "decreases in systolic blood pressure",
+    "reduction in blood pressure",
+    "reduction in systolic bp",
+    "arterial hypotension",
+    "bp reduction"
+   ],
+   "canonical": "hypotension"
+  },
+  {
+   "aliases": [
+    "systolic orthostatic hypotension",
+    "postural hypotension",
+    "reduced the supine systolic and diastolic blood pressures"
+   ],
+   "canonical": "orthostatic hypotension"
+  },
+  {
+   "aliases": [
+    "hypothermic"
+   ],
+   "canonical": "hypothermia"
+  },
+  {
+   "aliases": [
+    "hypothyroid"
+   ],
+   "canonical": "hypothyroidism"
+  },
+  {
+   "aliases": [
+    "immunodeficiencies"
+   ],
+   "canonical": "immunodeficiency"
+  },
+  {
+   "aliases": [
+    "impotence",
+    "male impotence"
+   ],
+   "canonical": "erectile dysfunction"
+  },
+  {
+   "aliases": [
+    "syndrome of inappropriate secretion of antidiuretic hormone",
+    "syndrome of inappropriate anti-diuretic hormone",
+    "syndrome of inappropriate secretion of anti-diuretic hormone",
+    "inappropriate antidiuretic hormone secretion",
+    "syndrome of inappropriate antidiuretic hormone"
+   ],
+   "canonical": "siadh"
+  },
+  {
+   "aliases": [
+    "premature (< 36 weeks of gestation) infants"
+   ],
+   "canonical": "preterm infants"
+  },
+  {
+   "aliases": [
+    "infarct"
+   ],
+   "canonical": "infarction"
+  },
+  {
+   "aliases": [
+    "neuroinflammatory",
+    "inflammatory diseases",
+    "neuroinflammation"
+   ],
+   "canonical": "inflammation"
+  },
+  {
+   "aliases": [
+    "inability to sleep"
+   ],
+   "canonical": "insomnia"
+  },
+  {
+   "aliases": [
+    "insulin sensitivity"
+   ],
+   "canonical": "insulin resistance"
+  },
+  {
+   "aliases": [
+    "ischemic",
+    "ischaemia",
+    "ischemic lesions",
+    "ischaemic injury",
+    "ischaemic"
+   ],
+   "canonical": "ischemia"
+  },
+  {
+   "aliases": [
+    "icterus"
+   ],
+   "canonical": "jaundice"
+  },
+  {
+   "aliases": [
+    "renal calculus",
+    "kidney stones"
+   ],
+   "canonical": "renal calculi"
+  },
+  {
+   "aliases": [
+    "nephropathy",
+    "nephrotoxic",
+    "renal damage",
+    "renal dysfunction",
+    "renal toxicity",
+    "renal disease",
+    "renal injury",
+    "cin",
+    "glomerular sclerosis",
+    "reduction in glomerular number",
+    "impaired renal function",
+    "renal lesions",
+    "glomerular disease",
+    "kidney disease",
+    "tubular damage",
+    "can",
+    "src",
+    "kidney tubular dysfunction",
+    "glomerular and tubular injury",
+    "scleroderma renal crisis",
+    "glomerular injury",
+    "renal involvement",
+    "glomerulopathy",
+    "kidney damage",
+    "kidney injury",
+    "glomerular and late-onset tubular lesions",
+    "glomerular or tubular dysfunction",
+    "injury to different regions of the kidney",
+    "thrombosis of a normal renal artery",
+    "impairment of renal reabsorption",
+    "acute renal artery thrombosis",
+    "glomerular and tubular lesions",
+    "impairment of the renal function",
+    "renal interstitial damage",
+    "transplant glomerulopathy",
+    "tubulointerstitial damage",
+    "dysplasia of fetal kidneys",
+    "glomerular dysfunction",
+    "glomerular hypertrophy",
+    "mesangial dysfunction",
+    "renal and kidney disease",
+    "renal tubular injury",
+    "renal tissue damage",
+    "kidney dysfunction",
+    "renal abnormalities",
+    "glomerular damage",
+    "glomerular lesions",
+    "postrenal failure",
+    "renal abnormality",
+    "renal disturbance",
+    "diseased kidney",
+    "glomerulopathies",
+    "tubular lesions",
+    "kidney lesions",
+    "tubulopathies"
+   ],
+   "canonical": "nephrotoxicity"
+  },
+  {
+   "aliases": [
+    "chronic renal failure",
+    "end-stage renal disease",
+    "crf"
+   ],
+   "canonical": "esrd"
+  },
+  {
+   "aliases": [
+    "renal cancer"
+   ],
+   "canonical": "kidney cancer"
+  },
+  {
+   "aliases": [
+    "rpn",
+    "papillary necrosis"
+   ],
+   "canonical": "renal papillary necrosis"
+  },
+  {
+   "aliases": [
+    "renal tubular necrosis"
+   ],
+   "canonical": "acute tubular necrosis"
+  },
+  {
+   "aliases": [
+    "learning and post-training consolidation deficits",
+    "impaired novel word learning",
+    "impairs associative learning",
+    "impairment of learning"
+   ],
+   "canonical": "learning impairment"
+  },
+  {
+   "aliases": [
+    "leukaemia",
+    "leukemic"
+   ],
+   "canonical": "leukemia"
+  },
+  {
+   "aliases": [
+    "leucopenia",
+    "leukopenic"
+   ],
+   "canonical": "leukopenia"
+  },
+  {
+   "aliases": [
+    "liver cirrhosis",
+    "cirrhotic diseases"
+   ],
+   "canonical": "cirrhosis of the liver"
+  },
+  {
+   "aliases": [
+    "hepatic dysfunction",
+    "cld",
+    "chronic liver disease",
+    "hepatic impairment",
+    "psychobiological dysfunction",
+    "impairment of hepatic function",
+    "hepatic complication",
+    "liver mass"
+   ],
+   "canonical": "liver disease"
+  },
+  {
+   "aliases": [
+    "liver tumors",
+    "liver neoplasms",
+    "hepatic neoplasms",
+    "hepatocarcinogens",
+    "hepatic tumors"
+   ],
+   "canonical": "liver cancer"
+  },
+  {
+   "aliases": [
+    "long qt syndrome",
+    "prolongation of the qt interval",
+    "qt interval prolongation",
+    "qtc interval prolongation",
+    "prolonged q-t syndrome",
+    "prolonged qtc interval",
+    "prolonged qt interval",
+    "prolonged qt syndrome",
+    "q-t prolongation",
+    "qtc prolongation"
+   ],
+   "canonical": "qt prolongation"
+  },
+  {
+   "aliases": [
+    "lung toxicity"
+   ],
+   "canonical": "pulmonary toxicity"
+  },
+  {
+   "aliases": [
+    "cutaneous lupus erythematosus"
+   ],
+   "canonical": "cle"
+  },
+  {
+   "aliases": [
+    "sle",
+    "lupus",
+    "systemic lupus erythematodes",
+    "lupus-like syndrome",
+    "lupus erythematosus",
+    "lupus syndrome"
+   ],
+   "canonical": "systemic lupus erythematosus"
+  },
+  {
+   "aliases": [
+    "lymphoplasmacytic lymphoma",
+    "epitheliotropic lymphoma"
+   ],
+   "canonical": "lymphoma"
+  },
+  {
+   "aliases": [
+    "non-hodgkin lymphomas",
+    "b-cell non-hodgkin's lymphoma"
+   ],
+   "canonical": "non-hodgkin's lymphoma"
+  },
+  {
+   "aliases": [
+    "post-transplantation lymphoproliferative disorder",
+    "posttransplant lymphoproliferative disorder",
+    "post-transplant lmphoproliferate disease",
+    "lymphoproliferative disorder"
+   ],
+   "canonical": "ptld"
+  },
+  {
+   "aliases": [
+    "omd"
+   ],
+   "canonical": "oromandibular dystonia"
+  },
+  {
+   "aliases": [
+    "memory deficits",
+    "retention deficit",
+    "impaired memory",
+    "impairment in word recall",
+    "memory impaired",
+    "impaired word fluency, psychomotor speed and working memory",
+    "delayed free recall was also impaired",
+    "dysfunctional overnight memory",
+    "impaired immediate free recall",
+    "impaired memory functioning",
+    "impaired memory performance",
+    "impairment of attention and memory",
+    "deficit of associative memory",
+    "impaired overnight memory",
+    "memory deterioration",
+    "memory dissociation",
+    "memory deficiency",
+    "memory loss"
+   ],
+   "canonical": "memory impairment"
+  },
+  {
+   "aliases": [
+    "menstrual disorders"
+   ],
+   "canonical": "menstrual abnormalities"
+  },
+  {
+   "aliases": [
+    "metabolic derangement",
+    "metabolic disturbances"
+   ],
+   "canonical": "metabolic abnormalities"
+  },
+  {
+   "aliases": [
+    "migraine headache",
+    "migraineurs",
+    "status migrainosus"
+   ],
+   "canonical": "migraine"
+  },
+  {
+   "aliases": [
+    "oral stereotypies"
+   ],
+   "canonical": "carcinoma of the oral cavity"
+  },
+  {
+   "aliases": [
+    "contralateral rotation",
+    "motor disability",
+    "hyperlocomotion",
+    "head twitches",
+    "hypoactivity",
+    "locomotor hypoactivity",
+    "ipsilateral circling",
+    "parkinson disability",
+    "rotational behavior",
+    "myoclonic movements",
+    "oral dyskinesia",
+    "rotation"
+   ],
+   "canonical": "movement disorders"
+  },
+  {
+   "aliases": [
+    "rrmm",
+    "myeloma"
+   ],
+   "canonical": "multiple myeloma"
+  },
+  {
+   "aliases": [
+    "leg cramps",
+    "cramps"
+   ],
+   "canonical": "muscle cramps"
+  },
+  {
+   "aliases": [
+    "hypotonia"
+   ],
+   "canonical": "muscle flaccidity"
+  },
+  {
+   "aliases": [
+    "muscle rigidity",
+    "muscular rigidity",
+    "chest wall rigidity",
+    "somatic rigidity"
+   ],
+   "canonical": "rigidity"
+  },
+  {
+   "aliases": [
+    "muscular atrophy",
+    "muscle wastage"
+   ],
+   "canonical": "muscle atrophy"
+  },
+  {
+   "aliases": [
+    "myopathic",
+    "myonecrosis",
+    "partial loss of quadriceps functions",
+    "loss of thick, myosin filaments",
+    "muscle degeneration",
+    "myopathic disease",
+    "damage to the muscle",
+    "muscle toxicity",
+    "muscle damage",
+    "muscle tear"
+   ],
+   "canonical": "myopathy"
+  },
+  {
+   "aliases": [
+    "myodystrophy"
+   ],
+   "canonical": "muscular dystrophy"
+  },
+  {
+   "aliases": [
+    "excessive flexion or extension of one or more toes",
+    "affection of the musculoskeletal system"
+   ],
+   "canonical": "deformations"
+  },
+  {
+   "aliases": [
+    "ocular myasthenia"
+   ],
+   "canonical": "myasthenia gravis"
+  },
+  {
+   "aliases": [
+    "myelodysplasia",
+    "myelodysplastic",
+    "dysmyelopoiesis"
+   ],
+   "canonical": "myelodysplastic syndrome"
+  },
+  {
+   "aliases": [
+    "myocardial injury",
+    "myocardial damage",
+    "myocardial dysfunction",
+    "myocardial necrosis",
+    "myocardiopathy",
+    "cardiac morphological alterations",
+    "cardiomyopathic disorder",
+    "myocardial hyperactivity",
+    "myocardial degeneration",
+    "myocardial cell injury",
+    "primary cardiomyopathy",
+    "myocardial depression",
+    "myocardial impairment",
+    "cardiomyocyte damage",
+    "myocardial disease",
+    "myocardial strain"
+   ],
+   "canonical": "cardiomyopathy"
+  },
+  {
+   "aliases": [
+    "acute myocardial infarction",
+    "ami",
+    "subendocardial infarction",
+    "cardiac infarction"
+   ],
+   "canonical": "myocardial infarction"
+  },
+  {
+   "aliases": [
+    "hypersensitivity myocarditis"
+   ],
+   "canonical": "myocarditis"
+  },
+  {
+   "aliases": [
+    "myoclonic jerks",
+    "myoclonia",
+    "myoclonic status"
+   ],
+   "canonical": "myoclonus"
+  },
+  {
+   "aliases": [
+    "inflammatory myopathy"
+   ],
+   "canonical": "myositis"
+  },
+  {
+   "aliases": [
+    "steinert's disease"
+   ],
+   "canonical": "myotonic dystrophy"
+  },
+  {
+   "aliases": [
+    "opioid addicts"
+   ],
+   "canonical": "opioid addiction"
+  },
+  {
+   "aliases": [
+    "necrotic",
+    "necroses"
+   ],
+   "canonical": "necrosis"
+  },
+  {
+   "aliases": [
+    "metastasis"
+   ],
+   "canonical": "metastases"
+  },
+  {
+   "aliases": [
+    "cancer",
+    "malignancy",
+    "tumours",
+    "malignancies",
+    "neoplasms",
+    "neoplasia",
+    "gynecologic and testicular cancers",
+    "malignant tumor"
+   ],
+   "canonical": "tumor"
+  },
+  {
+   "aliases": [
+    "ain",
+    "tubulointerstitial nephritis",
+    "tubulointerstitial inflammation",
+    "tubulo-interstitial injury"
+   ],
+   "canonical": "interstitial nephritis"
+  },
+  {
+   "aliases": [
+    "neprotic"
+   ],
+   "canonical": "nephrosis"
+  },
+  {
+   "aliases": [
+    "nephrotic"
+   ],
+   "canonical": "nephrotic syndrome"
+  },
+  {
+   "aliases": [
+    "nerve entrapment"
+   ],
+   "canonical": "compression neuropathy"
+  },
+  {
+   "aliases": [
+    "degeneration of dopaminergic neurons",
+    "cardiomyocyte degeneration",
+    "axonal degeneration",
+    "neuronal death",
+    "toxic neurodegenerative cascade",
+    "degenerating myelinated fibers",
+    "subcellular degeneration",
+    "neuronal degeneration",
+    "neuronal dysfunction",
+    "neuronal injury"
+   ],
+   "canonical": "neuronal loss"
+  },
+  {
+   "aliases": [
+    "nervous system abnormalities"
+   ],
+   "canonical": "abnormalities in neuronal systems"
+  },
+  {
+   "aliases": [
+    "autonomic neuropathy",
+    "tnss",
+    "neurological dysfunctions",
+    "neuronal damage",
+    "neuropathic damage",
+    "transient neurologic symptoms",
+    "neurologic deterioration",
+    "acute neurologic dysfunction",
+    "dopaminergic terminal damage",
+    "neurological abnormalities",
+    "neurological disturbance",
+    "neurologic complications",
+    "neurologically-impaired",
+    "neurologic impairment",
+    "neurological disorders",
+    "neurological sequelae",
+    "neurological toxicity",
+    "neurologic sequelae",
+    "neuropathic",
+    "neuropathies",
+    "cns damage"
+   ],
+   "canonical": "neuropathy"
+  },
+  {
+   "aliases": [
+    "exencephaly",
+    "midline defects"
+   ],
+   "canonical": "exencephalic"
+  },
+  {
+   "aliases": [
+    "morton's neuralgia",
+    "neuralgia"
+   ],
+   "canonical": "neuropathic pain"
+  },
+  {
+   "aliases": [
+    "nms"
+   ],
+   "canonical": "neuroleptic malignant syndrome"
+  },
+  {
+   "aliases": [
+    "dopaminergic deficits",
+    "neurological symptoms",
+    "cardiac symptoms"
+   ],
+   "canonical": "neurological deficit"
+  },
+  {
+   "aliases": [
+    "postsynaptic neuromuscular blockade",
+    "neuromuscular dysfunction",
+    "proximal motor neuropathy",
+    "neuromuscular disorders",
+    "neuromuscular disease"
+   ],
+   "canonical": "pathology at both the neuromuscular junction"
+  },
+  {
+   "aliases": [
+    "neutropenic",
+    "febrile neutropenia"
+   ],
+   "canonical": "neutropenia"
+  },
+  {
+   "aliases": [
+    "nin",
+    "nystagmus",
+    "downbeating nystagmus"
+   ],
+   "canonical": "downbeat nystagmus"
+  },
+  {
+   "aliases": [
+    "obese"
+   ],
+   "canonical": "obesity"
+  },
+  {
+   "aliases": [
+    "obsessive compulsive disorder",
+    "obsessive-compulsive-like behaviors",
+    "obsessive-compulsive behavior",
+    "obsessive-compulsive symptoms"
+   ],
+   "canonical": "ocd"
+  },
+  {
+   "aliases": [
+    "elevated intraocular pressure",
+    "increased intraocular pressure",
+    "raised intraocular pressure",
+    "hypertensive eyes",
+    "iop rise"
+   ],
+   "canonical": "ocular hypertension"
+  },
+  {
+   "aliases": [
+    "toxic optic neuropathy",
+    "optic neuropathies",
+    "bilateral retrobulbar neuropathy",
+    "bilateral optic neuropathy",
+    "optic nerve toxicity"
+   ],
+   "canonical": "optic neuropathy"
+  },
+  {
+   "aliases": [
+    "painful",
+    "painful syndromes",
+    "writhing"
+   ],
+   "canonical": "pain"
+  },
+  {
+   "aliases": [
+    "postoperative pain"
+   ],
+   "canonical": "postoperative myalgia"
+  },
+  {
+   "aliases": [
+    "squamous cell papilloma"
+   ],
+   "canonical": "papillomas"
+  },
+  {
+   "aliases": [
+    "palsy",
+    "legs paralysis",
+    "paralyzed"
+   ],
+   "canonical": "paralysis"
+  },
+  {
+   "aliases": [
+    "paranoid",
+    "cip"
+   ],
+   "canonical": "paranoia"
+  },
+  {
+   "aliases": [
+    "transient hemiparesis"
+   ],
+   "canonical": "hemiparesis"
+  },
+  {
+   "aliases": [
+    "tingling or burning sensations",
+    "atypical sensations",
+    "paraesthesia"
+   ],
+   "canonical": "paresthesias"
+  },
+  {
+   "aliases": [
+    "parkinsonian",
+    "idiopathic parkinson's disease",
+    "parkinson disease"
+   ],
+   "canonical": "parkinson's disease"
+  },
+  {
+   "aliases": [
+    "parkinsonian symptoms",
+    "drug-induced parkinsonism"
+   ],
+   "canonical": "parkinsonism"
+  },
+  {
+   "aliases": [
+    "pelvic tumor"
+   ],
+   "canonical": "carcinoma of the renal pelvis"
+  },
+  {
+   "aliases": [
+    "peripheral neurotoxicity",
+    "sensori-motor neuropathy",
+    "peripheral nervous system damage",
+    "peripheral sensory neuropathy",
+    "peripheral nerve toxicity",
+    "sensory axonal neuropathy",
+    "diseases of peripheral nerves",
+    "peripheral nerve disease",
+    "sensory neurotoxicity",
+    "motor neuropathy",
+    "toxic neuropathy"
+   ],
+   "canonical": "peripheral neuropathy"
+  },
+  {
+   "aliases": [
+    "peritoneal carcinoma"
+   ],
+   "canonical": "carcinoma of the peritoneum"
+  },
+  {
+   "aliases": [
+    "organic personality syndrome",
+    "personality disorder"
+   ],
+   "canonical": "impulsiveness"
+  },
+  {
+   "aliases": [
+    "throat pain",
+    "pharyngitis"
+   ],
+   "canonical": "sore throat"
+  },
+  {
+   "aliases": [
+    "adenohypophyseal tumors"
+   ],
+   "canonical": "pituitary tumors"
+  },
+  {
+   "aliases": [
+    "pneumonia",
+    "pneumoniae"
+   ],
+   "canonical": "pneumonitis"
+  },
+  {
+   "aliases": [
+    "pneumocystis pneumonia",
+    "pcp"
+   ],
+   "canonical": "pneumocystis carinii pneumonia"
+  },
+  {
+   "aliases": [
+    "polycystic ovary syndrome"
+   ],
+   "canonical": "pcos"
+  },
+  {
+   "aliases": [
+    "polyuric"
+   ],
+   "canonical": "polyuria"
+  },
+  {
+   "aliases": [
+    "postoperative complication"
+   ],
+   "canonical": "postoperative delirium"
+  },
+  {
+   "aliases": [
+    "initiation of carcinogenic process",
+    "precancerous lesions",
+    "preneoplastic foci"
+   ],
+   "canonical": "initiation induced by carcinogens"
+  },
+  {
+   "aliases": [
+    "prostate adenocarcinomas",
+    "carcinoma of the prostate",
+    "pas"
+   ],
+   "canonical": "prostate cancer"
+  },
+  {
+   "aliases": [
+    "protein excretion",
+    "proteinuric injury",
+    "excretion of proteins",
+    "proteinuric"
+   ],
+   "canonical": "proteinuria"
+  },
+  {
+   "aliases": [
+    "itchiness",
+    "itching"
+   ],
+   "canonical": "pruritus"
+  },
+  {
+   "aliases": [
+    "psoriatic",
+    "palmoplantar pustulosis"
+   ],
+   "canonical": "psoriasis"
+  },
+  {
+   "aliases": [
+    "restlessness",
+    "psychomotor agitation"
+   ],
+   "canonical": "agitation"
+  },
+  {
+   "aliases": [
+    "behavioral depression",
+    "suppression of motility"
+   ],
+   "canonical": "psychomotor retardation"
+  },
+  {
+   "aliases": [
+    "psychotic symptoms",
+    "psychoses",
+    "psychotic disorders",
+    "acute psychosis"
+   ],
+   "canonical": "psychosis"
+  },
+  {
+   "aliases": [
+    "schizoaffective disorder",
+    "psychotic",
+    "schizophreniform disorder",
+    "psychiatric symptoms"
+   ],
+   "canonical": "schizo-affective disorder"
+  },
+  {
+   "aliases": [
+    "pulmonary embolism",
+    "pulmonary emboli"
+   ],
+   "canonical": "pulmonary obstruction"
+  },
+  {
+   "aliases": [
+    "pupillary abnormalities"
+   ],
+   "canonical": "pupillary oscillation"
+  },
+  {
+   "aliases": [
+    "purpuric lesions",
+    "petechiae"
+   ],
+   "canonical": "purpura"
+  },
+  {
+   "aliases": [
+    "quadriparesis",
+    "quadriplegic"
+   ],
+   "canonical": "locked-in syndrome"
+  },
+  {
+   "aliases": [
+    "respiratory distress"
+   ],
+   "canonical": "adult respiratory distress syndrome"
+  },
+  {
+   "aliases": [
+    "respiratory depression",
+    "respiratory arrest",
+    "respiratory insufficiency",
+    "respiratory dysfunction"
+   ],
+   "canonical": "respiratory failure"
+  },
+  {
+   "aliases": [
+    "restless legs syndrome"
+   ],
+   "canonical": "rls"
+  },
+  {
+   "aliases": [
+    "retinopathy",
+    "pigmentary retinal deposits",
+    "chorioretinopathy"
+   ],
+   "canonical": "retinal toxicity"
+  },
+  {
+   "aliases": [
+    "reye"
+   ],
+   "canonical": "reye syndrome"
+  },
+  {
+   "aliases": [
+    "rheumatologic disorders",
+    "rheumatic disease"
+   ],
+   "canonical": "rheumatologic diseases"
+  },
+  {
+   "aliases": [
+    "papular rosacea"
+   ],
+   "canonical": "rosacea"
+  },
+  {
+   "aliases": [
+    "schizophrenic"
+   ],
+   "canonical": "schizophrenia"
+  },
+  {
+   "aliases": [
+    "ssc"
+   ],
+   "canonical": "systemic sclerosis"
+  },
+  {
+   "aliases": [
+    "scotoma"
+   ],
+   "canonical": "scotomata"
+  },
+  {
+   "aliases": [
+    "convulsions",
+    "convulsive",
+    "clonic seizures",
+    "tonic seizures",
+    "convulsants",
+    "generalised and focal seizures",
+    "generalized seizures",
+    "clonic fits",
+    "fits"
+   ],
+   "canonical": "seizures"
+  },
+  {
+   "aliases": [
+    "loss of pinprick sensation",
+    "loss of taste sensation",
+    "sensory neuropathy"
+   ],
+   "canonical": "neuropathic symptoms"
+  },
+  {
+   "aliases": [
+    "circulatory failure"
+   ],
+   "canonical": "shock"
+  },
+  {
+   "aliases": [
+    "hypersalivation"
+   ],
+   "canonical": "salivation"
+  },
+  {
+   "aliases": [
+    "sinus node dysfunction"
+   ],
+   "canonical": "sinus bradycardia"
+  },
+  {
+   "aliases": [
+    "gastrointestinal symptoms"
+   ],
+   "canonical": "gastrointestinal problems"
+  },
+  {
+   "aliases": [
+    "s-a block",
+    "sinoatrial (s-a) block"
+   ],
+   "canonical": "sinoatrial block"
+  },
+  {
+   "aliases": [
+    "venous sinus thrombosis"
+   ],
+   "canonical": "cerebral sinus thrombosis"
+  },
+  {
+   "aliases": [
+    "skin lesion",
+    "skin eruptions",
+    "skin diseases"
+   ],
+   "canonical": "skin reactions"
+  },
+  {
+   "aliases": [
+    "sleep deprivation",
+    "rem sleep deprivation"
+   ],
+   "canonical": "remd"
+  },
+  {
+   "aliases": [
+    "daytime sleepiness",
+    "disturbances of sleep-wake rhythm",
+    "sleep-related impairments",
+    "sleeping difficulties"
+   ],
+   "canonical": "sleep disturbance"
+  },
+  {
+   "aliases": [
+    "muscle spasms"
+   ],
+   "canonical": "spasm"
+  },
+  {
+   "aliases": [
+    "myelopathy",
+    "subpial necrosis"
+   ],
+   "canonical": "cord damage"
+  },
+  {
+   "aliases": [
+    "non-convulsive status epilepticus",
+    "prolonged status epilepticus",
+    "ncse"
+   ],
+   "canonical": "status epilepticus"
+  },
+  {
+   "aliases": [
+    "toxic epidermal necrolysis"
+   ],
+   "canonical": "stevens-johnson syndrome"
+  },
+  {
+   "aliases": [
+    "forestomach carcinogenesis",
+    "gastric adenocarcinoma",
+    "forestomach tumors",
+    "gastric cancer",
+    "forestomach tumorigenesis"
+   ],
+   "canonical": "agc"
+  },
+  {
+   "aliases": [
+    "subarachnoid hemorrhage",
+    "aneurysmal subarachnoid hemorrhage",
+    "subarachnoid haemorrhage"
+   ],
+   "canonical": "sah"
+  },
+  {
+   "aliases": [
+    "svc syndrome"
+   ],
+   "canonical": "superior vena cava (svc) syndrome"
+  },
+  {
+   "aliases": [
+    "progressive supranuclear palsy"
+   ],
+   "canonical": "psp"
+  },
+  {
+   "aliases": [
+    "sweating"
+   ],
+   "canonical": "gustatory hyperhidrosis"
+  },
+  {
+   "aliases": [
+    "syncopal attacks",
+    "syncopal episode"
+   ],
+   "canonical": "syncope"
+  },
+  {
+   "aliases": [
+    "tachyarrhythmias",
+    "tachycardial"
+   ],
+   "canonical": "tachycardia"
+  },
+  {
+   "aliases": [
+    "avrt"
+   ],
+   "canonical": "atrioventricular reentrant tachycardia"
+  },
+  {
+   "aliases": [
+    "supraventricular tachyarrhythmias",
+    "atrial tachyarrhythmia",
+    "atrial tachycardia",
+    "supraventricular tachycardia"
+   ],
+   "canonical": "siat"
+  },
+  {
+   "aliases": [
+    "telangiectasis"
+   ],
+   "canonical": "telangiectasia"
+  },
+  {
+   "aliases": [
+    "tetanic",
+    "tetanus",
+    "twitch"
+   ],
+   "canonical": "tetany"
+  },
+  {
+   "aliases": [
+    "thalassemic"
+   ],
+   "canonical": "thalassemia"
+  },
+  {
+   "aliases": [
+    "hit",
+    "hit type ii",
+    "thrombocytopenia type ii",
+    "thrombopenia",
+    "hit ii"
+   ],
+   "canonical": "thrombocytopenia"
+  },
+  {
+   "aliases": [
+    "thromboembolic",
+    "thromboembolic phenomena",
+    "thromboembolic disease",
+    "thromboembolic episodes",
+    "thromboemboli"
+   ],
+   "canonical": "thromboembolism"
+  },
+  {
+   "aliases": [
+    "thrombotic",
+    "thrombi",
+    "thrombus"
+   ],
+   "canonical": "thrombosis"
+  },
+  {
+   "aliases": [
+    "thyroid illness",
+    "thyroid function abnormalities",
+    "thyroid disorders"
+   ],
+   "canonical": "thyroid disease"
+  },
+  {
+   "aliases": [
+    "tic disorders"
+   ],
+   "canonical": "tic-like symptoms"
+  },
+  {
+   "aliases": [
+    "ist",
+    "idiopathic subjective tinnitus"
+   ],
+   "canonical": "tinnitus"
+  },
+  {
+   "aliases": [
+    "muscle tremors",
+    "tremorgenic"
+   ],
+   "canonical": "tremor"
+  },
+  {
+   "aliases": [
+    "tricuspid valve regurgitation"
+   ],
+   "canonical": "tricuspid regurgitation"
+  },
+  {
+   "aliases": [
+    "masseter spasm",
+    "jaw stiffness",
+    "prolonged jaw rigidity",
+    "jaw of steel"
+   ],
+   "canonical": "masseter muscle rigidity"
+  },
+  {
+   "aliases": [
+    "tuberculous"
+   ],
+   "canonical": "tuberculosis"
+  },
+  {
+   "aliases": [
+    "unconsciousness"
+   ],
+   "canonical": "loss of consciousness"
+  },
+  {
+   "aliases": [
+    "uraemia"
+   ],
+   "canonical": "uremia"
+  },
+  {
+   "aliases": [
+    "cancer of the ureter"
+   ],
+   "canonical": "ureteric cancer"
+  },
+  {
+   "aliases": [
+    "urinary incontinence"
+   ],
+   "canonical": "incontinence"
+  },
+  {
+   "aliases": [
+    "urinary stress incontinence"
+   ],
+   "canonical": "stress incontinence"
+  },
+  {
+   "aliases": [
+    "urinary tract cancer"
+   ],
+   "canonical": "carcinoma of the urinary tract"
+  },
+  {
+   "aliases": [
+    "urtication"
+   ],
+   "canonical": "urticaria"
+  },
+  {
+   "aliases": [
+    "transplantation-associated microangiopathy",
+    "intraarterial lesions",
+    "renovascular disease",
+    "vasculitic disorders",
+    "microangiopathies",
+    "arterial injury",
+    "microangiopathy",
+    "vascular events",
+    "arteriopathic"
+   ],
+   "canonical": "venous complications"
+  },
+  {
+   "aliases": [
+    "vasculitic"
+   ],
+   "canonical": "vasculitis"
+  },
+  {
+   "aliases": [
+    "visual field defects",
+    "visual field constriction",
+    "visual deficits",
+    "loss of vision",
+    "visual field loss",
+    "blurred vision",
+    "loss of central visual acuity, colour vision (ishihara) and visual field",
+    "bilateral visual field abnormalities",
+    "deterioration in visual field",
+    "binasal visual field defects",
+    "visual field abnormalities",
+    "decreased visual acuity",
+    "visual halos or blurring",
+    "a loss of visual acuity",
+    "loss of visual function",
+    "visual impairment",
+    "visual toxicity",
+    "visual defects"
+   ],
+   "canonical": "visual loss"
+  },
+  {
+   "aliases": [
+    "vocal cord paralysis",
+    "adductor spasmodic dysphonia",
+    "vocal fold palsy",
+    "vocal nerve palsies"
+   ],
+   "canonical": "adsd"
+  },
+  {
+   "aliases": [
+    "emesis",
+    "vomitus"
+   ],
+   "canonical": "vomiting"
+  },
+  {
+   "aliases": [
+    "wpw syndrome"
+   ],
+   "canonical": "wolff-parkinson-white syndrome"
+  },
+  {
+   "aliases": [
+    "endothelial injury",
+    "traumatic"
+   ],
+   "canonical": "trauma"
+  },
+  {
+   "aliases": [
+    "xerostomia",
+    "dry month"
+   ],
+   "canonical": "dry mouth"
+  },
+  {
+   "aliases": [
+    "macroprolactinemia",
+    "macroprolactinoma",
+    "microprolactinoma"
+   ],
+   "canonical": "prolactinoma"
+  },
+  {
+   "aliases": [
+    "colorectal carcinoma",
+    "colorectal adenomas"
+   ],
+   "canonical": "colorectal cancer"
+  },
+  {
+   "aliases": [
+    "tls"
+   ],
+   "canonical": "tumor lysis syndrome"
+  },
+  {
+   "aliases": [
+    "decreased thymus (p < 0.001) and bodyweights",
+    "loss in body weight"
+   ],
+   "canonical": "weight loss"
+  },
+  {
+   "aliases": [
+    "membranoproliferative glomerulopathy"
+   ],
+   "canonical": "membranous glomerulonephritis"
+  },
+  {
+   "aliases": [
+    "chronic myeloid leukemia"
+   ],
+   "canonical": "cml"
+  },
+  {
+   "aliases": [
+    "acute leukemia",
+    "acute nonlymphocytic leukemia",
+    "acute myeloblastic leukemia",
+    "aml"
+   ],
+   "canonical": "acute myeloid leukemia"
+  },
+  {
+   "aliases": [
+    "acute promyelocytic leukemia"
+   ],
+   "canonical": "apl"
+  },
+  {
+   "aliases": [
+    "hiv infection",
+    "hiv disease",
+    "human immunodeficiency virus type 1-infected",
+    "human immunodeficiency virus",
+    "hiv co-infection",
+    "human immunodeficiency virus (hiv) co-infection",
+    "human immunodeficiency virus (hiv)-infected",
+    "human immunodeficiency virus infection",
+    "hiv antibody-positive",
+    "hiv-1 infection"
+   ],
+   "canonical": "hiv-infected"
+  },
+  {
+   "aliases": [
+    "hypotony"
+   ],
+   "canonical": "ocular hypotensive"
+  },
+  {
+   "aliases": [
+    "abnormal ocular motility",
+    "gastrointestinal motility disorders",
+    "restricted right eye movement",
+    "oscillopsia"
+   ],
+   "canonical": "ocular dyskinesias"
+  },
+  {
+   "aliases": [
+    "pupil dilation",
+    "pupillary dilation"
+   ],
+   "canonical": "mydriasis"
+  },
+  {
+   "aliases": [
+    "retention of urine"
+   ],
+   "canonical": "volume retention"
+  },
+  {
+   "aliases": [
+    "tdp"
+   ],
+   "canonical": "torsade de pointes"
+  },
+  {
+   "aliases": [
+    "increase in heart rate and cardiac output"
+   ],
+   "canonical": "increased cardiac output"
+  },
+  {
+   "aliases": [
+    "panic attacks"
+   ],
+   "canonical": "panic disorder"
+  },
+  {
+   "aliases": [
+    "endometrial carcinoma"
+   ],
+   "canonical": "endometrial cancer"
+  },
+  {
+   "aliases": [
+    "beta-thalassemic"
+   ],
+   "canonical": "beta-thalassemia"
+  },
+  {
+   "aliases": [
+    "hepatic failure",
+    "liver dysfunction",
+    "liver lesions"
+   ],
+   "canonical": "liver failure"
+  },
+  {
+   "aliases": [
+    "acute liver failure",
+    "fulminant hepatic failure",
+    "fulminant liver failure",
+    "fhf",
+    "acute hepatic necrosis",
+    "acute liver insult",
+    "fulminant hepatitis"
+   ],
+   "canonical": "alf"
+  },
+  {
+   "aliases": [
+    "ventricular tachyarrhythmias",
+    "nsvt"
+   ],
+   "canonical": "ventricular tachycardia"
+  },
+  {
+   "aliases": [
+    "ischaemic heart disease",
+    "myocardial ischaemia",
+    "myocardial ischemic injury",
+    "ischemic myocardium",
+    "ischemic injury"
+   ],
+   "canonical": "myocardial ischemia"
+  },
+  {
+   "aliases": [
+    "aneurysmal rupture",
+    "ruptured aneurysms"
+   ],
+   "canonical": "aneurysmal"
+  },
+  {
+   "aliases": [
+    "thoracic aortic aneurysm"
+   ],
+   "canonical": "taa"
+  },
+  {
+   "aliases": [
+    "tissue damage"
+   ],
+   "canonical": "tissue injury"
+  },
+  {
+   "aliases": [
+    "glucose tolerance curves",
+    "glucose hypometabolism"
+   ],
+   "canonical": "impaired glucose tolerance"
+  },
+  {
+   "aliases": [
+    "cutaneous leucocytoclastic vasculitis",
+    "lv cutaneous lesions"
+   ],
+   "canonical": "leucocytoclastic vasculitis"
+  },
+  {
+   "aliases": [
+    "cardiovascular alterations"
+   ],
+   "canonical": "cardiovascular malformations"
+  },
+  {
+   "aliases": [
+    "akinetic",
+    "hypokinesis",
+    "akinesis"
+   ],
+   "canonical": "bradykinesia"
+  },
+  {
+   "aliases": [
+    "left ventricular systolic and diastolic dysfunction",
+    "lv dysfunction",
+    "deterioration of left ventricular (lv) systolic function",
+    "deterioration of lv systolic and diastolic performance",
+    "abnormal left ventricular filling"
+   ],
+   "canonical": "left ventricular dysfunction"
+  },
+  {
+   "aliases": [
+    "nephrogenic di",
+    "neurogenic di",
+    "ndi",
+    "neurogenic diabetes insipidus"
+   ],
+   "canonical": "nephrogenic diabetes insipidus"
+  },
+  {
+   "aliases": [
+    "septal rupture"
+   ],
+   "canonical": "ventricular septal rupture"
+  },
+  {
+   "aliases": [
+    "biventricular dysfunction",
+    "glutamatergic dysfunction",
+    "ventricular dysfunction",
+    "biventricular failure",
+    "diastolic dysfunction",
+    "arterial dysfunction"
+   ],
+   "canonical": "impairment of ventricular function"
+  },
+  {
+   "aliases": [
+    "polyarthralgia"
+   ],
+   "canonical": "arthralgia"
+  },
+  {
+   "aliases": [
+    "septicemia",
+    "septicaemia"
+   ],
+   "canonical": "sepsis"
+  },
+  {
+   "aliases": [
+    "pvc",
+    "ventricular ectopic beats",
+    "ventricular ectopy"
+   ],
+   "canonical": "premature ventricular contractions"
+  },
+  {
+   "aliases": [
+    "muscle weakness",
+    "muscle dysfunction",
+    "weakness of extremities",
+    "muscular weakness"
+   ],
+   "canonical": "weakness"
+  },
+  {
+   "aliases": [
+    "hematological malignancies",
+    "hematologic malignancies"
+   ],
+   "canonical": "haematological malignancies"
+  },
+  {
+   "aliases": [
+    "perioral dermatitis"
+   ],
+   "canonical": "periocular dermatitis"
+  },
+  {
+   "aliases": [
+    "capillary leak"
+   ],
+   "canonical": "capillary leak syndrome"
+  },
+  {
+   "aliases": [
+    "elevated icp"
+   ],
+   "canonical": "intracranial hypertension"
+  },
+  {
+   "aliases": [
+    "chronic hepatitis b virus infection"
+   ],
+   "canonical": "chronic hepatitis b"
+  },
+  {
+   "aliases": [
+    "chc",
+    "chronically infected with hepatitis c virus",
+    "chronic infection with hepatitis c virus"
+   ],
+   "canonical": "chronic hepatitis c"
+  },
+  {
+   "aliases": [
+    "inattention"
+   ],
+   "canonical": "disruptive behaviors"
+  },
+  {
+   "aliases": [
+    "affective disorder"
+   ],
+   "canonical": "mood disorder"
+  },
+  {
+   "aliases": [
+    "organic psychotic"
+   ],
+   "canonical": "organic mental disorder"
+  },
+  {
+   "aliases": [
+    "substance abuse",
+    "substance abuse disorder",
+    "sugar dependency",
+    "drug dependence",
+    "drug dependency"
+   ],
+   "canonical": "drug abuse"
+  },
+  {
+   "aliases": [
+    "cimd",
+    "cocaine addiction",
+    "cocaine-addicted"
+   ],
+   "canonical": "cocaine abuse"
+  },
+  {
+   "aliases": [
+    "low sexual desire",
+    "decrease in sexual desire",
+    "sexually dysfunctional"
+   ],
+   "canonical": "sexual side effects"
+  },
+  {
+   "aliases": [
+    "impaired blood clotting",
+    "hemodilution"
+   ],
+   "canonical": "haemodilution"
+  },
+  {
+   "aliases": [
+    "syndrome of obstructive sleep apnea",
+    "obstructive sleep apnea"
+   ],
+   "canonical": "obstructive sleep apnea syndrome"
+  },
+  {
+   "aliases": [
+    "middle cerebral artery occlusion"
+   ],
+   "canonical": "mcao"
+  },
+  {
+   "aliases": [
+    "venous thrombosis",
+    "vein thrombosis",
+    "deep venous thrombosis",
+    "dvt"
+   ],
+   "canonical": "deep-vein thrombosis"
+  },
+  {
+   "aliases": [
+    "nausea, vomiting",
+    "postoperative emetic symptoms"
+   ],
+   "canonical": "postoperative nausea and vomiting"
+  },
+  {
+   "aliases": [
+    "cardiac remodelling"
+   ],
+   "canonical": "ventricular remodeling"
+  },
+  {
+   "aliases": [
+    "neurotoxic",
+    "central nervous system toxicity",
+    "neurologic toxicity",
+    "neurologic toxicities",
+    "neurotoxic lesions"
+   ],
+   "canonical": "neurotoxicity"
+  },
+  {
+   "aliases": [
+    "cerebral vasospasm"
+   ],
+   "canonical": "vasospasm"
+  },
+  {
+   "aliases": [
+    "hemiplegic migraine"
+   ],
+   "canonical": "migraine with aura"
+  },
+  {
+   "aliases": [
+    "migraineurs (without aura)"
+   ],
+   "canonical": "migraine without aura"
+  },
+  {
+   "aliases": [
+    "parasomnias"
+   ],
+   "canonical": "swallowing abnormalities"
+  },
+  {
+   "aliases": [
+    "basal ganglia infarcts"
+   ],
+   "canonical": "globus pallidus infarctions"
+  },
+  {
+   "aliases": [
+    "acute stroke",
+    "cerebral vascular accident",
+    "cva"
+   ],
+   "canonical": "stroke"
+  },
+  {
+   "aliases": [
+    "mantle cell lymphoma"
+   ],
+   "canonical": "mcl"
+  },
+  {
+   "aliases": [
+    "involuntary eye-blinking movements",
+    "movement abnormalities",
+    "movement difficulties"
+   ],
+   "canonical": "asterixis"
+  },
+  {
+   "aliases": [
+    "embryonic death"
+   ],
+   "canonical": "embryolethality"
+  },
+  {
+   "aliases": [
+    "myotonic disorders"
+   ],
+   "canonical": "myotonic condition"
+  },
+  {
+   "aliases": [
+    "brachial plexitis"
+   ],
+   "canonical": "brachial neuritis"
+  },
+  {
+   "aliases": [
+    "hyperammonemic"
+   ],
+   "canonical": "hyperammonemia"
+  },
+  {
+   "aliases": [
+    "coronary artery stenosis",
+    "coronary arterial stenosis",
+    "coronary stenoses"
+   ],
+   "canonical": "coronary stenosis"
+  },
+  {
+   "aliases": [
+    "mitochondrial abnormalities",
+    "mitochondrial injury",
+    "mitochondrial impairment",
+    "mitochondrial toxicity",
+    "mitochondrial damage",
+    "mitochondrial structural and functional impairment",
+    "structural and functional impairment of mitochondria",
+    "mitochondrial oxidative damage",
+    "mitochondrial disorders",
+    "mitochondrial defect"
+   ],
+   "canonical": "mitochondrial dysfunction"
+  },
+  {
+   "aliases": [
+    "chronic airflow obstruction"
+   ],
+   "canonical": "chronic obstructive pulmonary disease"
+  },
+  {
+   "aliases": [
+    "hearing impairment",
+    "decreased auditory function",
+    "auditory loss",
+    "loss of hearing"
+   ],
+   "canonical": "hearing loss"
+  },
+  {
+   "aliases": [
+    "gallstones",
+    "gall bladder stones",
+    "gall stone disease"
+   ],
+   "canonical": "gall stones"
+  },
+  {
+   "aliases": [
+    "irritable bowel syndrome"
+   ],
+   "canonical": "ibs"
+  },
+  {
+   "aliases": [
+    "malnutrition"
+   ],
+   "canonical": "nutritional deficiency"
+  },
+  {
+   "aliases": [
+    "massive hepatocellular necrosis",
+    "massive hepatic necrosis",
+    "hepatocellular necrosis"
+   ],
+   "canonical": "extensive hepatocellular necrosis"
+  },
+  {
+   "aliases": [
+    "hyperglyceridemic effect"
+   ],
+   "canonical": "dyslipidemia"
+  },
+  {
+   "aliases": [
+    "atherosclerotic",
+    "atherosclerotic obstruction",
+    "premature atherosclerosis",
+    "atherosclerotic lesion"
+   ],
+   "canonical": "atherosclerosis"
+  },
+  {
+   "aliases": [
+    "chronic kidney disease",
+    "chronic renal insufficiency",
+    "chronic renal damage"
+   ],
+   "canonical": "chronic allograft nephropathy"
+  },
+  {
+   "aliases": [
+    "renal insufficiency",
+    "decreased renal function",
+    "reduction in renal function",
+    "failure of kidney function",
+    "loss of kidney function"
+   ],
+   "canonical": "renal failure"
+  },
+  {
+   "aliases": [
+    "post-herpetic neuralgia"
+   ],
+   "canonical": "phn"
+  },
+  {
+   "aliases": [
+    "urolithiasis"
+   ],
+   "canonical": "ureteral lithiasis"
+  },
+  {
+   "aliases": [
+    "overactive bladder",
+    "bladder hyperactivity"
+   ],
+   "canonical": "oab"
+  },
+  {
+   "aliases": [
+    "stuporous"
+   ],
+   "canonical": "narcosis"
+  },
+  {
+   "aliases": [
+    "posterior leukoencephalopathy"
+   ],
+   "canonical": "posterior reversible encephalopathy syndrome"
+  },
+  {
+   "aliases": [
+    "acute coronary insufficiency"
+   ],
+   "canonical": "acute coronary syndrome"
+  },
+  {
+   "aliases": [
+    "all",
+    "acute lymphoblastic leucemia",
+    "acute lymphocytic leukemia",
+    "lymphoblastic lymphoma"
+   ],
+   "canonical": "acute lymphoblastic leukemia"
+  },
+  {
+   "aliases": [
+    "acute t-lymphocytic leukemia"
+   ],
+   "canonical": "t-cell lymphoblastic lymphoma"
+  },
+  {
+   "aliases": [
+    "av block",
+    "atrioventricular (av) block",
+    "atrioventricular conduction delay"
+   ],
+   "canonical": "atrioventricular block"
+  },
+  {
+   "aliases": [
+    "abs",
+    "left ventricular apical ballooning syndrome",
+    "takotsubo cardiomyopathy",
+    "takotsubo syndrome",
+    "broken heart syndrome",
+    "apical ballooning"
+   ],
+   "canonical": "apical ballooning syndrome"
+  },
+  {
+   "aliases": [
+    "venous thromboembolism",
+    "venous thrombo-embolism"
+   ],
+   "canonical": "vte"
+  },
+  {
+   "aliases": [
+    "xdr-tb"
+   ],
+   "canonical": "extensively drug-resistant tuberculosis"
+  },
+  {
+   "aliases": [
+    "spasmodic dysphonia"
+   ],
+   "canonical": "dysphonia"
+  },
+  {
+   "aliases": [
+    "pulmonary lesion",
+    "pulmonary mass"
+   ],
+   "canonical": "lung mass"
+  },
+  {
+   "aliases": [
+    "hepatotoxicity",
+    "hepatic injury",
+    "liver injury",
+    "hepatic damage",
+    "toxic hepatitis",
+    "liver damage",
+    "hepatotoxic",
+    "liver toxicity",
+    "dili",
+    "drug-induced liver injury",
+    "drug-induced acute liver injury",
+    "abnormal liver function",
+    "drug-induced hepatitis",
+    "hepatic toxicity",
+    "acute hepatitis-like syndrome",
+    "abnormalities of liver function",
+    "acute hepatitis-like illness",
+    "drug-induced liver damage",
+    "hepatic adverse effects",
+    "hepatocellular damage",
+    "hepatocellular injury",
+    "acute liver injury",
+    "toxic liver damage",
+    "liver injuries"
+   ],
+   "canonical": "hepatitis"
+  },
+  {
+   "aliases": [
+    "anca positive vasculitis"
+   ],
+   "canonical": "antineutrophil cytoplasmic antibody (anca)--associated vasculitis"
+  },
+  {
+   "aliases": [
+    "white matter abnormalities",
+    "lesions within the subcortical white matter"
+   ],
+   "canonical": "leukoencephalopathy"
+  },
+  {
+   "aliases": [
+    "anterior infarction"
+   ],
+   "canonical": "ant-mi"
+  },
+  {
+   "aliases": [
+    "inferior infarction"
+   ],
+   "canonical": "inf-mi"
+  },
+  {
+   "aliases": [
+    "tma"
+   ],
+   "canonical": "thrombotic microangiopathy"
+  },
+  {
+   "aliases": [
+    "aki",
+    "acute kidney injury",
+    "arf",
+    "acute renal insufficiency",
+    "ari",
+    "acute renal dysfunction",
+    "acute nephrotoxicity",
+    "acute renal injury",
+    "renal function significantly deteriorated",
+    "acute experimental models of renal damage",
+    "pathological renal medullary lesions",
+    "sudden deterioration of renal function",
+    "acute declines in renal function",
+    "progressive renal failure",
+    "injury to the kidney"
+   ],
+   "canonical": "acute renal failure"
+  },
+  {
+   "aliases": [
+    "end-stage hepatic failure"
+   ],
+   "canonical": "end-stage liver disease"
+  },
+  {
+   "aliases": [
+    "erythrodysesthesia"
+   ],
+   "canonical": "hand-foot syndrome"
+  },
+  {
+   "aliases": [
+    "calcification of the artery"
+   ],
+   "canonical": "artery calcification"
+  },
+  {
+   "aliases": [
+    "cocaine overdose",
+    "overdosage"
+   ],
+   "canonical": "overdose"
+  },
+  {
+   "aliases": [
+    "carcinogenic",
+    "hepatocarcinogenesis"
+   ],
+   "canonical": "carcinogenesis"
+  },
+  {
+   "aliases": [
+    "psychogenic parasitosis"
+   ],
+   "canonical": "delusional parasitosis"
+  },
+  {
+   "aliases": [
+    "muscle pain",
+    "nociceptive muscle",
+    "painful muscle"
+   ],
+   "canonical": "myalgia"
+  },
+  {
+   "aliases": [
+    "toxicities",
+    "cytotoxicity",
+    "adverse drug reactions",
+    "drug toxicity",
+    "excitotoxicity",
+    "toxocity"
+   ],
+   "canonical": "toxicity"
+  },
+  {
+   "aliases": [
+    "teratogenic"
+   ],
+   "canonical": "teratogenicity"
+  },
+  {
+   "aliases": [
+    "nafld"
+   ],
+   "canonical": "nonalcoholic fatty liver disease"
+  },
+  {
+   "aliases": [
+    "cardiac toxicity",
+    "cardiotoxic",
+    "cardiotoxity"
+   ],
+   "canonical": "cardiotoxicity"
+  }
+ ],
+ "version": "bc5cdr-corpus-1"
+}

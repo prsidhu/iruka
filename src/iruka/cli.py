@@ -69,6 +69,17 @@ def _write_json(path, obj):
         fh.write("\n")
 
 
+def _write_scorecard(path, card):
+    """Like _write_json, with each per-document row of the `resample` block on one line."""
+    rows = card["resample"]["rows"]
+    marks = ["@row-%d@" % i for i in range(len(rows))]
+    text = json.dumps({**card, "resample": {**card["resample"], "rows": marks}}, indent=2)
+    for mark, row in zip(marks, rows):
+        text = text.replace(json.dumps(mark), json.dumps(row), 1)
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text + "\n")
+
+
 def _domain(args, use_vocab=True):
     domain = load_domain(args.domain, use_vocab=use_vocab)
     problems = domain.problems()
@@ -94,7 +105,7 @@ def cmd_score(a):
     if a.out_dir:
         os.makedirs(a.out_dir, exist_ok=True)
         paths["json"] = os.path.join(a.out_dir, "scorecard.json")
-        _write_json(paths["json"], card)
+        _write_scorecard(paths["json"], card)
         paths["md"] = os.path.join(a.out_dir, "scorecard.md")
         with open(paths["md"], "w", encoding="utf-8") as fh:
             fh.write(report.render_markdown(card))

@@ -8,12 +8,15 @@ First cut.
   command are still `iruka`.
 - `iruka convert langextract` reads a LangExtract JSONL file as Iruka predictions or gold. Example in
   `examples/langextract`. No scoring change.
-- CI also runs on Windows and macOS.
+- CI runs on Linux (Python 3.9, 3.11, 3.13, 3.15), Windows and macOS.
 - `iruka compare` puts a 95% interval on the strict and located F1 change: a paired bootstrap over
   documents with a fixed seed (`--resamples`, `--seed`). Scorecards carry per-document counts in a new
   `resample` block for it; a scorecard written before this has no intervals until it is re-scored. No
   scoring change.
 - README: a "How it compares" section.
+- `examples/bc5cdr`: a case on public data with real model output. The corpus is downloaded by its
+  `build.py`, not kept here.
+- `scorecard.json` keeps each document's row of the `resample` block on one line.
 
 Scorer 1.1.0 (before first release, after a code review):
 

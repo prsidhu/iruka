@@ -1,0 +1,10 @@
+{
+  "gold_sha256": "fff5fe16680f14bf27cffbabe4b18149c60e35a8a87aee95bbb4ad0e2aff54af",
+  "ruler_digest": "dd2db5158b5626d401fc75f955dfbf5706f69f72f7e4c2a00d8a15526d75728d",
+  "scorer_version": "1.2.0",
+  "domain": "bc5cdr-concepts",
+  "gold_documents": 500,
+  "gold_facts": 3471,
+  "frozen_on": "2026-12-17",
+  "note": "BC5CDR test set, built by build.py from CDR_Data.zip"
+}

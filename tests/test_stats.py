@@ -91,6 +91,16 @@ class CompareIntervals(unittest.TestCase):
         bad["resample"]["rows"][0][0] = "4"
         self.assertIn("No intervals", render_compare(a, bad))
 
+    def test_scorecard_file_keeps_one_document_per_line_and_reads_back(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, _, _ = cli("score", "--domain", os.path.join(DENTAL, "domain.json"), "--gold",
+                             os.path.join(DENTAL, "gold.jsonl"), "--pred",
+                             os.path.join(DENTAL, "pred.small-student.jsonl"), "--out-dir", tmp)
+            with open(os.path.join(tmp, "scorecard.json"), encoding="utf-8") as fh:
+                text = fh.read()
+        self.assertEqual(json.loads(text)["resample"], self.cards["small-student"]["resample"])
+        self.assertEqual(sum(1 for line in text.splitlines() if line.strip().startswith("[")), 10)
+
     def test_cli_flags(self):
         with tempfile.TemporaryDirectory() as tmp:
             paths = []

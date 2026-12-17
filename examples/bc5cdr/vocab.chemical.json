@@ -1,0 +1,2968 @@
+{
+ "applies_to": [
+  "chemical"
+ ],
+ "entries": [
+  {
+   "aliases": [
+    "hexachloro-1:3-butadiene"
+   ],
+   "canonical": "hcbd"
+  },
+  {
+   "aliases": [
+    "n,n-dimethylpropranolol"
+   ],
+   "canonical": "um-272"
+  },
+  {
+   "aliases": [
+    "alpha,beta-meatp"
+   ],
+   "canonical": "alpha,beta-methylene adenosine-5'-triphosphate"
+  },
+  {
+   "aliases": [
+    "myo-inositol-1-phosphate"
+   ],
+   "canonical": "mip"
+  },
+  {
+   "aliases": [
+    "3-nitrotyrosine",
+    "nitrotyrosine"
+   ],
+   "canonical": "3nt"
+  },
+  {
+   "aliases": [
+    "bis(p-nitrophenyl) phosphate"
+   ],
+   "canonical": "bnpp"
+  },
+  {
+   "aliases": [
+    "2-bromoethylamine"
+   ],
+   "canonical": "bea"
+  },
+  {
+   "aliases": [
+    "chloroprocaine"
+   ],
+   "canonical": "2-chloroprocaine-ce"
+  },
+  {
+   "aliases": [
+    "chloroacetaldehyde"
+   ],
+   "canonical": "caa"
+  },
+  {
+   "aliases": [
+    "4',7-dihydroxy-isoflavone"
+   ],
+   "canonical": "daidzein"
+  },
+  {
+   "aliases": [
+    "n, n'-diisopropylphosphorodiamidofluoridate"
+   ],
+   "canonical": "mipafox"
+  },
+  {
+   "aliases": [
+    "bisphenol a"
+   ],
+   "canonical": "bpa"
+  },
+  {
+   "aliases": [
+    "tincture of crataegus",
+    "alcoholic extract of the berries of hawthorn",
+    "crataegus oxycantha"
+   ],
+   "canonical": "tcr"
+  },
+  {
+   "aliases": [
+    "levodopa/carbidopa"
+   ],
+   "canonical": "carbidopa/levodopa"
+  },
+  {
+   "aliases": [
+    "tetrandrine"
+   ],
+   "canonical": "tet"
+  },
+  {
+   "aliases": [
+    "2,3,5-triphenyltetrazolium chloride",
+    "triphenyl tetrazolium chloride",
+    "2,3,5-triphenyltetrazolium",
+    "triphenyltetrazolium"
+   ],
+   "canonical": "ttc"
+  },
+  {
+   "aliases": [
+    "adriamycinol"
+   ],
+   "canonical": "doxorubicinol"
+  },
+  {
+   "aliases": [
+    "[omega-i-131]heptadecanoic acid"
+   ],
+   "canonical": "i-131 ha"
+  },
+  {
+   "aliases": [
+    "n-(trans-3-hydroxy-1,2,3,4-tetrahydro-2-naphthyl)-n-(3-oxo-3-phenyl-2-methylpropyl)-piperazine hydrochloride"
+   ],
+   "canonical": "p11"
+  },
+  {
+   "aliases": [
+    "m-chlorophenylpiperazine"
+   ],
+   "canonical": "mcpp"
+  },
+  {
+   "aliases": [
+    "aponidine hydrochloride"
+   ],
+   "canonical": "apraclonidine"
+  },
+  {
+   "aliases": [
+    "oxitropium bromide"
+   ],
+   "canonical": "oxitropium"
+  },
+  {
+   "aliases": [
+    "pregnenolone sulphate",
+    "epipregnanolone ([3beta-hydroxy-5beta-pregnan-20-one] sulphate",
+    "epipregnanolone sulphate"
+   ],
+   "canonical": "pregs"
+  },
+  {
+   "aliases": [
+    "ammonium acetate"
+   ],
+   "canonical": "nh4ac"
+  },
+  {
+   "aliases": [
+    "basd ne"
+   ],
+   "canonical": "benzylthiouracil"
+  },
+  {
+   "aliases": [
+    "dyazide"
+   ],
+   "canonical": "hydrochlorothiazide-triamterene"
+  },
+  {
+   "aliases": [
+    "pyrrolidine dithiocarbamate"
+   ],
+   "canonical": "pdtc"
+  },
+  {
+   "aliases": [
+    "barium chloride"
+   ],
+   "canonical": "bacl2"
+  },
+  {
+   "aliases": [
+    "iocarmate"
+   ],
+   "canonical": "dimer-x"
+  },
+  {
+   "aliases": [
+    "tri-ortho-tolyl phosphate"
+   ],
+   "canonical": "totp"
+  },
+  {
+   "aliases": [
+    "prothrombin complex concentrate"
+   ],
+   "canonical": "pcc"
+  },
+  {
+   "aliases": [
+    "chlorpropanol",
+    "tobanum"
+   ],
+   "canonical": "gyki-41 099"
+  },
+  {
+   "aliases": [
+    "3-methyladenine"
+   ],
+   "canonical": "3ma"
+  },
+  {
+   "aliases": [
+    "lev"
+   ],
+   "canonical": "levetiracetam"
+  },
+  {
+   "aliases": [
+    "p-aminophenol"
+   ],
+   "canonical": "pap"
+  },
+  {
+   "aliases": [
+    "4'-0-tetrahydropyranyladriamycin",
+    "tetrahydropyranyladriamycinol"
+   ],
+   "canonical": "pirarubicin"
+  },
+  {
+   "aliases": [
+    "renografin 76%"
+   ],
+   "canonical": "hypaque 76"
+  },
+  {
+   "aliases": [
+    "4-hydroxy-2-nonenal"
+   ],
+   "canonical": "4hne"
+  },
+  {
+   "aliases": [
+    "proenkephalin"
+   ],
+   "canonical": "penk"
+  },
+  {
+   "aliases": [
+    "phenylhydrazine"
+   ],
+   "canonical": "phz"
+  },
+  {
+   "aliases": [
+    "vnr",
+    "vinorelbine"
+   ],
+   "canonical": "vnb"
+  },
+  {
+   "aliases": [
+    "n10-propargyl-5,8-dideazafolic acid"
+   ],
+   "canonical": "cb 3717"
+  },
+  {
+   "aliases": [
+    "alpha-fluoro-beta-alanine"
+   ],
+   "canonical": "fbal"
+  },
+  {
+   "aliases": [
+    "n-(2-hydroxypropyl)methacrylamide"
+   ],
+   "canonical": "hpma"
+  },
+  {
+   "aliases": [
+    "phenylethylbarbiturate"
+   ],
+   "canonical": "quinidine phenylethylbarbiturate"
+  },
+  {
+   "aliases": [
+    "benzylacyclouridine"
+   ],
+   "canonical": "bau"
+  },
+  {
+   "aliases": [
+    "methyl 6,7-dimethoxy-4-ethyl-b-carboline-3-carboxylate"
+   ],
+   "canonical": "dmcm"
+  },
+  {
+   "aliases": [
+    "ginsenoside rg1"
+   ],
+   "canonical": "rg1"
+  },
+  {
+   "aliases": [
+    "oxc"
+   ],
+   "canonical": "oxcarbazepine"
+  },
+  {
+   "aliases": [
+    "methyl beta-carboline-3-carboxylate"
+   ],
+   "canonical": "beta-ccm"
+  },
+  {
+   "aliases": [
+    "ro 13-5057",
+    "1-anisoyl-2-pyrrolidinone"
+   ],
+   "canonical": "aniracetam"
+  },
+  {
+   "aliases": [
+    "ta-064"
+   ],
+   "canonical": "denopamine"
+  },
+  {
+   "aliases": [
+    "t-[35s]butylbicyclophosphorothionate"
+   ],
+   "canonical": "[35s]tbps"
+  },
+  {
+   "aliases": [
+    "1,4-dihydropyridine"
+   ],
+   "canonical": "dihydropyridine"
+  },
+  {
+   "aliases": [
+    "dimethylthiourea"
+   ],
+   "canonical": "dmtu"
+  },
+  {
+   "aliases": [
+    "ci-921",
+    "9-[[2-methoxy-4-[(methylsulphonyl)amino]phenyl]amino] -n,5-dimethyl- 4-acridinecarboxamide"
+   ],
+   "canonical": "nsc 343499"
+  },
+  {
+   "aliases": [
+    "4-diphenylacetoxy-n-methylpiperidine-methiodide",
+    "4-diphenylacetoxy-n-methylpiperidine"
+   ],
+   "canonical": "4-damp"
+  },
+  {
+   "aliases": [
+    "peg-asparaginase"
+   ],
+   "canonical": "polyethylene glycol-asparaginase"
+  },
+  {
+   "aliases": [
+    "phenytoin sodium"
+   ],
+   "canonical": "acc-9653"
+  },
+  {
+   "aliases": [
+    "cilostazol"
+   ],
+   "canonical": "clz"
+  },
+  {
+   "aliases": [
+    "ddathf"
+   ],
+   "canonical": "lometrexol"
+  },
+  {
+   "aliases": [
+    "t-butyl bicyclo-orthobenzoate"
+   ],
+   "canonical": "3h-tbob"
+  },
+  {
+   "aliases": [
+    "lamotrigine"
+   ],
+   "canonical": "ltg"
+  },
+  {
+   "aliases": [
+    "acc-9089"
+   ],
+   "canonical": "flestolol"
+  },
+  {
+   "aliases": [
+    "beraprost"
+   ],
+   "canonical": "bpt"
+  },
+  {
+   "aliases": [
+    "chlorhexidine diphosphanilate",
+    "chlorhexidine phosphanilate"
+   ],
+   "canonical": "chp"
+  },
+  {
+   "aliases": [
+    "n6-cyclopentyladenosine"
+   ],
+   "canonical": "n(6)-cyclopentyl adenosine"
+  },
+  {
+   "aliases": [
+    "dtg"
+   ],
+   "canonical": "di-o-tolylguanidine"
+  },
+  {
+   "aliases": [
+    "metolachor"
+   ],
+   "canonical": "metolachlor"
+  },
+  {
+   "aliases": [
+    "22-oxacalcitriol"
+   ],
+   "canonical": "oct"
+  },
+  {
+   "aliases": [
+    "thioperamide"
+   ],
+   "canonical": "thp"
+  },
+  {
+   "aliases": [
+    "cpt"
+   ],
+   "canonical": "8-cyclopentyltheophylline"
+  },
+  {
+   "aliases": [
+    "ro 16-6028"
+   ],
+   "canonical": "tert-butyl-(s)-8-bromo-11,12,13,13a-tetrahydro-9-oxo-9h- imidazo[1,5-a]-pyrrolo-[2,1-c][1,4]benzodiazepine-1-carboxylate"
+  },
+  {
+   "aliases": [
+    "gemcitabine"
+   ],
+   "canonical": "gem"
+  },
+  {
+   "aliases": [
+    "3,7-dimethyl-1-propargylxanthine"
+   ],
+   "canonical": "dmpx"
+  },
+  {
+   "aliases": [
+    "dm-9384"
+   ],
+   "canonical": "nefiracetam"
+  },
+  {
+   "aliases": [
+    "s-312"
+   ],
+   "canonical": "s-312-d"
+  },
+  {
+   "aliases": [
+    "amphotericin b-sodium deoxycholate"
+   ],
+   "canonical": "d-amb"
+  },
+  {
+   "aliases": [
+    "n-butyl-deoxynojirimycin"
+   ],
+   "canonical": "sc-48334"
+  },
+  {
+   "aliases": [
+    "fangchinoline"
+   ],
+   "canonical": "fan"
+  },
+  {
+   "aliases": [
+    "2-p-(2-carboxyethyl)phenethylamino-5'-n-ethylcarboxamidoadenosine"
+   ],
+   "canonical": "cgs 21680"
+  },
+  {
+   "aliases": [
+    "isopropyl-6- benzyloxy-4-methoxymethyl-beta-carboline-3-carboxylate",
+    "abecarrnil"
+   ],
+   "canonical": "abecarnil"
+  },
+  {
+   "aliases": [
+    "iva"
+   ],
+   "canonical": "ifosfamide, vincristine, and dactinomycin"
+  },
+  {
+   "aliases": [
+    "atorvastatin",
+    "atorva"
+   ],
+   "canonical": "ato"
+  },
+  {
+   "aliases": [
+    "5,7-dichlorokynurenic acid"
+   ],
+   "canonical": "5,7-dcka"
+  },
+  {
+   "aliases": [
+    "hcfc 123"
+   ],
+   "canonical": "1,1-dichloro-2,2,2-trifluoroethane"
+  },
+  {
+   "aliases": [
+    "8-[(4-amino-l-methylbutyl)amino]- 5-(l-hexyloxy)-6-methoxy-4-methylquinoline"
+   ],
+   "canonical": "wr242511"
+  },
+  {
+   "aliases": [
+    "(r)-alpha-methylhistamine"
+   ],
+   "canonical": "ramh"
+  },
+  {
+   "aliases": [
+    "qtp"
+   ],
+   "canonical": "quetiapine"
+  },
+  {
+   "aliases": [
+    "3sr,4ars,6sr,8ars-6-[phosphonomethyl]decahydr oisoquinoline-3- carboxylic acid"
+   ],
+   "canonical": "ly274614"
+  },
+  {
+   "aliases": [
+    "6-chloro-7,8-dihydroxy-3-allyl-1-phenyl-2,3,4,5-tetrahydro-1h-3-benzaze pine hydrobromide"
+   ],
+   "canonical": "skf-82958"
+  },
+  {
+   "aliases": [
+    "hcfc 124"
+   ],
+   "canonical": "1-chloro-1,2,2,2-tetrafluoroethane"
+  },
+  {
+   "aliases": [
+    "15-f(2t)-isoprostane"
+   ],
+   "canonical": "15-f(2t)-isop"
+  },
+  {
+   "aliases": [
+    "olanzipine"
+   ],
+   "canonical": "olanzapine"
+  },
+  {
+   "aliases": [
+    "nifekalant"
+   ],
+   "canonical": "nifekalant hydrochloride"
+  },
+  {
+   "aliases": [
+    "des-arg10hoe 140"
+   ],
+   "canonical": "des arg10 hoe 140"
+  },
+  {
+   "aliases": [
+    "sr48692"
+   ],
+   "canonical": "neurotensin type-1 receptor antagonist"
+  },
+  {
+   "aliases": [
+    "[1r, 3s] 3-[1'-admantyl]-1-aminomethyl-3,4-dihydro-5,6-dihydroxy-1h-2-benzo pyran hydrochloride"
+   ],
+   "canonical": "a-77636"
+  },
+  {
+   "aliases": [
+    "val"
+   ],
+   "canonical": "valsartan"
+  },
+  {
+   "aliases": [
+    "mfl"
+   ],
+   "canonical": "mfl regimen"
+  },
+  {
+   "aliases": [
+    "3 alpha-tropyl 2-(p-bromophenyl)propionate",
+    "3alpha-tropyl 2-(p-bromophenyl)propionate"
+   ],
+   "canonical": "pg-9"
+  },
+  {
+   "aliases": [
+    "1-[2-(3,4-dichlorophenyl)ethyl]-4-methylpiperazine"
+   ],
+   "canonical": "bd1063"
+  },
+  {
+   "aliases": [
+    "[-]-[5ar,11bs]-4,5,5a,6,7,11b-hexahydro-2-propyl-3-thia-5-+ ++azacyclopent-1- ena[c]phenathrene-9-10-diol"
+   ],
+   "canonical": "a-86929"
+  },
+  {
+   "aliases": [
+    "(rs)-1-aminoindan-1,5-dicarboxylic acid"
+   ],
+   "canonical": "aida"
+  },
+  {
+   "aliases": [
+    "orphanin fq"
+   ],
+   "canonical": "nociceptin"
+  },
+  {
+   "aliases": [
+    "(2r,4r)-4-aminopyrrolidine-2,4-dicarboxylate"
+   ],
+   "canonical": "2r,4r-apdc"
+  },
+  {
+   "aliases": [
+    "efavirenz"
+   ],
+   "canonical": "efv"
+  },
+  {
+   "aliases": [
+    "arag"
+   ],
+   "canonical": "nelarabine"
+  },
+  {
+   "aliases": [
+    "3alpha-hydroxy-3beta-methyl-5alpha-pregnan-20-one"
+   ],
+   "canonical": "ganaxolone"
+  },
+  {
+   "aliases": [
+    "5,5-dimethyl-3-(3-fluorophenyl)-4-(4-methylsulphonyl) phenyl-2(5h)-furanon"
+   ],
+   "canonical": "dfu"
+  },
+  {
+   "aliases": [
+    "3alpha-tropanyl-2-(4-chorophenoxy)butyrate"
+   ],
+   "canonical": "sm 21"
+  },
+  {
+   "aliases": [
+    "rad001"
+   ],
+   "canonical": "everolimus"
+  },
+  {
+   "aliases": [
+    "n-(2-propylpentanoyl)urea"
+   ],
+   "canonical": "vpu"
+  },
+  {
+   "aliases": [
+    "nt-probnp"
+   ],
+   "canonical": "n-terminal pro brain natriuretic peptide"
+  },
+  {
+   "aliases": [
+    "5 - [2- ( 4- ( 3 - fluorobenzylidene) piperidin-1-yl) ethyl] - 4 -(4-fluorophenyl) thiazole-2-carboxamide"
+   ],
+   "canonical": "nra0160"
+  },
+  {
+   "aliases": [
+    "2-methyl-6-(phenylethynyl)pyridine"
+   ],
+   "canonical": "mpep"
+  },
+  {
+   "aliases": [
+    "bort"
+   ],
+   "canonical": "bortezomib"
+  },
+  {
+   "aliases": [
+    "[4ar-trans]-4,4a,5,6,7,8,8a,9-o-dihydro-5n-propyl-2h-pyrazo lo-3-4-quinoline hydrochloride"
+   ],
+   "canonical": "ly-171555"
+  },
+  {
+   "aliases": [
+    "bia 2-093",
+    "s-(-)-10-acetoxy-10,11-dihydro-5h-dibenzo/b,f/azepine-5-carboxamide"
+   ],
+   "canonical": "eslicarbazepine acetate"
+  },
+  {
+   "aliases": [
+    "pegylated interferon",
+    "pegylated ifn alpha-2b",
+    "pegylated interferon (ifn) alpha-2b",
+    "ifn"
+   ],
+   "canonical": "pegylated interferon alpha-2b"
+  },
+  {
+   "aliases": [
+    "tenofovir disoproxil fumarate"
+   ],
+   "canonical": "tdf"
+  },
+  {
+   "aliases": [
+    "cinacalcet hcl"
+   ],
+   "canonical": "cinacalcet"
+  },
+  {
+   "aliases": [
+    "simvastatinezetimibe",
+    "simvastatin 10 mg-ezetimibe 40 mg"
+   ],
+   "canonical": "simvastatin-ezetimibe"
+  },
+  {
+   "aliases": [
+    "3-benzenesulfonyl-7-(4-methyl-piperazin-1-yl)1h-indole"
+   ],
+   "canonical": "ro4368554"
+  },
+  {
+   "aliases": [
+    "n,n'-dibenzhydrylethane-1,2-diamine dihydrochloride"
+   ],
+   "canonical": "amn082"
+  },
+  {
+   "aliases": [
+    "ih636 grape seed proanthocyanidin extract",
+    "grape seed extract"
+   ],
+   "canonical": "gspe"
+  },
+  {
+   "aliases": [
+    "1-(2-phenethyl)-4-(2-pyridyl)-piperazine"
+   ],
+   "canonical": "umb24"
+  },
+  {
+   "aliases": [
+    "monohydroxyethylrutoside"
+   ],
+   "canonical": "monoher"
+  },
+  {
+   "aliases": [
+    "garcinielliptone fc"
+   ],
+   "canonical": "gfc"
+  },
+  {
+   "aliases": [
+    "aldehyde"
+   ],
+   "canonical": "acetaldehyde"
+  },
+  {
+   "aliases": [
+    "paracetamol",
+    "apap",
+    "aap"
+   ],
+   "canonical": "acetaminophen"
+  },
+  {
+   "aliases": [
+    "acetrizoate"
+   ],
+   "canonical": "vasurix polyvidone"
+  },
+  {
+   "aliases": [
+    "ach"
+   ],
+   "canonical": "acetylcholine"
+  },
+  {
+   "aliases": [
+    "cyclic adenosine 3',5'-monophosphate",
+    "cyclic adenosine monophosphate"
+   ],
+   "canonical": "camp"
+  },
+  {
+   "aliases": [
+    "adenosine diphosphate"
+   ],
+   "canonical": "adp"
+  },
+  {
+   "aliases": [
+    "adenosine triphosphate"
+   ],
+   "canonical": "atp"
+  },
+  {
+   "aliases": [
+    "acth"
+   ],
+   "canonical": "corticotropin"
+  },
+  {
+   "aliases": [
+    "albuterol"
+   ],
+   "canonical": "salbutamol"
+  },
+  {
+   "aliases": [
+    "ethanol"
+   ],
+   "canonical": "alcohol"
+  },
+  {
+   "aliases": [
+    "difluoromethylornithine"
+   ],
+   "canonical": "dfmo"
+  },
+  {
+   "aliases": [
+    "prostaglandin e1"
+   ],
+   "canonical": "pge1"
+  },
+  {
+   "aliases": [
+    "amantadine hydrochloride"
+   ],
+   "canonical": "amantadine"
+  },
+  {
+   "aliases": [
+    "ami"
+   ],
+   "canonical": "amiodarone"
+  },
+  {
+   "aliases": [
+    "elavil"
+   ],
+   "canonical": "amitriptyline"
+  },
+  {
+   "aliases": [
+    "nh3"
+   ],
+   "canonical": "ammonia"
+  },
+  {
+   "aliases": [
+    "quaternary ammonium"
+   ],
+   "canonical": "ammonium"
+  },
+  {
+   "aliases": [
+    "amb",
+    "amphotericin",
+    "amphothericin b",
+    "amphotercin b",
+    "fungizone"
+   ],
+   "canonical": "amphotericin b"
+  },
+  {
+   "aliases": [
+    "amp"
+   ],
+   "canonical": "ampicillin"
+  },
+  {
+   "aliases": [
+    "angiotension ii"
+   ],
+   "canonical": "angiotensin ii"
+  },
+  {
+   "aliases": [
+    "angiotensin-converting enzyme (ace) inhibitors",
+    "angiotensin-converting enzyme inhibitors",
+    "acei"
+   ],
+   "canonical": "ace inhibitor"
+  },
+  {
+   "aliases": [
+    "non-steroidal anti-inflammatory drugs",
+    "nonsteroidal anti-inflammatory drugs"
+   ],
+   "canonical": "nsaid"
+  },
+  {
+   "aliases": [
+    "apomophine"
+   ],
+   "canonical": "apomorphine"
+  },
+  {
+   "aliases": [
+    "[3h]-l-arginine"
+   ],
+   "canonical": "l-arginine"
+  },
+  {
+   "aliases": [
+    "arginine vasopressin"
+   ],
+   "canonical": "avp"
+  },
+  {
+   "aliases": [
+    "inorganic arsenic",
+    "inorganic as"
+   ],
+   "canonical": "ias"
+  },
+  {
+   "aliases": [
+    "potassium aspartate"
+   ],
+   "canonical": "aspartate"
+  },
+  {
+   "aliases": [
+    "asa",
+    "acetylsalicylic acid",
+    "acetylsalicylate"
+   ],
+   "canonical": "aspirin"
+  },
+  {
+   "aliases": [
+    "atracurium besylate"
+   ],
+   "canonical": "atracurium"
+  },
+  {
+   "aliases": [
+    "atropine sulfate",
+    "atropine sulphate"
+   ],
+   "canonical": "atropine"
+  },
+  {
+   "aliases": [
+    "5-azacytidine"
+   ],
+   "canonical": "5-azc"
+  },
+  {
+   "aliases": [
+    "aza"
+   ],
+   "canonical": "azathioprine"
+  },
+  {
+   "aliases": [
+    "beclomethasone dipropionate"
+   ],
+   "canonical": "beclomethasone"
+  },
+  {
+   "aliases": [
+    "gamma-hch",
+    "gamma-hexachlorocyclohexane",
+    "alpha-benzene hexachloride",
+    "gamma benzene hexachloride"
+   ],
+   "canonical": "lindane"
+  },
+  {
+   "aliases": [
+    "bzds"
+   ],
+   "canonical": "benzodiazepines"
+  },
+  {
+   "aliases": [
+    "bcc"
+   ],
+   "canonical": "bicuculline"
+  },
+  {
+   "aliases": [
+    "bile acid"
+   ],
+   "canonical": "bile salt"
+  },
+  {
+   "aliases": [
+    "bun",
+    "blood nitrogen urea",
+    "urea nitrogen"
+   ],
+   "canonical": "blood urea nitrogen"
+  },
+  {
+   "aliases": [
+    "bupivacaine hydrochloride"
+   ],
+   "canonical": "bupivacaine"
+  },
+  {
+   "aliases": [
+    "butylated hydroxyanisole"
+   ],
+   "canonical": "bha"
+  },
+  {
+   "aliases": [
+    "butyrylthiocholine"
+   ],
+   "canonical": "btc"
+  },
+  {
+   "aliases": [
+    "1,25(oh)2d"
+   ],
+   "canonical": "calcitriol"
+  },
+  {
+   "aliases": [
+    "calcium carbon-ate",
+    "caco3"
+   ],
+   "canonical": "calcium carbonate"
+  },
+  {
+   "aliases": [
+    "calcium channel blocking agents"
+   ],
+   "canonical": "calcium channel blockers"
+  },
+  {
+   "aliases": [
+    "cacl(2)",
+    "cacl2"
+   ],
+   "canonical": "calcium chloride"
+  },
+  {
+   "aliases": [
+    "carbamylcholin"
+   ],
+   "canonical": "carbachol"
+  },
+  {
+   "aliases": [
+    "cbz"
+   ],
+   "canonical": "carbamazepine"
+  },
+  {
+   "aliases": [
+    "mk-486"
+   ],
+   "canonical": "carbidopa"
+  },
+  {
+   "aliases": [
+    "n omercazole"
+   ],
+   "canonical": "carbimazole"
+  },
+  {
+   "aliases": [
+    "carbon dioxide"
+   ],
+   "canonical": "co2"
+  },
+  {
+   "aliases": [
+    "ccl4"
+   ],
+   "canonical": "carbon tetrachloride"
+  },
+  {
+   "aliases": [
+    "carmustine",
+    "1,3-bis-(2-chloroethyl)-1-nitrosourea",
+    "1,3-bis (2-chloroethyl)-1-nitrosoure"
+   ],
+   "canonical": "bcnu"
+  },
+  {
+   "aliases": [
+    "carteolol hydrochloride"
+   ],
+   "canonical": "carteolol"
+  },
+  {
+   "aliases": [
+    "cephalothin sodium"
+   ],
+   "canonical": "cephalothin"
+  },
+  {
+   "aliases": [
+    "chcl3"
+   ],
+   "canonical": "chloroform"
+  },
+  {
+   "aliases": [
+    "chlorpheniramine maleate"
+   ],
+   "canonical": "chlorpheniramine"
+  },
+  {
+   "aliases": [
+    "thorazine"
+   ],
+   "canonical": "chlorpromazine"
+  },
+  {
+   "aliases": [
+    "diabenese"
+   ],
+   "canonical": "chlorpropamide"
+  },
+  {
+   "aliases": [
+    "cddp",
+    "cisplatinum",
+    "cis-platin",
+    "cis-platinum"
+   ],
+   "canonical": "cisplatin"
+  },
+  {
+   "aliases": [
+    "leucovorin"
+   ],
+   "canonical": "folinic acid"
+  },
+  {
+   "aliases": [
+    "clomiphene"
+   ],
+   "canonical": "clomiphene citrate"
+  },
+  {
+   "aliases": [
+    "cocaine hydrochloride"
+   ],
+   "canonical": "cocaine"
+  },
+  {
+   "aliases": [
+    "codine"
+   ],
+   "canonical": "codeine"
+  },
+  {
+   "aliases": [
+    "ocs",
+    "oral contraception"
+   ],
+   "canonical": "oral contraceptives"
+  },
+  {
+   "aliases": [
+    "combined oral contraceptives"
+   ],
+   "canonical": "cocs"
+  },
+  {
+   "aliases": [
+    "contrast media",
+    "contrast medium",
+    "prc",
+    "contrast materials"
+   ],
+   "canonical": "contrast"
+  },
+  {
+   "aliases": [
+    "nondepolarizing neuromuscular blocking agents"
+   ],
+   "canonical": "nd-nmba"
+  },
+  {
+   "aliases": [
+    "dormex"
+   ],
+   "canonical": "hydrogen cyanamide"
+  },
+  {
+   "aliases": [
+    "chx"
+   ],
+   "canonical": "cycloheximide"
+  },
+  {
+   "aliases": [
+    "cyp",
+    "cya",
+    "ctx",
+    "cpm"
+   ],
+   "canonical": "cyclophosphamide"
+  },
+  {
+   "aliases": [
+    "ara-c",
+    "cytarabine",
+    "aracytine-c"
+   ],
+   "canonical": "cytosine arabinoside"
+  },
+  {
+   "aliases": [
+    "dtic"
+   ],
+   "canonical": "dacarbazine"
+  },
+  {
+   "aliases": [
+    "dnr"
+   ],
+   "canonical": "daunorubicin"
+  },
+  {
+   "aliases": [
+    "dfo",
+    "desferrioxamine",
+    "dfx"
+   ],
+   "canonical": "deferoxamine"
+  },
+  {
+   "aliases": [
+    "dehydroepiandrosterone"
+   ],
+   "canonical": "dhea"
+  },
+  {
+   "aliases": [
+    "sodium deoxycholate"
+   ],
+   "canonical": "deoxycholic acid"
+  },
+  {
+   "aliases": [
+    "desmethylimipramine",
+    "desipramine hcl"
+   ],
+   "canonical": "desipramine"
+  },
+  {
+   "aliases": [
+    "doca",
+    "3 alpha-hydroxy pregnane-21-diol-20-ones"
+   ],
+   "canonical": "deoxycorticosterone"
+  },
+  {
+   "aliases": [
+    "dex"
+   ],
+   "canonical": "dexamethasone"
+  },
+  {
+   "aliases": [
+    "dexamphetamine"
+   ],
+   "canonical": "d-amphetamine"
+  },
+  {
+   "aliases": [
+    "diamorphine",
+    "heroine"
+   ],
+   "canonical": "heroin"
+  },
+  {
+   "aliases": [
+    "hypaque"
+   ],
+   "canonical": "diatrizoate"
+  },
+  {
+   "aliases": [
+    "dcf",
+    "diclofenac sodium",
+    "voltarol"
+   ],
+   "canonical": "diclofenac"
+  },
+  {
+   "aliases": [
+    "dec"
+   ],
+   "canonical": "diethylcarbamazine"
+  },
+  {
+   "aliases": [
+    "diethylnitrosamine"
+   ],
+   "canonical": "den"
+  },
+  {
+   "aliases": [
+    "diethylpropion"
+   ],
+   "canonical": "dep"
+  },
+  {
+   "aliases": [
+    "diethylstilbestrol",
+    "diethylstilbesterol"
+   ],
+   "canonical": "des"
+  },
+  {
+   "aliases": [
+    "dimethyl sulphoxide"
+   ],
+   "canonical": "dmso"
+  },
+  {
+   "aliases": [
+    "n-nitrosodimethylamine"
+   ],
+   "canonical": "ndma"
+  },
+  {
+   "aliases": [
+    "dipyrone"
+   ],
+   "canonical": "metamizol"
+  },
+  {
+   "aliases": [
+    "dubutamine"
+   ],
+   "canonical": "dobutamine"
+  },
+  {
+   "aliases": [
+    "domperione"
+   ],
+   "canonical": "domperidone"
+  },
+  {
+   "aliases": [
+    "dosulepine hydrochloride",
+    "dothiepin hydrochloride"
+   ],
+   "canonical": "dothiepin"
+  },
+  {
+   "aliases": [
+    "dox",
+    "adriamycin",
+    "adr",
+    "dxr",
+    "myocet",
+    "doxil"
+   ],
+   "canonical": "doxorubicin"
+  },
+  {
+   "aliases": [
+    "chinese herbs"
+   ],
+   "canonical": "chinese herbal"
+  },
+  {
+   "aliases": [
+    "disodium edetate"
+   ],
+   "canonical": "calcium disodium edetate"
+  },
+  {
+   "aliases": [
+    "adrenaline"
+   ],
+   "canonical": "epinephrine"
+  },
+  {
+   "aliases": [
+    "17beta-estradiol"
+   ],
+   "canonical": "estradiol"
+  },
+  {
+   "aliases": [
+    "premarin"
+   ],
+   "canonical": "conjugated estrogens"
+  },
+  {
+   "aliases": [
+    "oestrogen"
+   ],
+   "canonical": "estrogen"
+  },
+  {
+   "aliases": [
+    "emb"
+   ],
+   "canonical": "ethambutol"
+  },
+  {
+   "aliases": [
+    "ethinyloestradiol",
+    "17alpha-ethinylestradiol",
+    "ethinylestradiol"
+   ],
+   "canonical": "ethinyl estradiol"
+  },
+  {
+   "aliases": [
+    "wr-2721"
+   ],
+   "canonical": "amifostine"
+  },
+  {
+   "aliases": [
+    "vp-16-213"
+   ],
+   "canonical": "etoposide"
+  },
+  {
+   "aliases": [
+    "n-[4-(5-nitro-2-furyl)-2-thiazolyl]-formamide"
+   ],
+   "canonical": "fanft"
+  },
+  {
+   "aliases": [
+    "ro15-1788"
+   ],
+   "canonical": "flumazenil"
+  },
+  {
+   "aliases": [
+    "5-fluorouracil",
+    "fluorouracil",
+    "5 flourouracil"
+   ],
+   "canonical": "5-fu"
+  },
+  {
+   "aliases": [
+    "fluoxetine hydrochloride"
+   ],
+   "canonical": "fluoxetine"
+  },
+  {
+   "aliases": [
+    "flurazepam"
+   ],
+   "canonical": "fzp"
+  },
+  {
+   "aliases": [
+    "hfde",
+    "hexafluorodiethyl ether",
+    "fluorthyl"
+   ],
+   "canonical": "flurothyl"
+  },
+  {
+   "aliases": [
+    "folate"
+   ],
+   "canonical": "folic acid"
+  },
+  {
+   "aliases": [
+    "gamma-aminobutyric acid",
+    "gamma-aminobutyric acidb",
+    "r-aminobutyric acid"
+   ],
+   "canonical": "gaba"
+  },
+  {
+   "aliases": [
+    "d-galactose"
+   ],
+   "canonical": "galactose"
+  },
+  {
+   "aliases": [
+    "galanthamine hydrobromide"
+   ],
+   "canonical": "galantamine"
+  },
+  {
+   "aliases": [
+    "gentamicin sulfate"
+   ],
+   "canonical": "gentamicin"
+  },
+  {
+   "aliases": [
+    "glyburide"
+   ],
+   "canonical": "glibenclamide"
+  },
+  {
+   "aliases": [
+    "saccharic acid",
+    "glucaric acid"
+   ],
+   "canonical": "d-glucarates"
+  },
+  {
+   "aliases": [
+    "dextrose",
+    "glu",
+    "d-glucose"
+   ],
+   "canonical": "glucose"
+  },
+  {
+   "aliases": [
+    "gsh",
+    "reduced glutathione"
+   ],
+   "canonical": "glutathione"
+  },
+  {
+   "aliases": [
+    "gtn",
+    "glyceryl trinitrate",
+    "ntg",
+    "nitrolingual"
+   ],
+   "canonical": "nitroglycerin"
+  },
+  {
+   "aliases": [
+    "l-alpha-glyceryl-phosphorylcholine",
+    "l-alpha-glycerylphosphorylcholine"
+   ],
+   "canonical": "l-alpha-gfc"
+  },
+  {
+   "aliases": [
+    "glycopyrronium"
+   ],
+   "canonical": "glycopyrrolate"
+  },
+  {
+   "aliases": [
+    "guanosine 3',5'-cyclic monophosphate"
+   ],
+   "canonical": "cgmp"
+  },
+  {
+   "aliases": [
+    "hal"
+   ],
+   "canonical": "haloperidol"
+  },
+  {
+   "aliases": [
+    "1-bromo-1-chloro-2,2,2-trifluoroethane"
+   ],
+   "canonical": "halothane"
+  },
+  {
+   "aliases": [
+    "hemicholinium"
+   ],
+   "canonical": "hemicholinium-3"
+  },
+  {
+   "aliases": [
+    "ufh",
+    "unfractionated heparin sodium",
+    "unfractionated heparin"
+   ],
+   "canonical": "heparin"
+  },
+  {
+   "aliases": [
+    "low-molecular-weight heparin"
+   ],
+   "canonical": "lmwh"
+  },
+  {
+   "aliases": [
+    "hepatitis b virus e antigen",
+    "hepatitis b e antigen"
+   ],
+   "canonical": "hbeag"
+  },
+  {
+   "aliases": [
+    "hepatitis b surface antigen",
+    "hbs ag",
+    "hepatitis b virus surface antigen"
+   ],
+   "canonical": "hbsag"
+  },
+  {
+   "aliases": [
+    "hmm"
+   ],
+   "canonical": "hexamethylmelamine"
+  },
+  {
+   "aliases": [
+    "hydrochlorothiazide",
+    "hctc"
+   ],
+   "canonical": "hctz"
+  },
+  {
+   "aliases": [
+    "hydrocortisone"
+   ],
+   "canonical": "cortisol"
+  },
+  {
+   "aliases": [
+    "h2o2"
+   ],
+   "canonical": "hydrogen peroxide"
+  },
+  {
+   "aliases": [
+    "hydroxychloroquine sulfate"
+   ],
+   "canonical": "hydroxychloroquine"
+  },
+  {
+   "aliases": [
+    "5-hydroxyindoleacetic acid"
+   ],
+   "canonical": "5-hiaa"
+  },
+  {
+   "aliases": [
+    "5-htp"
+   ],
+   "canonical": "5-hydroxytryptophan"
+  },
+  {
+   "aliases": [
+    "ifo",
+    "ifs",
+    "ifx"
+   ],
+   "canonical": "ifosfamide"
+  },
+  {
+   "aliases": [
+    "idm"
+   ],
+   "canonical": "indomethacin"
+  },
+  {
+   "aliases": [
+    "ioxaglate"
+   ],
+   "canonical": "hexabrix"
+  },
+  {
+   "aliases": [
+    "0,0'-diisopropyl phosphorofluoridate",
+    "diisopropylfluorophosphate"
+   ],
+   "canonical": "dfp"
+  },
+  {
+   "aliases": [
+    "isoniazide"
+   ],
+   "canonical": "isoniazid"
+  },
+  {
+   "aliases": [
+    "iso",
+    "isoprenaline",
+    "isph"
+   ],
+   "canonical": "isoproterenol"
+  },
+  {
+   "aliases": [
+    "kainate"
+   ],
+   "canonical": "kainic acid"
+  },
+  {
+   "aliases": [
+    "ketamine hydrochloride"
+   ],
+   "canonical": "ketamine"
+  },
+  {
+   "aliases": [
+    "dilevalol"
+   ],
+   "canonical": "labetalol"
+  },
+  {
+   "aliases": [
+    "l-dopa",
+    "l-3,4-dihydroxyphenylalanine",
+    "l-dihydroxyphenylalanine"
+   ],
+   "canonical": "levodopa"
+  },
+  {
+   "aliases": [
+    "lignocaine",
+    "lidocaine hydrochloride"
+   ],
+   "canonical": "lidocaine"
+  },
+  {
+   "aliases": [
+    "lipid hydroperoxides"
+   ],
+   "canonical": "lpo"
+  },
+  {
+   "aliases": [
+    "lomustine",
+    "1-(2-chloroethyl)-3-cyclohexyl-1-nitrosourea"
+   ],
+   "canonical": "ccnu"
+  },
+  {
+   "aliases": [
+    "mda"
+   ],
+   "canonical": "malondialdehyde"
+  },
+  {
+   "aliases": [
+    "meperidine"
+   ],
+   "canonical": "pethidine"
+  },
+  {
+   "aliases": [
+    "mepivacaine hydrochloride"
+   ],
+   "canonical": "mepivacaine"
+  },
+  {
+   "aliases": [
+    "metformin hydrochloride"
+   ],
+   "canonical": "metformin"
+  },
+  {
+   "aliases": [
+    "meth",
+    "map",
+    "metamphetamine"
+   ],
+   "canonical": "methamphetamine"
+  },
+  {
+   "aliases": [
+    "mtx",
+    "methothexate"
+   ],
+   "canonical": "methotrexate"
+  },
+  {
+   "aliases": [
+    "3-methoxy-4-hydroxyphenethyleneglycol"
+   ],
+   "canonical": "mhpg"
+  },
+  {
+   "aliases": [
+    "alpha-methyldopa",
+    "methyl dopa",
+    "aldomet"
+   ],
+   "canonical": "methyldopa"
+  },
+  {
+   "aliases": [
+    "n-methyl-n-nitrosourea"
+   ],
+   "canonical": "n-nitroso-n-methylurea"
+  },
+  {
+   "aliases": [
+    "ivmp"
+   ],
+   "canonical": "methylprednisolone"
+  },
+  {
+   "aliases": [
+    "mexitil-perlongets"
+   ],
+   "canonical": "mexiletine"
+  },
+  {
+   "aliases": [
+    "midazolam hydrochloride",
+    "midazolan"
+   ],
+   "canonical": "midazolam"
+  },
+  {
+   "aliases": [
+    "morphine sulfate"
+   ],
+   "canonical": "morphine"
+  },
+  {
+   "aliases": [
+    "fmlp"
+   ],
+   "canonical": "formyl-methionyl-leucyl-phenylalanine"
+  },
+  {
+   "aliases": [
+    "ipratropium bromide"
+   ],
+   "canonical": "ipratropium"
+  },
+  {
+   "aliases": [
+    "nicotinamide adenine dinucleotide phosphate"
+   ],
+   "canonical": "nadph"
+  },
+  {
+   "aliases": [
+    "neostigmine"
+   ],
+   "canonical": "prostigmine"
+  },
+  {
+   "aliases": [
+    "netilmicin sulfate"
+   ],
+   "canonical": "netilmicin"
+  },
+  {
+   "aliases": [
+    "sermion"
+   ],
+   "canonical": "nicergoline"
+  },
+  {
+   "aliases": [
+    "nicotinic acid amide",
+    "niacinamide"
+   ],
+   "canonical": "naa"
+  },
+  {
+   "aliases": [
+    "adalat"
+   ],
+   "canonical": "nifedipine"
+  },
+  {
+   "aliases": [
+    "nimo"
+   ],
+   "canonical": "nimodipine"
+  },
+  {
+   "aliases": [
+    "nitroprusside",
+    "sodium nitroprusside"
+   ],
+   "canonical": "snp"
+  },
+  {
+   "aliases": [
+    "noradrenaline",
+    "l-norepinephrine"
+   ],
+   "canonical": "norepinephrine"
+  },
+  {
+   "aliases": [
+    "aventyl"
+   ],
+   "canonical": "nortriptyline"
+  },
+  {
+   "aliases": [
+    "op compound"
+   ],
+   "canonical": "organophosphorus (op) poisons"
+  },
+  {
+   "aliases": [
+    "strophantine g"
+   ],
+   "canonical": "ouabain"
+  },
+  {
+   "aliases": [
+    "para-aminohippurate",
+    "pah"
+   ],
+   "canonical": "p-aminohippuric acid"
+  },
+  {
+   "aliases": [
+    "papaverine hydrochloride"
+   ],
+   "canonical": "papaverine"
+  },
+  {
+   "aliases": [
+    "penicillamine",
+    "d-pen"
+   ],
+   "canonical": "d-penicillamine"
+  },
+  {
+   "aliases": [
+    "penicillin-g potassium",
+    "benzylpenicillin"
+   ],
+   "canonical": "penicillin g"
+  },
+  {
+   "aliases": [
+    "pentamidine isethionate"
+   ],
+   "canonical": "pentamidine"
+  },
+  {
+   "aliases": [
+    "sodium pentobarbital"
+   ],
+   "canonical": "pentobarbital"
+  },
+  {
+   "aliases": [
+    "trental",
+    "pentoxyifylline"
+   ],
+   "canonical": "pentoxifylline"
+  },
+  {
+   "aliases": [
+    "pentylenetetrazole",
+    "pentylenetetrazol",
+    "pentylenetetrezol",
+    "pentetrazol",
+    "metrazol"
+   ],
+   "canonical": "ptz"
+  },
+  {
+   "aliases": [
+    "pcp"
+   ],
+   "canonical": "phencyclidine"
+  },
+  {
+   "aliases": [
+    "phenobarbitone",
+    "luminal"
+   ],
+   "canonical": "phenobarbital"
+  },
+  {
+   "aliases": [
+    "phe"
+   ],
+   "canonical": "phenylephrine"
+  },
+  {
+   "aliases": [
+    "phenylpropanolamine",
+    "dexatrim"
+   ],
+   "canonical": "ppa"
+  },
+  {
+   "aliases": [
+    "dph",
+    "diphenylhydantoin"
+   ],
+   "canonical": "phenytoin"
+  },
+  {
+   "aliases": [
+    "phophorylcreatine"
+   ],
+   "canonical": "phosphorylcreatine"
+  },
+  {
+   "aliases": [
+    "organophosphorus",
+    "organophosphorous",
+    "ops"
+   ],
+   "canonical": "organophosphate"
+  },
+  {
+   "aliases": [
+    "physostigmine"
+   ],
+   "canonical": "eserine"
+  },
+  {
+   "aliases": [
+    "ptx"
+   ],
+   "canonical": "picrotoxin"
+  },
+  {
+   "aliases": [
+    "pilo",
+    "pilocarpine nitrate"
+   ],
+   "canonical": "pilocarpine"
+  },
+  {
+   "aliases": [
+    "piperacillin sodium"
+   ],
+   "canonical": "piperacillin"
+  },
+  {
+   "aliases": [
+    "green tea",
+    "hibiscus rosa sinensis",
+    "ethanolic extract of terminalia chebula fruits",
+    "extract of daucus carota seeds",
+    "daucus carota extract",
+    "terminalia chebula",
+    "t. chebula extract"
+   ],
+   "canonical": "dce"
+  },
+  {
+   "aliases": [
+    "peg 400",
+    "polyethylene glycol"
+   ],
+   "canonical": "polyethylene glycol 400"
+  },
+  {
+   "aliases": [
+    "pralidoxime-2-chloride"
+   ],
+   "canonical": "2pam"
+  },
+  {
+   "aliases": [
+    "pdn"
+   ],
+   "canonical": "prednisone"
+  },
+  {
+   "aliases": [
+    "pregnanolone",
+    "3alpha-hydroxy-5alpha-pregnan-20-one",
+    "3alpha-hydroxy-5beta-pregnan-20-one"
+   ],
+   "canonical": "allopregnanolone"
+  },
+  {
+   "aliases": [
+    "procyclidine"
+   ],
+   "canonical": "procyclindine"
+  },
+  {
+   "aliases": [
+    "progestogens",
+    "3 alpha-hydroxy pregnane-20-ones"
+   ],
+   "canonical": "progesterone"
+  },
+  {
+   "aliases": [
+    "propanolol"
+   ],
+   "canonical": "propranolol"
+  },
+  {
+   "aliases": [
+    "propylthiouracil",
+    "propylthio- uracil"
+   ],
+   "canonical": "ptu"
+  },
+  {
+   "aliases": [
+    "pgs",
+    "prostanoids"
+   ],
+   "canonical": "prostaglandin"
+  },
+  {
+   "aliases": [
+    "pgi2"
+   ],
+   "canonical": "prostacyclin"
+  },
+  {
+   "aliases": [
+    "puromycin aminonucleoside",
+    "aminonucleoside",
+    "amns",
+    "puromycin amino-nucleoside"
+   ],
+   "canonical": "pan"
+  },
+  {
+   "aliases": [
+    "pyridoxine hydrochloride"
+   ],
+   "canonical": "pyridoxine"
+  },
+  {
+   "aliases": [
+    "pyrrolidone"
+   ],
+   "canonical": "pyrrolidinone"
+  },
+  {
+   "aliases": [
+    "quinine sulfate"
+   ],
+   "canonical": "quinine"
+  },
+  {
+   "aliases": [
+    "rifampin"
+   ],
+   "canonical": "rifampicin"
+  },
+  {
+   "aliases": [
+    "ritodrin-hcl"
+   ],
+   "canonical": "ritodrine"
+  },
+  {
+   "aliases": [
+    "sulfasalazine"
+   ],
+   "canonical": "sulphasalazine"
+  },
+  {
+   "aliases": [
+    "stx"
+   ],
+   "canonical": "saxitoxin"
+  },
+  {
+   "aliases": [
+    "hyoscine"
+   ],
+   "canonical": "scopolamine"
+  },
+  {
+   "aliases": [
+    "5-ht",
+    "5-hydroxytryptamine",
+    "5-hydroxytryptamin1a",
+    "5-hydroxytryptamine4",
+    "5-hydroxytriptamine"
+   ],
+   "canonical": "serotonin"
+  },
+  {
+   "aliases": [
+    "silver sulphadiazine"
+   ],
+   "canonical": "agsd"
+  },
+  {
+   "aliases": [
+    "cholecystokinin octapeptide"
+   ],
+   "canonical": "cck-8"
+  },
+  {
+   "aliases": [
+    "nacl"
+   ],
+   "canonical": "sodium chloride"
+  },
+  {
+   "aliases": [
+    "monosodium glutamate"
+   ],
+   "canonical": "msg"
+  },
+  {
+   "aliases": [
+    "sotalol"
+   ],
+   "canonical": "d,l-sotalol"
+  },
+  {
+   "aliases": [
+    "spiranolactone"
+   ],
+   "canonical": "spironolactone"
+  },
+  {
+   "aliases": [
+    "streptozotocin",
+    "streptozocin"
+   ],
+   "canonical": "stz"
+  },
+  {
+   "aliases": [
+    "strychnine"
+   ],
+   "canonical": "str"
+  },
+  {
+   "aliases": [
+    "suxamethonium",
+    "scoline",
+    "sch",
+    "suxamethonium chloride"
+   ],
+   "canonical": "succinylcholine"
+  },
+  {
+   "aliases": [
+    "tam"
+   ],
+   "canonical": "tamoxifen"
+  },
+  {
+   "aliases": [
+    "delta 9-tetrahydrocannabinol"
+   ],
+   "canonical": "thc"
+  },
+  {
+   "aliases": [
+    "thiamine pyrophosphate"
+   ],
+   "canonical": "tpp"
+  },
+  {
+   "aliases": [
+    "thiotepa"
+   ],
+   "canonical": "tspa"
+  },
+  {
+   "aliases": [
+    "thiopental",
+    "sodium thiopenthal",
+    "sodium thiopental",
+    "sodium pentothal"
+   ],
+   "canonical": "thiopentone"
+  },
+  {
+   "aliases": [
+    "mellaril"
+   ],
+   "canonical": "thioridazine"
+  },
+  {
+   "aliases": [
+    "txb2"
+   ],
+   "canonical": "thromboxane b2"
+  },
+  {
+   "aliases": [
+    "antithyroidmedications",
+    "anti-thyroid drugs"
+   ],
+   "canonical": "antithyroid medications"
+  },
+  {
+   "aliases": [
+    "levothyroxine"
+   ],
+   "canonical": "thyroxine"
+  },
+  {
+   "aliases": [
+    "timolol maleate"
+   ],
+   "canonical": "timolol"
+  },
+  {
+   "aliases": [
+    "tobramycin sulfate",
+    "tobramicyn"
+   ],
+   "canonical": "tobramycin"
+  },
+  {
+   "aliases": [
+    "tamca",
+    "tna",
+    "txa",
+    "amca"
+   ],
+   "canonical": "tranexamic acid"
+  },
+  {
+   "aliases": [
+    "neuroleptic medications",
+    "neuroleptic drugs"
+   ],
+   "canonical": "neuroleptic"
+  },
+  {
+   "aliases": [
+    "all- trans-retinoic acid"
+   ],
+   "canonical": "atra"
+  },
+  {
+   "aliases": [
+    "triazolo"
+   ],
+   "canonical": "triazolam"
+  },
+  {
+   "aliases": [
+    "triacylglycerol"
+   ],
+   "canonical": "triglyceride"
+  },
+  {
+   "aliases": [
+    "trihexyphenidyl hydrochloride"
+   ],
+   "canonical": "trihexyphenidyl"
+  },
+  {
+   "aliases": [
+    "trimethaphan",
+    "trimetaphan"
+   ],
+   "canonical": "tmp"
+  },
+  {
+   "aliases": [
+    "trimipramine"
+   ],
+   "canonical": "tri"
+  },
+  {
+   "aliases": [
+    "trp"
+   ],
+   "canonical": "tryptophan"
+  },
+  {
+   "aliases": [
+    "urate"
+   ],
+   "canonical": "uric acid"
+  },
+  {
+   "aliases": [
+    "uridine"
+   ],
+   "canonical": "urd"
+  },
+  {
+   "aliases": [
+    "urotensin-ii"
+   ],
+   "canonical": "u-ii"
+  },
+  {
+   "aliases": [
+    "udca"
+   ],
+   "canonical": "ursodeoxycholic acid"
+  },
+  {
+   "aliases": [
+    "valproate",
+    "valproic acid",
+    "dvp",
+    "divalproex sodium",
+    "sodium valproate",
+    "divalproex"
+   ],
+   "canonical": "vpa"
+  },
+  {
+   "aliases": [
+    "vcm"
+   ],
+   "canonical": "vancomycin"
+  },
+  {
+   "aliases": [
+    "vecuronium"
+   ],
+   "canonical": "vecuronium bromide"
+  },
+  {
+   "aliases": [
+    "vincristine sulfate",
+    "vincristin"
+   ],
+   "canonical": "vincristine"
+  },
+  {
+   "aliases": [
+    "vds"
+   ],
+   "canonical": "vindesine"
+  },
+  {
+   "aliases": [
+    "sodium warfarin",
+    "coumadin"
+   ],
+   "canonical": "warfarin"
+  },
+  {
+   "aliases": [
+    "rauwolscine"
+   ],
+   "canonical": "yohimbine"
+  },
+  {
+   "aliases": [
+    "gamma-carboxylated"
+   ],
+   "canonical": "gamma-carboxyglutamate"
+  },
+  {
+   "aliases": [
+    "sodium 2-mercaptoethane sulphonate",
+    "sodium 2-sulfanylethanesulfonate"
+   ],
+   "canonical": "mesna"
+  },
+  {
+   "aliases": [
+    "3-mercaptopropionic acid"
+   ],
+   "canonical": "mpa"
+  },
+  {
+   "aliases": [
+    "dopac"
+   ],
+   "canonical": "3,4-dihydroxyphenylacetic acid"
+  },
+  {
+   "aliases": [
+    "5,7-dihydroxytryptamine"
+   ],
+   "canonical": "5,7-dht"
+  },
+  {
+   "aliases": [
+    "epsilon-aminocaproic acid",
+    "amino"
+   ],
+   "canonical": "eaca"
+  },
+  {
+   "aliases": [
+    "zidovudine",
+    "azidothymidine",
+    "zdv",
+    "3'-azido-2',3'-deoxythymidine",
+    "3'-azido-3'dideoxythymidine"
+   ],
+   "canonical": "azt"
+  },
+  {
+   "aliases": [
+    "prostaglandin e2",
+    "pge(2)",
+    "prostaglandin (pg) e2"
+   ],
+   "canonical": "pge2"
+  },
+  {
+   "aliases": [
+    "prostaglandin f2 alpha",
+    "pgf2 alpha"
+   ],
+   "canonical": "pgf2alpha"
+  },
+  {
+   "aliases": [
+    "epirubicine"
+   ],
+   "canonical": "epirubicin"
+  },
+  {
+   "aliases": [
+    "escitalopram"
+   ],
+   "canonical": "citalopram"
+  },
+  {
+   "aliases": [
+    "isotretinoin",
+    "13-cis-retinoic acid"
+   ],
+   "canonical": "cis-ra"
+  },
+  {
+   "aliases": [
+    "1-methyl-4-phenyl-1,2,3,6-tetrahydropyridine"
+   ],
+   "canonical": "mptp"
+  },
+  {
+   "aliases": [
+    "tmp-smz",
+    "trimethoprim-sulfamethoxazole",
+    "trimethoprim-sulfomethoxazole",
+    "cotrimoxazole"
+   ],
+   "canonical": "co-trimoxazole"
+  },
+  {
+   "aliases": [
+    "calcitonin gene-related peptide"
+   ],
+   "canonical": "cgrp"
+  },
+  {
+   "aliases": [
+    "disoprivan"
+   ],
+   "canonical": "propofol"
+  },
+  {
+   "aliases": [
+    "alf"
+   ],
+   "canonical": "alfentanil"
+  },
+  {
+   "aliases": [
+    "bpd",
+    "bepridil hydrochloride"
+   ],
+   "canonical": "bepridil"
+  },
+  {
+   "aliases": [
+    "ddi",
+    "2'3' dideoxyinosine"
+   ],
+   "canonical": "didanosine"
+  },
+  {
+   "aliases": [
+    "cbdca"
+   ],
+   "canonical": "carboplatin"
+  },
+  {
+   "aliases": [
+    "n-methyl-d-aspartate",
+    "n-methyl-d-aspartic acid"
+   ],
+   "canonical": "nmda"
+  },
+  {
+   "aliases": [
+    "dizocilpine",
+    "mk801",
+    "dizocilpine maleate"
+   ],
+   "canonical": "mk-801"
+  },
+  {
+   "aliases": [
+    "fk506",
+    "fk 506",
+    "tac",
+    "fujimycine"
+   ],
+   "canonical": "tacrolimus"
+  },
+  {
+   "aliases": [
+    "csa",
+    "cyclosporin a",
+    "cyclosporin",
+    "cyclosporine a"
+   ],
+   "canonical": "cyclosporine"
+  },
+  {
+   "aliases": [
+    "crack"
+   ],
+   "canonical": "crack cocaine"
+  },
+  {
+   "aliases": [
+    "6-hydroxydopamine"
+   ],
+   "canonical": "6-ohda"
+  },
+  {
+   "aliases": [
+    "bupropion hcl",
+    "zyban",
+    "bupropion hydrochloride"
+   ],
+   "canonical": "bupropion"
+  },
+  {
+   "aliases": [
+    "mmc"
+   ],
+   "canonical": "mitomycin c"
+  },
+  {
+   "aliases": [
+    "lhrh-a"
+   ],
+   "canonical": "leuprolide acetate"
+  },
+  {
+   "aliases": [
+    "interferon-alpha"
+   ],
+   "canonical": "interferon-alpha-2b"
+  },
+  {
+   "aliases": [
+    "taxol",
+    "pac"
+   ],
+   "canonical": "paclitaxel"
+  },
+  {
+   "aliases": [
+    "tc99m-sestamibi",
+    "sestamibi"
+   ],
+   "canonical": "technetium-99m sestamibi"
+  },
+  {
+   "aliases": [
+    "(s)-(-)-3-bromo-n-[(1-ethyl-2-pyrrolidinyl)methyl]-2,6-dimethoxybenz amide"
+   ],
+   "canonical": "remoxipride"
+  },
+  {
+   "aliases": [
+    "selective serotonin reuptake inhibitor",
+    "serotonin reuptake inhibitors"
+   ],
+   "canonical": "ssris"
+  },
+  {
+   "aliases": [
+    "cyproterone acetate"
+   ],
+   "canonical": "cpa"
+  },
+  {
+   "aliases": [
+    "thiobarbituric acid reactive substances"
+   ],
+   "canonical": "tbars"
+  },
+  {
+   "aliases": [
+    "cfcs"
+   ],
+   "canonical": "chlorofluorocarbons"
+  },
+  {
+   "aliases": [
+    "dietary sodium chloride"
+   ],
+   "canonical": "salt"
+  },
+  {
+   "aliases": [
+    "nahco3"
+   ],
+   "canonical": "sodium bicarbonate"
+  },
+  {
+   "aliases": [
+    "kytril"
+   ],
+   "canonical": "granisetron"
+  },
+  {
+   "aliases": [
+    "sumatriptan succinate"
+   ],
+   "canonical": "sumatriptan"
+  },
+  {
+   "aliases": [
+    "glutamine",
+    "l-glutamic acid",
+    "glutamic acid"
+   ],
+   "canonical": "glutamate"
+  },
+  {
+   "aliases": [
+    "hexamethonium chloride"
+   ],
+   "canonical": "hexamethonium"
+  },
+  {
+   "aliases": [
+    "mdma",
+    "3,4-methylenedioxymethamphetamine"
+   ],
+   "canonical": "ecstasy"
+  },
+  {
+   "aliases": [
+    "fenoldopam mesylate"
+   ],
+   "canonical": "fenoldopam"
+  },
+  {
+   "aliases": [
+    "lam",
+    "3tc",
+    "2',3'-dideoxy cytosine",
+    "lamivudin"
+   ],
+   "canonical": "lamivudine"
+  },
+  {
+   "aliases": [
+    "nitro-l-arginine methyl ester",
+    "n(g)-nitro-l-arginine methyl ester",
+    "n-nitro-l-arginine-methyl ester"
+   ],
+   "canonical": "l-name"
+  },
+  {
+   "aliases": [
+    "l-noarg",
+    "nomega-nitro-l-arginine",
+    "ng-nitro-l-arginine"
+   ],
+   "canonical": "lnna"
+  },
+  {
+   "aliases": [
+    "citric acid"
+   ],
+   "canonical": "citrate"
+  },
+  {
+   "aliases": [
+    "lactic acid"
+   ],
+   "canonical": "lactate"
+  },
+  {
+   "aliases": [
+    "alendronate sodium"
+   ],
+   "canonical": "alendronate"
+  },
+  {
+   "aliases": [
+    "fluorescein sodium"
+   ],
+   "canonical": "fluorescein"
+  },
+  {
+   "aliases": [
+    "radiolabeled metaiodobenzylguanidine",
+    "iodine-125-metaiodobenzylguanidine"
+   ],
+   "canonical": "mibg"
+  },
+  {
+   "aliases": [
+    "oxidized glutathione"
+   ],
+   "canonical": "gssg"
+  },
+  {
+   "aliases": [
+    "alpha-methyltyrosine"
+   ],
+   "canonical": "alpha-methyl-para-tyrosine"
+  },
+  {
+   "aliases": [
+    "levcromakalim"
+   ],
+   "canonical": "cromakalim"
+  },
+  {
+   "aliases": [
+    "los",
+    "dup 753"
+   ],
+   "canonical": "losartan"
+  },
+  {
+   "aliases": [
+    "1,2-dimethylhydrazine"
+   ],
+   "canonical": "1,2-dmh"
+  },
+  {
+   "aliases": [
+    "statins"
+   ],
+   "canonical": "simvastatin"
+  },
+  {
+   "aliases": [
+    "nevirapine"
+   ],
+   "canonical": "nvp"
+  },
+  {
+   "aliases": [
+    "5'-n-ethylcarboxamidoadenosine"
+   ],
+   "canonical": "neca"
+  },
+  {
+   "aliases": [
+    "methscopolamine"
+   ],
+   "canonical": "methyl scopolamine"
+  },
+  {
+   "aliases": [
+    "combination of amoxicillin and clavulanic acid",
+    "amoxicillin-clavulanic acid"
+   ],
+   "canonical": "amoxicillin-clavulanate"
+  },
+  {
+   "aliases": [
+    "srl",
+    "rapamycin",
+    "rapa",
+    "sirolmus"
+   ],
+   "canonical": "sirolimus"
+  },
+  {
+   "aliases": [
+    "raloxifene hydrochloride"
+   ],
+   "canonical": "raloxifene"
+  },
+  {
+   "aliases": [
+    "vgb",
+    "gamma-vinyl-gaba",
+    "gvg",
+    "d,l-4-amino-hex-5-enoic acid"
+   ],
+   "canonical": "vigabatrin"
+  },
+  {
+   "aliases": [
+    "d-med"
+   ],
+   "canonical": "dexmedetomidine"
+  },
+  {
+   "aliases": [
+    "alpha-tocopherol",
+    "alpha-tac",
+    "alpha-t",
+    "alpha-tocopherol acetate"
+   ],
+   "canonical": "alpha-tc"
+  },
+  {
+   "aliases": [
+    "angiotensin-releasing blocker"
+   ],
+   "canonical": "arb"
+  },
+  {
+   "aliases": [
+    "adenosine a2a/a1 receptor antagonist"
+   ],
+   "canonical": "adenosine a(2a)/a(1) receptor antagonist"
+  },
+  {
+   "aliases": [
+    "icrf-187"
+   ],
+   "canonical": "dexrazoxane"
+  }
+ ],
+ "version": "bc5cdr-corpus-1"
+}

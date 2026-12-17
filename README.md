@@ -38,6 +38,17 @@ the scorer knows that a brand and its generic are one drug:
 Located F1 did not move: the model found the same facts both times. Twenty-four points of strict F1
 were wording.
 
+The demo is invented, so here is the same trap on public data: Claude Haiku 5.5 on the 500 test
+abstracts of BC5CDR, a public corpus of chemicals and diseases.
+
+| | Strict F1 | Located F1 | Located pairs wrong only by name |
+|---|---|---|---|
+| names compared as written (`--no-vocab`) | 0.710 | 0.801 | 354 |
+| with the vocabulary | 0.765 | 0.801 | 140 |
+
+Five and a half points of strict F1 (95% interval 4.7 to 6.4) were wording. The predictions, the
+scorecards and the steps to rebuild them are in [examples/bc5cdr](examples/bc5cdr/).
+
 ## What Iruka is, and is not
 
 It is a scorer for **span-grounded, typed fact extraction**: each fact has a type, a span in the
@@ -231,7 +242,8 @@ Everything domain-specific is one JSON file. Nothing in the scorer knows about t
 6. `iruka check`, then `iruka freeze`.
 
 [examples/invoices](examples/invoices/) is the same scorer on invoices, with no intents and no
-safety block. Config reference: [docs/data-format.md](docs/data-format.md).
+safety block. [examples/bc5cdr](examples/bc5cdr/) is a public corpus with real model output.
+Config reference: [docs/data-format.md](docs/data-format.md).
 
 ### Already using LangExtract?
 

@@ -84,9 +84,11 @@ hashable. The Python API takes the same structure inline if you want to build it
 ## Not here yet
 
 - An interval on a single run's F1, and intervals on changes other than strict and located F1.
+- More than one accepted name on a gold fact. A document often names one thing two ways ("vancomycin
+  (VCM)"), and today the key holds one of them; the rest has to go in the vocabulary. The BC5CDR case
+  ran into this.
 - Relation and nested-structure scoring. Facts are flat.
 - A stemming rule for free-text names ("extraction" ~ "extract").
 - Per-document breakdowns in the scorecard (they would need document ids).
 - A gold hash for scorecards made through the Python API. Pass `gold_sha256` yourself; without it
   `compare` treats the scorecard as not comparable.
-- Windows is untested. Files are opened as UTF-8 and the demo JSONL is pinned to LF, but no CI job runs there.
