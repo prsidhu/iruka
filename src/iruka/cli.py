@@ -17,7 +17,7 @@ import os
 import sys
 
 from . import freeze, report, review
-from .config import ConfigError, load_domain
+from .config import ConfigError, load_domain, load_json
 from .scorecard import score
 
 EXIT_OK, EXIT_GATE, EXIT_USAGE = 0, 1, 2
@@ -132,8 +132,10 @@ def cmd_freeze(a):
 
 
 def cmd_compare(a):
-    with open(a.a) as fa, open(a.b) as fb:
-        ca, cb = json.load(fa), json.load(fb)
+    ca, cb = load_json(a.a, "scorecard"), load_json(a.b, "scorecard")
+    for path, card in ((a.a, ca), (a.b, cb)):
+        if not isinstance(card, dict) or "meta" not in card or "headline" not in card:
+            raise ConfigError("%s is not an Iruka scorecard.json" % path)
     differ = report.comparable(ca, cb)
     if differ and not a.force:
         raise ConfigError("these scorecards are not comparable: %s differ. They were measured with different rulers "
@@ -166,9 +168,7 @@ def cmd_review_sheet(a):
 
 
 def cmd_review_tally(a):
-    with open(a.key) as fh:
-        key = json.load(fh)
-    out = review.tally(a.sheet, key)
+    out = review.tally(a.sheet, load_json(a.key, "review key"))
     if a.out:
         _write_json(a.out, out)
     print(json.dumps(out, indent=2))

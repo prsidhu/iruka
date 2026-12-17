@@ -235,7 +235,7 @@ More: [docs/design-decisions.md](docs/design-decisions.md).
 ## Development
 
 ```bash
-python -m unittest          # 55 tests, no dependencies
+python -m unittest          # no dependencies
 python examples/dental/make_demo.py   # rebuild the demo data
 ```
 

@@ -38,6 +38,7 @@ class Vocab:
         self.category_names = frozenset(canon(c) for c in data.get("categories") or {})
         # alias token tuple -> (replacement tokens, tags, category)
         self._index = {}
+        self._clashes = []
         for e in data.get("entries") or ():
             target = canon(e["canonical"]).split()
             for alias in [e["canonical"], *(e.get("aliases") or ())]:
@@ -55,7 +56,9 @@ class Vocab:
         # ambiguous shorthand is never rewritten: context decides what it means, a name cannot
         if not key or (len(key) == 1 and key[0] in self.ambiguous):
             return
-        self._index.setdefault(key, (target, tags, category))
+        prev = self._index.setdefault(key, (target, tags, category))
+        if prev[0] != target:
+            self._clashes.append((alias, " ".join(prev[0]), " ".join(target)))
 
     def _scan(self, name):
         """Greedy longest-alias scan over canon tokens. Returns (rewritten tokens, hits)."""
@@ -111,6 +114,8 @@ class Vocab:
             cat = e.get("category")
             if cat and self._canon(cat) not in self.category_names:
                 out.append("vocab: entry %r uses category %r, which is not under categories" % (e.get("canonical"), cat))
+        for alias, first, second in self._clashes:
+            out.append("vocab: alias %r is listed under both %r and %r; the first wins" % (alias, first, second))
         for a, b in self.look_alikes:
             if self.key(a) == self.key(b):
                 out.append("vocab: look-alike pair %r / %r compares equal" % (a, b))

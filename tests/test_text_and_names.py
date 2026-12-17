@@ -82,6 +82,15 @@ class NameRules(unittest.TestCase):
         self.assertFalse(matching.is_underspecified(domain(), "medication", "blood thinner", "clopidogrel"))
 
 
+class VocabProblems(unittest.TestCase):
+    def test_alias_under_two_entries_is_reported(self):
+        vocab = {"entries": [{"canonical": "a drug", "aliases": ["zed"]}, {"canonical": "b drug", "aliases": ["zed"]},
+                             {"canonical": "c drug", "aliases": ["cee", "cee"]}]}
+        problems = domain(vocab=[vocab]).problems()
+        self.assertEqual(len(problems), 1)
+        self.assertIn("'zed'", problems[0])
+
+
 class Attributes(unittest.TestCase):
     def eq(self, how, a, b, tolerance=0):
         return matching.attr_equal(domain(), {"compare": how, "tolerance": tolerance}, a, b)

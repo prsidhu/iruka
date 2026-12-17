@@ -17,7 +17,7 @@ import random
 
 from .matching import text_of
 from .stats import rate
-from .text import fold
+from .text import SourceText, fold
 
 SHEET_COLUMNS = ("item_id", "document_text", "type", "span", "name", "intent", "attributes", "verdict",
                  "corrected", "notes")
@@ -31,8 +31,24 @@ def _signature(domain, doc_id, fact):
     name = text_of(fact.get("name"))
     key = (vocab.key(name) if vocab else domain.canon(name)) if name else ""
     strict = {a: (fact.get("attributes") or {}).get(a) for a, s in domain.attributes.items() if s["strict"]}
-    return (str(doc_id), str(fact.get("type")), fold(span)[0].strip(), key, str(fact.get("intent")),
-            json.dumps(strict, sort_keys=True, default=str))
+    return (str(doc_id), str(fact.get("type")), fold(span)[0].strip(), json.dumps(fact.get("offsets")), key,
+            str(fact.get("intent")), json.dumps(strict, sort_keys=True, default=str))
+
+
+def _span_text(text, fact):
+    """What the reviewer reads as the span: the text under `offsets` when given, else the span as written."""
+    if fact.get("offsets"):
+        cands, _ = SourceText(text).resolve(fact)
+        if cands:
+            return " ... ".join(text[s:e] for s, e in cands[0])
+    span = fact.get("span")
+    return " ... ".join(span) if isinstance(span, (list, tuple)) else span
+
+
+def _cell(v):
+    """Spreadsheets run a cell that starts with = + - @ as a formula. Text from documents and models is
+    not trusted, so such a cell gets a leading apostrophe."""
+    return "'" + v if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r") else v
 
 
 def build_sheet(domain, gold_records, sources, n=None, seed=0, disputed_only=True, include_gold=True):
@@ -67,10 +83,9 @@ def build_sheet(domain, gold_records, sources, n=None, seed=0, disputed_only=Tru
     for i, it in enumerate(pool, 1):
         item_id = "R%04d" % i
         f = it["fact"]
-        span = f.get("span")
-        rows.append({"item_id": item_id, "document_text": it["text"], "type": f.get("type"),
-                     "span": " ... ".join(span) if isinstance(span, (list, tuple)) else span,
-                     "name": f.get("name"), "intent": f.get("intent"),
+        rows.append({"item_id": item_id, "document_text": _cell(it["text"]), "type": _cell(f.get("type")),
+                     "span": _cell(_span_text(it["text"], f)), "name": _cell(f.get("name")),
+                     "intent": _cell(f.get("intent")),
                      "attributes": json.dumps(f.get("attributes") or {}, sort_keys=True),
                      "verdict": "", "corrected": "", "notes": ""})
         key_items[item_id] = {"doc_id": it["doc_id"], "sources": it["sources"]}

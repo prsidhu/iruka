@@ -37,8 +37,8 @@ def make_lock(domain, gold_path, gold_records, frozen_on=None, note=None):
 
 
 def read_lock(path):
-    with open(path) as fh:
-        return json.load(fh)
+    from .config import load_json
+    return load_json(path, "lock file")
 
 
 def verify_lock(lock, domain, gold_path):

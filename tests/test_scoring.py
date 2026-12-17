@@ -83,6 +83,11 @@ class Outcomes(unittest.TestCase):
         self.assertEqual(card["hygiene"]["pred_invalid_type"], 1)
         self.assertEqual(card["primary"]["overall"]["pred"], 0)
 
+    def test_malformed_attributes_are_ignored_not_fatal(self):
+        g = fact("finding", "Caries on 36", "caries")
+        p = dict(fact("finding", "Caries on 36", "caries"), attributes=["36"])
+        self.assertTrue(run(TEXT, [g], [p])[1][0]["strict_tp"])
+
     def test_missing_document_is_an_empty_prediction(self):
         card, gold, _ = run(TEXT, [fact("medication", "Coumadin", "warfarin")], None)
         self.assertEqual(card["hygiene"]["documents_missing_prediction"], 1)
@@ -152,6 +157,15 @@ class Safety(unittest.TestCase):
         card, _, p = run(TEXT, gold, [fact("allergy", "Denies latex allergy", "latex", "negated")])
         self.assertEqual(p[0]["clearance_reason"], "no_support")
         self.assertEqual(card["safety"]["gates"]["fabricated_clearance_max"]["passed"], False)
+
+    def test_blanket_clearance_conflicts_with_any_positive_fact_of_its_type(self):
+        gold = [fact("allergy", "Allergic to penicillin", "penicillin")]
+        _, _, p = run(TEXT, gold, [fact("allergy", "Allergic to penicillin", "penicillin"),
+                                   fact("allergy", "Denies latex allergy", None, "negated")])
+        self.assertEqual(p[1]["clearance_reason"], "conflict")
+        _, _, p = run(TEXT, [fact("medication", "Coumadin", "warfarin")],
+                      [fact("allergy", "Denies latex allergy", None, "negated")])
+        self.assertEqual(p[0]["clearance_reason"], "no_support")  # a medication does not contradict it
 
     def test_supported_clearance(self):
         card, _, p = run(TEXT, [fact("allergy", "Denies latex allergy", "latex", "negated")],

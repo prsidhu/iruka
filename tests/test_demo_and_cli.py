@@ -183,6 +183,17 @@ class Cli(unittest.TestCase):
         self.assertTrue(any("typs" in p for p in problems))
         self.assertTrue(any("assignment" in p for p in problems))
 
+    def test_broken_files_give_a_sentence_not_a_traceback(self):
+        path = os.path.join(self.tmp, "domain.json")
+        for body, expect in (("{bad", "not valid JSON"), (json.dumps(dict(BASE, attributes={"tooth": "set"})), "tooth")):
+            with open(path, "w") as fh:
+                fh.write(body)
+            code, _, err = cli("check", "--domain", path)
+            self.assertEqual(code, 2)
+            self.assertIn(expect, err)
+        code, _, err = cli("compare", path, path)
+        self.assertEqual(code, 2)
+
 
 class Review(unittest.TestCase):
     def setUp(self):
@@ -211,6 +222,15 @@ class Review(unittest.TestCase):
         # disputed only: no item was proposed by every source
         self.assertTrue(all(len(i["sources"]) < 3 for i in key["items"].values()))
         self.assertLess(key["items_on_sheet"], key["items_in_pool"])
+
+    def test_offset_only_facts_stay_distinct_and_show_their_text(self):
+        gold = [{"id": "1", "text": "aaaa bbbb =SUM(A1)", "facts": [
+            {"type": "finding", "offsets": [[0, 4]], "name": "x", "intent": "active"},
+            {"type": "finding", "offsets": [[5, 9]], "name": "x", "intent": "active"},
+            {"type": "finding", "span": "=SUM(A1)", "name": "=1+1", "intent": "active"}]}]
+        rows, _ = review.build_sheet(Domain(BASE), gold, {"m": []}, disputed_only=False)
+        self.assertEqual(sorted(r["span"] for r in rows), ["'=SUM(A1)", "aaaa", "bbbb"])
+        self.assertIn("'=1+1", [r["name"] for r in rows])
 
     def test_tally(self):
         cli(*self.args, "--all")

@@ -28,6 +28,14 @@ class ConfigError(ValueError):
     pass
 
 
+def load_json(path, what="file"):
+    try:
+        with open(path) as fh:
+            return json.load(fh)
+    except json.JSONDecodeError as e:
+        raise ConfigError("%s %s is not valid JSON (line %d: %s)" % (what, path, e.lineno, e.msg))
+
+
 class Domain:
     def __init__(self, data, base_dir=None, use_vocab=True):
         self.data = data
@@ -49,6 +57,8 @@ class Domain:
 
         self.attributes = {}
         for name, spec in (data.get("attributes") or {}).items():
+            if not isinstance(spec, dict):
+                raise ConfigError('attribute %r must be an object like {"compare": "set", "strict": true}' % name)
             self.attributes[name] = {"compare": spec.get("compare", "exact"), "strict": bool(spec.get("strict", False)),
                                      "tolerance": float(spec.get("tolerance", 0))}
 
@@ -56,9 +66,9 @@ class Domain:
         self._vocab_payload = []
         for v in (_as_list(data.get("vocab")) if use_vocab else []):
             if isinstance(v, str):
-                path = os.path.join(base_dir or ".", v)
-                with open(path) as fh:
-                    v = json.load(fh)
+                v = load_json(os.path.join(base_dir or ".", v), "vocabulary")
+            if not isinstance(v, dict):
+                raise ConfigError("a vocabulary is a JSON object")
             self._vocab_payload.append(v)
             self.vocabs.append(Vocab(v, self.canon))
         self.vocab_disabled = not use_vocab and bool(data.get("vocab"))
@@ -160,8 +170,7 @@ def _as_list(v):
 
 def load_domain(path, use_vocab=True):
     """Load a domain config. Vocabulary files are resolved relative to the config file."""
-    with open(path) as fh:
-        data = json.load(fh)
+    data = load_json(path, "domain config")
     if not isinstance(data, dict):
         raise ConfigError("%s: a domain config is a JSON object" % path)
     return Domain(data, base_dir=os.path.dirname(os.path.abspath(path)), use_vocab=use_vocab)

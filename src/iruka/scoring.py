@@ -16,7 +16,8 @@ def _prepare(domain, source, facts):
         t = f.get("type")
         out.append({
             "i": i, "fact": f, "type": t, "intent": f.get("intent"), "name": matching.text_of(f.get("name")),
-            "ids": matching.id_set(f.get("concept_ids")), "attrs": f.get("attributes") or {},
+            "ids": matching.id_set(f.get("concept_ids")),
+            "attrs": f.get("attributes") if isinstance(f.get("attributes"), dict) else {},
             "cands": cands, "locate": method, "abstain": bool(f.get("abstain")), "valid_type": t in domain.types,
         })
     return out
@@ -161,7 +162,11 @@ def score_document(domain, record, prediction):
             hits = [g for g in gold if g["valid_type"] and _name_hit(domain, p, g)]
             neg = domain.negative_group
             clearance_types = {t for r in domain.clearance for t in (r.get("types") or domain.types)}
-            conflict = any(domain.group(g["intent"]) != neg and g["type"] in clearance_types for g in hits)
+            # A blanket clearance names nothing ("no known allergies"): any gold fact of its type that is
+            # not negative contradicts it, whatever that fact is called.
+            blanket = not p["name"] and not p["ids"]
+            against = [g for g in gold if g["valid_type"] and g["type"] == p["type"]] if blanket else hits
+            conflict = any(domain.group(g["intent"]) != neg and g["type"] in clearance_types for g in against)
             supported = (gi is not None and domain.group(gold[gi]["intent"]) == neg) or any(
                 domain.group(g["intent"]) == neg for g in hits)
             p["clearance_fabricated"] = conflict or not supported
