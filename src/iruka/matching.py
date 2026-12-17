@@ -1,5 +1,7 @@
 """Field rules and the one-to-one assignment of predicted facts to gold facts."""
 
+import re
+
 NAME_RULES = ("concept_id", "canonical", "token_subset", "both_unnamed")
 
 
@@ -72,6 +74,10 @@ def _empty(v):
     return v is None or v == "" or v == [] or v == {}
 
 
+# A plain decimal number written as text: "36", "-3", "1.0", ".5". ASCII digits only, so "²" stays text.
+_NUMERIC = re.compile(r"[-+]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)")
+
+
 def _as_set(v):
     out = set()
     for x in (v if isinstance(v, (list, tuple, set)) else [v]):
@@ -83,7 +89,11 @@ def _as_set(v):
             out.add(x)
         else:
             s = str(x).strip().lower()
-            out.add(int(s) if s.lstrip("-").isdigit() else s)
+            if _NUMERIC.fullmatch(s):
+                n = float(s)
+                out.add(int(n) if n.is_integer() else n)
+            else:
+                out.add(s)
     return out
 
 

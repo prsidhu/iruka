@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased) — scorer 1.1.0
+## 0.1.0 (unreleased) — scorer 1.2.0
 
 First cut.
 
@@ -11,6 +11,21 @@ Scorer 1.1.0 (before first release, after a code review):
   limited to the prediction's own type; a clearance the gold also makes is never fabricated.
 - An abstain on a gold fact another prediction already took is not "justified".
 - The `set` comparator no longer truncates fractions.
+
+Scorer 1.2.0 (before first release, after a second code review):
+
+- `set` comparator: a number written as text is read as a number ("1.0" equals 1.0); other text such as
+  "--3" or "²" stays text instead of crashing the scorer.
+- Clearance: a clearance the gold makes anywhere in the document (same type, same name) is never a
+  conflict, even when the prediction pairs with a different gold fact.
+- An abstain on a gold fact marked `ambiguous` is justified even when another prediction took that fact.
+
+Other fixes from that review (no scoring change):
+
+- `review tally` skips blank rows that spreadsheet tools add at the end of a sheet.
+- The review sheet places a repeated `span` at the occurrence another source pins down, so the same fact
+  is not listed twice.
+- `iruka check` looks for a safety rule's tags only in the vocabulary each of its types reads from.
 
 - Span location, overlap matching, greedy and optimal one-to-one assignment.
 - Tiered name matching with a pluggable vocabulary (aliases, categories, ambiguous terms, look-alikes).

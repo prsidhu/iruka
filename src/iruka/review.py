@@ -32,22 +32,42 @@ def _attrs(fact):
     return a if isinstance(a, dict) else {}
 
 
-def _signature(domain, source, doc_id, fact):
-    """Two proposals are the same fact when they sit on the same text and agree on type, name, intent and
-    strict attributes. Location is the resolved position, so a fact given by `offsets` and one given by
-    `span` collapse when they point at the same characters."""
-    cands, _ = source.resolve(fact)
-    if cands:
-        where = json.dumps(cands[0])
-    else:
-        span = fact.get("span")
-        where = fold(" | ".join(span) if isinstance(span, (list, tuple)) else str(span or ""))[0].strip()
+def _what(domain, doc_id, fact):
+    """Everything that makes two proposals the same fact except where it sits: type, name, intent and
+    strict attributes."""
     vocab = domain.vocab_for(fact.get("type"))
     name = text_of(fact.get("name"))
     key = (vocab.key(name) if vocab else domain.canon(name)) if name else ""
     strict = {a: _attrs(fact).get(a) for a, s in domain.attributes.items() if s["strict"]}
-    return (str(doc_id), str(fact.get("type")), where, key, str(fact.get("intent")),
+    return (str(doc_id), str(fact.get("type")), key, str(fact.get("intent")),
             json.dumps(strict, sort_keys=True, default=str))
+
+
+def _signatures(domain, source, doc_id, facts):
+    """One signature per fact. Two proposals are the same fact when they sit on the same text and agree on
+    _what(). Location is the resolved position, so a fact given by `offsets` and one given by `span`
+    collapse when they point at the same characters.
+
+    A `span` that occurs more than once could sit at any of its occurrences. It takes the first one that a
+    same-`_what` proposal pins down (by offsets or a span that occurs once), else its first occurrence."""
+    resolved = []
+    pinned = {}
+    for f in facts:
+        what = _what(domain, doc_id, f)
+        cands, _ = source.resolve(f)
+        resolved.append((what, cands, f))
+        if len(cands) == 1:
+            pinned.setdefault(what, set()).add(json.dumps(cands[0]))
+    out = []
+    for what, cands, f in resolved:
+        if cands:
+            locs = [json.dumps(c) for c in cands]
+            where = next((w for w in locs if w in pinned.get(what, ())), locs[0])
+        else:
+            span = f.get("span")
+            where = fold(" | ".join(span) if isinstance(span, (list, tuple)) else str(span or ""))[0].strip()
+        out.append(what[:2] + (where,) + what[2:])
+    return out
 
 
 def _span_text(source, fact):
@@ -83,14 +103,12 @@ def build_sheet(domain, gold_records, sources, n=None, seed=0, disputed_only=Tru
         source = SourceText(rec.get("text"))
         proposals = [("gold", rec.get("facts") or [])] if include_gold else []
         proposals += [(label, (by_source[label].get(doc_id) or {}).get("facts") or []) for label in sources]
-        for label, facts in proposals:
-            for f in facts:
-                if not isinstance(f, dict) or f.get("abstain"):
-                    continue
-                sig = _signature(domain, source, doc_id, f)
-                item = items.setdefault(sig, {"doc_id": doc_id, "source": source, "fact": f, "sources": []})
-                if label not in item["sources"]:
-                    item["sources"].append(label)
+        flat = [(label, f) for label, facts in proposals for f in facts
+                if isinstance(f, dict) and not f.get("abstain")]
+        for (label, f), sig in zip(flat, _signatures(domain, source, doc_id, [f for _, f in flat])):
+            item = items.setdefault(sig, {"doc_id": doc_id, "source": source, "fact": f, "sources": []})
+            if label not in item["sources"]:
+                item["sources"].append(label)
     order = sorted(items)
     if disputed_only:
         order = [s for s in order if len(items[s]["sources"]) < len(labels)]
@@ -141,6 +159,9 @@ def tally(sheet_path, key):
             if missing:
                 raise ConfigError("%s has no %s column" % (sheet_path, " or ".join(sorted(missing))))
             for row in reader:
+                # Spreadsheet tools often save trailing rows of empty cells (",,,,"): not a review row.
+                if not any((v or "").strip() for v in row.values() if isinstance(v, str)):
+                    continue
                 rows += 1
                 item = key["items"].get(row.get("item_id"))
                 if item is None:

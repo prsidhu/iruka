@@ -183,7 +183,10 @@ class Domain:
                 out.append("attribute %r: compare must be one of %s" % (name, ", ".join(COMPARATORS)))
             for k in sorted(set(self.data["attributes"][name]) - ATTRIBUTE_KEYS):
                 out.append("attribute %r: unknown key %r" % (name, k))
-        known_tags = {t for v in self.vocabs for t in v.all_tags}
+        def tags_for(rule):
+            # At scoring time a fact's tags come only from vocab_for(its type), so look only there.
+            vs = {id(v): v for v in (self.vocab_for(t) for t in (rule.get("types") or self.types)) if v}
+            return {t for v in vs.values() for t in v.all_tags}
         for kind, rules in (("critical", self.critical), ("clearance", self.clearance)):
             for i, r in enumerate(rules):
                 if kind == "critical" and not r.get("class"):
@@ -191,9 +194,12 @@ class Domain:
                 for k in sorted(set(r) - RULE_KEYS[kind]):
                     out.append("safety.%s[%d]: unknown key %r" % (kind, i, k))
                 # a tag no vocabulary entry carries can never match: the rule would be silently off
+                known_tags = tags_for(r) if r.get("tags") and not self.vocab_disabled else set()
                 for t in (r.get("tags") or ()) if not self.vocab_disabled else ():
                     if t not in known_tags:
-                        out.append("safety.%s[%d]: tag %r is on no vocabulary entry" % (kind, i, t))
+                        out.append("safety.%s[%d]: tag %r is on no vocabulary entry for the rule's types "
+                                   "(a type reads its tags from the first vocabulary that applies to it)"
+                                   % (kind, i, t))
                 for t in r.get("types") or ():
                     if t not in self.types:
                         out.append("safety.%s[%d]: type %r is not in types" % (kind, i, t))

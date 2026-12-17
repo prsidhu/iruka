@@ -136,9 +136,13 @@ def score_document(domain, record, prediction):
         if p["abstain"]:
             gi = abstain_pred_to_gold.get(pi)
             p["paired_gold"] = gi
-            # Justified: it sits on a gold fact marked ambiguous, or on no gold fact of its type at all (it
-            # declined to invent). An abstain on a clear gold fact that another prediction took is not.
-            p["abstain_justified"] = gold[gi]["ambiguous"] if gi is not None else not overlapping_gold(p, True)
+            # Justified: it sits on a gold fact marked ambiguous (paired or not), or on no gold fact of its
+            # type at all (it declined to invent). An abstain on a clear gold fact another prediction took is not.
+            if gi is not None:
+                p["abstain_justified"] = gold[gi]["ambiguous"]
+            else:
+                over = overlapping_gold(p, True)
+                p["abstain_justified"] = not over or any(gold[x]["ambiguous"] for x in over)
             continue
         if pi in pred_to_gold:
             gi = pred_to_gold[pi]
@@ -164,8 +168,10 @@ def score_document(domain, record, prediction):
             neg = domain.negative_group
             paired_neg = gi is not None and domain.group(gold[gi]["intent"]) == neg
             hit_neg = any(domain.group(g["intent"]) == neg for g in hits)
-            # The gold makes this same clearance: the prediction is right, whatever else the document says.
-            agreed = paired_neg and pairs[gi][1]["name"]
+            # The gold makes this same clearance, paired with it or anywhere in the document: the prediction
+            # is right, whatever else the document says.
+            agreed = (paired_neg and pairs[gi][1]["name"]) or any(
+                domain.group(g["intent"]) == neg and g["type"] == p["type"] for g in hits)
             # A blanket clearance names nothing ("no known allergies"). Unless the gold says it too, any gold
             # fact of its type that is not negative contradicts it, whatever that fact is called.
             blanket = not p["name"] and not p["ids"]

@@ -3,7 +3,7 @@ import unittest
 from iruka import matching
 from iruka.text import SourceText, canon, overlap
 
-from .helpers import domain
+from .helpers import VOCAB, domain
 
 
 class Canon(unittest.TestCase):
@@ -124,6 +124,13 @@ class ConfigProblems(unittest.TestCase):
         dom = domain(safety={"critical": [{"class": "x", "types": ["medication"], "tags": ["high-risk"]}]})
         self.assertTrue(any("high-risk" in p for p in dom.problems()))
 
+    def test_a_rule_tag_only_in_another_types_vocabulary_is_an_error(self):
+        other = {"version": "f", "applies_to": ["finding"], "entries": [{"canonical": "caries", "tags": ["t"]}]}
+        dom = domain(vocab=[VOCAB, other], safety={"critical": [{"class": "x", "types": ["allergy"], "tags": ["t"]}]})
+        self.assertTrue(any("'t'" in p for p in dom.problems()))
+        dom = domain(vocab=[VOCAB, other], safety={"critical": [{"class": "x", "types": ["finding"], "tags": ["t"]}]})
+        self.assertEqual(dom.problems(), [])
+
     def test_wrong_value_types_raise_a_config_error(self):
         from iruka.config import ConfigError
         for over in ({"attributes": {"n": {"compare": "number", "tolerance": "abc"}}}, {"attributes": ["tooth"]},
@@ -143,6 +150,10 @@ class Attributes(unittest.TestCase):
         self.assertFalse(self.eq("set", [36], [36, 37]))
         self.assertFalse(self.eq("set", 1, 1.5))
         self.assertTrue(self.eq("set", 2.0, "2"))
+        self.assertTrue(self.eq("set", [1.0], ["1.0"]))
+        self.assertTrue(self.eq("set", ["1.50"], [1.5]))
+        self.assertFalse(self.eq("set", ["--3"], [3]))  # odd strings stay text, never a crash
+        self.assertFalse(self.eq("set", ["\u00b2"], [2]))
         self.assertTrue(self.eq("date", "2026-03-02", "2026-03"))
         self.assertFalse(self.eq("date", "2026", "2026-03"))
         self.assertTrue(self.eq("number", "10.004", 10, tolerance=0.005))

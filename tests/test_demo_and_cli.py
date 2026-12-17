@@ -256,6 +256,16 @@ class Review(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(list(key["items"].values())[0]["sources"], ["gold", "m"])
 
+    def test_a_repeated_span_collapses_with_offsets_at_a_later_mention(self):
+        text = "ibuprofen 400 mg. Stop ibuprofen."
+        gold = [{"id": "1", "text": text, "facts": [
+            {"type": "medication", "offsets": [[23, 32]], "name": "ibuprofen", "intent": "active"}]}]
+        model = [{"id": "1", "facts": [{"type": "medication", "span": "ibuprofen", "name": "ibuprofen",
+                                        "intent": "active"}]}]
+        rows, key = review.build_sheet(Domain(BASE), gold, {"m": model}, disputed_only=False)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(list(key["items"].values())[0]["sources"], ["gold", "m"])
+
     def filled(self, verdicts, bom=False):
         cli(*self.args)
         rows = self.rows()
@@ -282,6 +292,14 @@ class Review(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertEqual(json.loads(out)["invalid_verdicts"], 1)
         self.assertIn("invalid", err)
+
+    def test_tally_skips_blank_rows_a_spreadsheet_adds(self):
+        sheet, key = self.filled(["wrong", "correct"])
+        with open(sheet, "a", newline="", encoding="utf-8") as fh:
+            fh.write(",,,,,,,,,\r\n,,,,,,,,,\r\n")
+        code, out, _ = cli("review", "tally", "--sheet", sheet, "--key", key)
+        self.assertEqual(code, 0)
+        self.assertEqual(json.loads(out)["rows"], len(self.rows()))
 
     def test_tally_refuses_a_key_from_another_sheet(self):
         sheet, key = self.filled(["wrong"])
@@ -312,7 +330,7 @@ class Review(unittest.TestCase):
         self.assertNotIn("note-01", out)
 
 
-PINNED_DEMO_DIGEST = "cb02e4b9ba6551e0bfa76406024937693dacebf094601f9c0c05ad79c78fd2c3"
+PINNED_DEMO_DIGEST = "2b5770ae920dc7c04f87c43314a326dd4060f674b0bdaa36964d51308d578cb7"
 
 
 if __name__ == "__main__":

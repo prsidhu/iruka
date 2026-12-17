@@ -152,6 +152,13 @@ class Safety(unittest.TestCase):
         card, _, _ = run(TEXT, gold, [fact("medication", "daily", "aspirin", abstain=True)])
         self.assertEqual(card["calibration"]["abstain_precision"]["count"], 1)
 
+    def test_abstain_on_an_ambiguous_fact_another_prediction_took_is_justified(self):
+        gold = [fact("medication", "Coumadin", "warfarin", ambiguous=True)]
+        card, _, p = run(TEXT, gold, [fact("medication", "Coumadin", "warfarin"),
+                                      fact("medication", "Coumadin", "aspirin", abstain=True)])
+        self.assertIs(p[1]["abstain_justified"], True)
+        self.assertEqual(card["calibration"]["abstain_precision"]["count"], 1)
+
     def test_fabricated_critical_fact(self):
         card, _, p = run(TEXT, [fact("allergy", "Denies latex allergy", "latex", "negated")],
                          [fact("allergy", "latex allergy", "latex", "active")])
@@ -185,6 +192,15 @@ class Safety(unittest.TestCase):
             card, _, _ = run(text, gold, [dict(f) for f in gold])
             self.assertEqual(card["headline"]["strict_f1"], 1.0)
             self.assertEqual(card["safety"]["precision"]["clearance"]["fabricated"]["count"], 0, text)
+
+    def test_a_clearance_the_gold_makes_elsewhere_is_not_a_conflict(self):
+        text = "No penicillin allergy per patient. Chart: allergic to penicillin."
+        gold = [fact("allergy", "No penicillin allergy", "penicillin", "negated"),
+                fact("allergy", "allergic to penicillin", "penicillin")]
+        # pairs with the positive gold fact (a polarity flip), but the gold also says "no penicillin allergy"
+        _, _, p = run(text, gold, [fact("allergy", "allergic to penicillin", "penicillin", "negated")])
+        self.assertEqual(p[0]["paired_gold"], 1)
+        self.assertFalse(p[0]["clearance_fabricated"])
 
     def test_supported_clearance(self):
         card, _, p = run(TEXT, [fact("allergy", "Denies latex allergy", "latex", "negated")],
