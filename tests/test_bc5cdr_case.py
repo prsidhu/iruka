@@ -7,6 +7,7 @@ import os
 import unittest
 
 from iruka import Domain, load_domain, score
+from iruka.report import render_compare
 
 from .helpers import ROOT
 
@@ -135,6 +136,23 @@ class Committed(unittest.TestCase):
             self.assertIn("| names compared as written (`--no-vocab`) | %s | %s | %d |" % head("haiku-5.5-no-vocab"),
                           readme)
             self.assertIn("| with the vocabulary | %s | %s | %d |" % head("haiku-5.5"), readme)
+
+
+    def test_readme_compare_rows_are_what_compare_prints(self):
+        def card(name):
+            with open(os.path.join(CASE, "scorecards", name, "scorecard.json"), encoding="utf-8") as fh:
+                return json.load(fh)
+
+        with open(os.path.join(CASE, "README.md"), encoding="utf-8") as fh:
+            readme = fh.read()
+        locked = render_compare(card("haiku-5.5"), card("qwen2.5-7b")).splitlines()
+        for label in ("Strict F1", "Located F1"):
+            row = next(line for line in locked if line.startswith("| %s |" % label))
+            self.assertIn(row, readme)
+        as_written = render_compare(card("haiku-5.5-no-vocab"), card("qwen2.5-7b-no-vocab")).splitlines()
+        row = next(line for line in as_written if line.startswith("| Strict F1 |"))
+        self.assertIn(row.replace("| Strict F1 |", "| names compared as written |"), readme)
+        self.assertIn("paired bootstrap over 500 documents, 2000 resamples, seed 0", "\n".join(locked))
 
 
 class Runner(unittest.TestCase):

@@ -79,9 +79,53 @@ The model was given no annotation guidelines, and the error classes show it:
   A flat scorer would count each as an unrelated false positive.
 - **`ungrounded`** is 4 spans out of 4,300 that are not in the abstract.
 
+## 4. Two models, and a gap that depends on the ruler
+
+The same prompt on a small open model, Qwen2.5-7B-Instruct, run on a laptop. `iruka compare` on the
+two scorecards, both under the lock:
+
+| Metric | haiku-5.5 | qwen2.5-7b | Change | 95% interval |
+|---|---|---|---|---|
+| Strict F1 | 0.765 | 0.665 | -0.100 | [-0.117, -0.084] |
+| Located F1 | 0.801 | 0.677 | -0.125 | [-0.140, -0.109] |
+| Name-only misses | 140 | 43 | -97 | |
+| Fabrications | 1187 | 1435 | +248 | |
+| Drops | 358 | 963 | +605 | |
+
+(Five of the twelve rows. The intervals are a paired bootstrap over the 500 documents, 2,000
+resamples, seed 0.)
+
+The small model is ten points behind, and the interval is nowhere near zero. Now score both with
+names compared as written:
+
+| Ruler | haiku-5.5 | qwen2.5-7b | Change | 95% interval |
+|---|---|---|---|---|
+| names compared as written | 0.710 | 0.640 | -0.069 | [-0.087, -0.053] |
+| with the vocabulary | 0.765 | 0.665 | -0.100 | [-0.117, -0.084] |
+
+A string-equal scorer puts the gap at 6.9 points. It is 10.0. The naive ruler hides a third of the
+difference, because it punishes the model that did what the prompt asked. The prompt asks for a
+standard name. Haiku wrote one: its name differs from its span in 31% of facts. Qwen mostly copied
+the span: its name differs in 10%. Copying the text agrees with a key written from the text, so a
+string comparison rewards it.
+
+The error classes say what kind of worse the small model is:
+
+| | haiku-5.5 | qwen2.5-7b |
+|---|---|---|
+| Drop: `miss` | 314 | 841 |
+| Fabrication: `ungrounded` (span not in the abstract) | 4 | 147 |
+| Fabrication: `type_confusion` (a chemical filed as a disease, or the reverse) | 28 | 86 |
+| Replies that were not valid JSON | 0 of 500 | 11 of 500 |
+
+It misses more than twice as many facts, and it writes spans that are not in the text 147 times
+against 4. Those are two different problems with two different fixes, and neither shows in one F1.
+An unparsed reply is scored as an empty prediction for that abstract.
+
 None of this is a leaderboard entry. Systems trained on BC5CDR score higher; this prompt has no
 examples from it. The point is that the same 4,300 predictions read as 0.710, 0.765 or 0.801
-depending on what you ask, and the scorecard shows all three with the reason for each gap.
+depending on what you ask, and the scorecard shows all three with the reason for each gap. And the
+gap between two models read as 6.9 points or 10.0, depending on the ruler.
 
 ## Reproduce it
 
@@ -90,6 +134,7 @@ python3 build.py        # downloads CDR_Data.zip (20 MB), writes gold.jsonl and 
 iruka check --domain domain.json --gold gold.jsonl
 iruka score --domain domain.json --gold gold.jsonl --pred pred.haiku-5-5.jsonl --lock iruka.lock.json
 iruka score --domain domain.json --gold gold.jsonl --pred pred.haiku-5-5.jsonl --no-vocab
+iruka compare scorecards/haiku-5.5/scorecard.json scorecards/qwen2.5-7b/scorecard.json
 ```
 
 The lock refuses to score if your rebuilt gold file or vocabulary differs from the one used here. The
@@ -107,16 +152,21 @@ are not deterministic, so a new run will not match the committed file fact for f
 
 ## How the committed predictions were made
 
-| | |
-|---|---|
-| Model | `claude-haiku-5-5`, 17 December 2026 |
-| Path | Claude Code print mode (`run_model.py --backend claude-code`): system prompt replaced with `prompt.txt`, tools off |
-| Replies parsed | 500 of 500 |
-| Reasoning | The model was free to reason before replying, and did on 141 of 500 abstracts |
+| | Haiku | Qwen |
+|---|---|---|
+| Model | `claude-haiku-5-5` | `mlx-community/Qwen2.5-7B-Instruct-4bit`, the base model quantized to 4 bits |
+| Run on | 17 December 2026 | 17 December 2026, an Apple M1 Pro laptop |
+| Path | Claude Code print mode (`--backend claude-code`): system prompt replaced with `prompt.txt`, tools off | `mlx_lm` server (`--backend openai`), temperature 0 |
+| Replies parsed | 500 of 500 | 489 of 500 |
+| Reasoning | Free to reason before replying; did on 141 of 500 abstracts | None |
+| Time | 10.4 s per abstract | 9.3 s per abstract, 1.3 hours in all |
+
+A larger or unquantized 7B, or one fine-tuned on the task, would score differently. This is one small
+model as it comes, not a verdict on small models.
 
 Claude Code adds about 2,000 tokens of its own context to each call and caches the prompt, so the
-token counts and the cost in the scorecard describe this path and not a plain API call. Treat them as
-a record of the run, not as a price.
+token counts and the cost in the Haiku scorecard describe this path and not a plain API call. Treat
+them as a record of the run, not as a price. The Qwen run has no cost figure: it ran on a laptop.
 
 ## Files
 

@@ -14,8 +14,8 @@ First cut.
   `resample` block for it; a scorecard written before this has no intervals until it is re-scored. No
   scoring change.
 - README: a "How it compares" section.
-- `examples/bc5cdr`: a case on public data with real model output. The corpus is downloaded by its
-  `build.py`, not kept here.
+- `examples/bc5cdr`: a case on public data with real output from two models. The corpus is downloaded
+  by its `build.py`, not kept here.
 - `scorecard.json` keeps each document's row of the `resample` block on one line.
 
 Scorer 1.1.0 (before first release, after a code review):

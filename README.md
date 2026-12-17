@@ -46,8 +46,10 @@ abstracts of BC5CDR, a public corpus of chemicals and diseases.
 | names compared as written (`--no-vocab`) | 0.710 | 0.801 | 354 |
 | with the vocabulary | 0.765 | 0.801 | 140 |
 
-Five and a half points of strict F1 (95% interval 4.7 to 6.4) were wording. The predictions, the
-scorecards and the steps to rebuild them are in [examples/bc5cdr](examples/bc5cdr/).
+Five and a half points of strict F1 (95% interval 4.7 to 6.4) were wording. The ruler also changes
+how far apart two models look: a small open model trails Haiku by 6.9 points when names are compared
+as written and by 10.0 with the vocabulary. The predictions, the scorecards and the steps to rebuild
+them are in [examples/bc5cdr](examples/bc5cdr/).
 
 ## What Iruka is, and is not
 
