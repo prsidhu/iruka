@@ -43,7 +43,20 @@ They cannot be assigned to a per-type row. They are counted in `hygiene.pred_inv
 number is not zero, fix the adapter or the extractor's schema before reading anything else.
 
 **A gate with nothing to measure is "not evaluable", not a pass.**
-A gold set with no critical facts cannot certify critical recall.
+A gold set with no critical facts cannot certify critical recall. `--enforce-gates` warns and exits 0 in
+that case: failing would break CI for every domain slice that happens to hold no critical fact. A rule
+that can never match (a tag no vocabulary entry carries) is caught earlier, by `iruka check`.
+
+**No single-letter stopwords.**
+"a" was a default stopword in the first draft. It made "vitamin A" equal "vitamin D". Short function
+words are cheap to keep and expensive to drop.
+
+**A review sheet is tied to its key.**
+Item ids carry a hash of the sheet's contents, and `tally` refuses a sheet whose ids are not in the key.
+Re-running `review sheet` into the same folder overwrites the key; without the tie, an old filled-in
+sheet would be tallied against new sources with no warning. A verdict outside correct / wrong / unsure
+is counted as invalid and makes `tally` exit non-zero, because a silently dropped judgement changes
+the error rate.
 
 **Rates carry intervals; F1 does not.**
 Wilson intervals are well defined for a proportion. An interval on F1 needs a bootstrap, which adds
@@ -63,3 +76,6 @@ hashable. The Python API takes the same structure inline if you want to build it
 - Relation and nested-structure scoring. Facts are flat.
 - A stemming rule for free-text names ("extraction" ~ "extract").
 - Per-document breakdowns in the scorecard (they would need document ids).
+- A gold hash for scorecards made through the Python API. Pass `gold_sha256` yourself; without it
+  `compare` treats the scorecard as not comparable.
+- Windows is untested. Files are opened as UTF-8 and the demo JSONL is pinned to LF, but no CI job runs there.

@@ -64,6 +64,12 @@ class NameRules(unittest.TestCase):
         self.assertEqual(self.rule("tooth 36", "tooth 36 fracture", "finding"), "token_subset")
         self.assertIsNone(self.rule("36", "tooth 36", "finding"))  # needs a token with a letter
 
+    def test_a_single_letter_is_part_of_the_name(self):
+        self.assertIsNone(self.rule("Vitamin A", "Vitamin D", "finding"))
+        self.assertIsNone(self.rule("Hepatitis A", "Hepatitis B", "finding"))
+        # the shorter name inside the longer one is still the lenient rule, and is counted as such
+        self.assertEqual(self.rule("Hepatitis A", "Hepatitis", "finding"), "token_subset")
+
     def test_unnamed(self):
         self.assertEqual(self.rule(None, "  "), "both_unnamed")
         self.assertIsNone(self.rule(None, "warfarin"))
@@ -86,9 +92,45 @@ class VocabProblems(unittest.TestCase):
     def test_alias_under_two_entries_is_reported(self):
         vocab = {"entries": [{"canonical": "a drug", "aliases": ["zed"]}, {"canonical": "b drug", "aliases": ["zed"]},
                              {"canonical": "c drug", "aliases": ["cee", "cee"]}]}
-        problems = domain(vocab=[vocab]).problems()
+        problems = [p for p in domain(vocab=[vocab]).problems() if "alias" in p]
         self.assertEqual(len(problems), 1)
         self.assertIn("'zed'", problems[0])
+
+    def test_malformed_vocabulary_is_reported_not_fatal(self):
+        vocab = {"entries": [{"aliases": ["x"]}, "nonsense"], "look_alikes": [["a", "b", "c"]], "categories": ["x"]}
+        problems = " | ".join(domain(vocab=[vocab], safety={}).problems())
+        for expect in ("entry 0 has no canonical form", "entry 1 has no canonical form", "pair of names",
+                       "categories must be an object"):
+            self.assertIn(expect, problems)
+
+    def test_category_inherits_tags_whatever_the_case(self):
+        vocab = {"entries": [{"canonical": "warfarin", "category": "Anticoagulant", "tags": ["high_risk"]}],
+                 "categories": {"anticoagulant": ["blood thinner"]}}
+        dom = domain(vocab=[vocab])
+        self.assertEqual(dom.problems(), [])
+        self.assertEqual(dom.vocabs[0].tags("blood thinners"), {"high_risk"})
+
+
+class ConfigProblems(unittest.TestCase):
+    def test_misspelled_keys_are_errors_at_every_level(self):
+        dom = domain(polarity={"groups": {"POS": ["active"], "NEG": ["negated"]}, "negatve": "NEG"},
+                     attributes={"tooth": {"compare": "set", "strick": True}},
+                     safety={"critcal": [], "critical": [{"class": "x", "type": ["allergy"]}]})
+        problems = " | ".join(dom.problems())
+        for word in ("negatve", "strick", "critcal", "'type'"):
+            self.assertIn(word, problems)
+
+    def test_a_rule_tag_no_vocabulary_entry_carries_is_an_error(self):
+        dom = domain(safety={"critical": [{"class": "x", "types": ["medication"], "tags": ["high-risk"]}]})
+        self.assertTrue(any("high-risk" in p for p in dom.problems()))
+
+    def test_wrong_value_types_raise_a_config_error(self):
+        from iruka.config import ConfigError
+        for over in ({"attributes": {"n": {"compare": "number", "tolerance": "abc"}}}, {"attributes": ["tooth"]},
+                     {"matching": {"tau_span": "half"}}, {"safety": {"gates": {"critical_recall_min": "0.9x"}}},
+                     {"safety": {"critical": ["allergy"]}}):
+            with self.assertRaises(ConfigError, msg=str(over)):
+                domain(**over)
 
 
 class Attributes(unittest.TestCase):
@@ -99,6 +141,8 @@ class Attributes(unittest.TestCase):
         self.assertTrue(self.eq("set", ["36", 37], [37, 36]))
         self.assertTrue(self.eq("set", 36, [36]))
         self.assertFalse(self.eq("set", [36], [36, 37]))
+        self.assertFalse(self.eq("set", 1, 1.5))
+        self.assertTrue(self.eq("set", 2.0, "2"))
         self.assertTrue(self.eq("date", "2026-03-02", "2026-03"))
         self.assertFalse(self.eq("date", "2026", "2026-03"))
         self.assertTrue(self.eq("number", "10.004", 10, tolerance=0.005))

@@ -193,6 +193,20 @@ class Cli(unittest.TestCase):
             self.assertIn(expect, err)
         code, _, err = cli("compare", path, path)
         self.assertEqual(code, 2)
+        with open(path, "w") as fh:
+            fh.write('{"meta": {}, "headline": {}}')
+        self.assertEqual(cli("compare", path, path)[0], 2)
+        self.assertEqual(cli("compare", self.tmp, path)[0], 2)  # a directory
+        with open(path, "w") as fh:
+            fh.write('["not a record"]\n')
+        code, _, err = cli("score", "--domain", dental("domain.json"), "--gold", path, "--pred", path)
+        self.assertEqual(code, 2)
+        self.assertIn("a record is an object", err)
+
+    def test_scorecards_without_a_gold_hash_do_not_compare(self):
+        from iruka import report
+        card = score(read_jsonl(dental("gold.jsonl")), [], load_domain(dental("domain.json")))
+        self.assertEqual(report.comparable(card, card), ["gold_sha256"])
 
 
 class Review(unittest.TestCase):
@@ -232,6 +246,54 @@ class Review(unittest.TestCase):
         self.assertEqual(sorted(r["span"] for r in rows), ["'=SUM(A1)", "aaaa", "bbbb"])
         self.assertIn("'=1+1", [r["name"] for r in rows])
 
+    def test_offsets_and_span_on_the_same_text_are_one_item(self):
+        text = "Takes Coumadin daily."
+        gold = [{"id": "1", "text": text, "facts": [
+            {"type": "medication", "span": "Coumadin", "offsets": [[6, 14]], "name": "warfarin", "intent": "active"}]}]
+        model = [{"id": "1", "facts": [{"type": "medication", "span": "coumadin", "name": "Coumadin",
+                                        "intent": "active", "attributes": ["junk"]}]}]
+        rows, key = review.build_sheet(Domain(BASE), gold, {"m": model}, disputed_only=False)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(list(key["items"].values())[0]["sources"], ["gold", "m"])
+
+    def filled(self, verdicts, bom=False):
+        cli(*self.args)
+        rows = self.rows()
+        for row, v in zip(rows, verdicts):
+            row["verdict"] = v
+        sheet = os.path.join(self.tmp, "filled.csv")
+        review.write_sheet(sheet, rows)
+        if bom:
+            with open(sheet, encoding="utf-8") as fh:
+                body = fh.read()
+            with open(sheet, "w", encoding="utf-8-sig", newline="") as fh:
+                fh.write(body)
+        return sheet, os.path.join(self.tmp, "review-key.json")
+
+    def test_tally_reads_a_sheet_saved_from_excel(self):
+        sheet, key = self.filled(["wrong", "correct"], bom=True)
+        code, out, _ = cli("review", "tally", "--sheet", sheet, "--key", key)
+        self.assertEqual(code, 0)
+        self.assertEqual(sum(s["correct"] + s["wrong"] for s in json.loads(out)["sources"].values()) > 0, True)
+
+    def test_unknown_verdicts_are_counted_and_flagged(self):
+        sheet, key = self.filled(["wrong", "incorrect"])
+        code, out, err = cli("review", "tally", "--sheet", sheet, "--key", key)
+        self.assertEqual(code, 2)
+        self.assertEqual(json.loads(out)["invalid_verdicts"], 1)
+        self.assertIn("invalid", err)
+
+    def test_tally_refuses_a_key_from_another_sheet(self):
+        sheet, key = self.filled(["wrong"])
+        cli(*self.args[:-2], "--seed", "8")  # re-running overwrites the key in the same folder
+        code, _, err = cli("review", "tally", "--sheet", sheet, "--key", key)
+        self.assertEqual(code, 2)
+        self.assertIn("different key", err)
+        for bad in ("{}", "[1]"):
+            with open(key, "w") as fh:
+                fh.write(bad)
+            self.assertEqual(cli("review", "tally", "--sheet", sheet, "--key", key)[0], 2)
+
     def test_tally(self):
         cli(*self.args, "--all")
         rows = self.rows()
@@ -250,7 +312,7 @@ class Review(unittest.TestCase):
         self.assertNotIn("note-01", out)
 
 
-PINNED_DEMO_DIGEST = "c28b9e765fb8d2e5e9b3014b2bb5f9f381d47a2b20889a629b91441d4a6dcf66"
+PINNED_DEMO_DIGEST = "cb02e4b9ba6551e0bfa76406024937693dacebf094601f9c0c05ad79c78fd2c3"
 
 
 if __name__ == "__main__":

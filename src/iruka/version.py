@@ -7,4 +7,4 @@ SCORER_VERSION  the ruler: bumps only when the same inputs could produce a diffe
 """
 
 __version__ = "0.1.0"
-SCORER_VERSION = "1.0.0"
+SCORER_VERSION = "1.1.0"

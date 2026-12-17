@@ -30,37 +30,69 @@ class ConfigError(ValueError):
 
 def load_json(path, what="file"):
     try:
-        with open(path) as fh:
+        with open(path, encoding="utf-8-sig") as fh:
             return json.load(fh)
+    except UnicodeDecodeError:
+        raise ConfigError("%s %s is not UTF-8 text" % (what, path))
     except json.JSONDecodeError as e:
         raise ConfigError("%s %s is not valid JSON (line %d: %s)" % (what, path, e.lineno, e.msg))
 
 
+def _obj(data, key):
+    v = data.get(key)
+    if v is None:
+        return {}
+    if not isinstance(v, dict):
+        raise ConfigError("%s must be a JSON object" % key)
+    return v
+
+
+def _num(value, what, cast=float):
+    if isinstance(value, bool):
+        raise ConfigError("%s must be a number, got %r" % (what, value))
+    try:
+        return cast(value)
+    except (TypeError, ValueError):
+        raise ConfigError("%s must be a number, got %r" % (what, value))
+
+
+POLARITY_KEYS = {"groups", "negative"}
+SAFETY_KEYS = {"critical", "clearance", "gates"}
+ATTRIBUTE_KEYS = {"compare", "strict", "tolerance"}
+RULE_KEYS = {"critical": {"class", "types", "intents", "tags"}, "clearance": {"types", "tags"}}
+
+
 class Domain:
     def __init__(self, data, base_dir=None, use_vocab=True):
+        if not isinstance(data, dict):
+            raise ConfigError("a domain config is a JSON object")
         self.data = data
         self.name = data.get("name", "unnamed")
         self.types = tuple(data.get("types") or ())
 
-        pol = data.get("polarity") or {}
-        self.polarity_groups = {g: tuple(v) for g, v in (pol.get("groups") or {}).items()}
+        if not isinstance(data.get("types") or [], list):
+            raise ConfigError("types must be a list of type names")
+        pol = _obj(data, "polarity")
+        self.polarity_groups = {g: tuple(v) for g, v in _obj(pol, "groups").items()}
         self.negative_group = pol.get("negative")
         self._group = {i: g for g, intents in self.polarity_groups.items() for i in intents}
 
-        m = dict(MATCHING_DEFAULTS, **(data.get("matching") or {}))
+        m = dict(MATCHING_DEFAULTS, **_obj(data, "matching"))
         self.matching = m
-        self.tau = float(m["tau_span"])
+        self.tau = _num(m["tau_span"], "matching.tau_span")
         self.assignment = m["assignment"]
+        if not isinstance(m["stopwords"], list):
+            raise ConfigError("matching.stopwords must be a list of words")
         self.stopwords = frozenset(m["stopwords"])
-        self.plural_min_len = int(m["plural_min_len"])
-        self.min_subset_token_len = int(m["min_subset_token_len"])
+        self.plural_min_len = _num(m["plural_min_len"], "matching.plural_min_len", int)
+        self.min_subset_token_len = _num(m["min_subset_token_len"], "matching.min_subset_token_len", int)
 
         self.attributes = {}
-        for name, spec in (data.get("attributes") or {}).items():
+        for name, spec in _obj(data, "attributes").items():
             if not isinstance(spec, dict):
                 raise ConfigError('attribute %r must be an object like {"compare": "set", "strict": true}' % name)
             self.attributes[name] = {"compare": spec.get("compare", "exact"), "strict": bool(spec.get("strict", False)),
-                                     "tolerance": float(spec.get("tolerance", 0))}
+                                     "tolerance": _num(spec.get("tolerance", 0), "attribute %r tolerance" % name)}
 
         self.vocabs = []
         self._vocab_payload = []
@@ -73,11 +105,16 @@ class Domain:
             self.vocabs.append(Vocab(v, self.canon))
         self.vocab_disabled = not use_vocab and bool(data.get("vocab"))
 
-        safety = data.get("safety") or {}
+        safety = _obj(data, "safety")
+        for kind in ("critical", "clearance"):
+            rules = safety.get(kind) or []
+            if not isinstance(rules, list) or not all(isinstance(r, dict) for r in rules):
+                raise ConfigError("safety.%s must be a list of rule objects" % kind)
         self.critical = list(safety.get("critical") or ())
         self.clearance = list(safety.get("clearance") or ())
-        self.gates = dict(safety.get("gates") or {})
-        self.pricing = data.get("pricing") or {}
+        self.gates = {k: (_num(v, "safety.gates.%s" % k) if k in GATE_KEYS else v)
+                      for k, v in _obj(safety, "gates").items()}
+        self.pricing = _obj(data, "pricing")
 
     # -- behaviour ---------------------------------------------------------------------------
 
@@ -137,13 +174,26 @@ class Domain:
                 seen[i] = g
         if self.negative_group and self.negative_group not in self.polarity_groups:
             out.append("polarity.negative %r is not one of polarity.groups" % self.negative_group)
+        for k in sorted(set(self.data.get("polarity") or {}) - POLARITY_KEYS):
+            out.append("polarity: unknown key %r" % k)
+        for k in sorted(set(self.data.get("safety") or {}) - SAFETY_KEYS):
+            out.append("safety: unknown key %r" % k)
         for name, spec in self.attributes.items():
             if spec["compare"] not in COMPARATORS:
                 out.append("attribute %r: compare must be one of %s" % (name, ", ".join(COMPARATORS)))
+            for k in sorted(set(self.data["attributes"][name]) - ATTRIBUTE_KEYS):
+                out.append("attribute %r: unknown key %r" % (name, k))
+        known_tags = {t for v in self.vocabs for t in v.all_tags}
         for kind, rules in (("critical", self.critical), ("clearance", self.clearance)):
             for i, r in enumerate(rules):
                 if kind == "critical" and not r.get("class"):
                     out.append("safety.critical[%d] needs a class name" % i)
+                for k in sorted(set(r) - RULE_KEYS[kind]):
+                    out.append("safety.%s[%d]: unknown key %r" % (kind, i, k))
+                # a tag no vocabulary entry carries can never match: the rule would be silently off
+                for t in (r.get("tags") or ()) if not self.vocab_disabled else ():
+                    if t not in known_tags:
+                        out.append("safety.%s[%d]: tag %r is on no vocabulary entry" % (kind, i, t))
                 for t in r.get("types") or ():
                     if t not in self.types:
                         out.append("safety.%s[%d]: type %r is not in types" % (kind, i, t))

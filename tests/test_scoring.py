@@ -144,6 +144,14 @@ class Safety(unittest.TestCase):
         self.assertEqual((rec["strict"]["count"], rec["flagged"]["count"]), (0, 1))
         self.assertEqual(card["calibration"]["abstain_precision"]["count"], 0)
 
+    def test_abstain_on_a_fact_another_prediction_took_is_not_justified(self):
+        gold = [fact("medication", "Coumadin", "warfarin")]
+        card, _, _ = run(TEXT, gold, [fact("medication", "Coumadin", "warfarin"),
+                                      fact("medication", "Coumadin", "aspirin", abstain=True)])
+        self.assertEqual(card["calibration"]["abstain_precision"]["count"], 0)
+        card, _, _ = run(TEXT, gold, [fact("medication", "daily", "aspirin", abstain=True)])
+        self.assertEqual(card["calibration"]["abstain_precision"]["count"], 1)
+
     def test_fabricated_critical_fact(self):
         card, _, p = run(TEXT, [fact("allergy", "Denies latex allergy", "latex", "negated")],
                          [fact("allergy", "latex allergy", "latex", "active")])
@@ -166,6 +174,17 @@ class Safety(unittest.TestCase):
         _, _, p = run(TEXT, [fact("medication", "Coumadin", "warfarin")],
                       [fact("allergy", "Denies latex allergy", None, "negated")])
         self.assertEqual(p[0]["clearance_reason"], "no_support")  # a medication does not contradict it
+
+    def test_a_prediction_equal_to_gold_never_fabricates_a_clearance(self):
+        for text, gold in (
+            ("NKDA. Allergic to latex.", [fact("allergy", "NKDA", None, "negated"),
+                                          fact("allergy", "Allergic to latex", "latex")]),
+            ("No penicillin allergy. Rx penicillin VK.", [fact("allergy", "No penicillin allergy", "penicillin", "negated"),
+                                                          fact("medication", "penicillin VK", "penicillin", "planned")]),
+        ):
+            card, _, _ = run(text, gold, [dict(f) for f in gold])
+            self.assertEqual(card["headline"]["strict_f1"], 1.0)
+            self.assertEqual(card["safety"]["precision"]["clearance"]["fabricated"]["count"], 0, text)
 
     def test_supported_clearance(self):
         card, _, p = run(TEXT, [fact("allergy", "Denies latex allergy", "latex", "negated")],

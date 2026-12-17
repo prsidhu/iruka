@@ -24,20 +24,29 @@ EXIT_OK, EXIT_GATE, EXIT_USAGE = 0, 1, 2
 
 
 def read_jsonl(path):
+    """One record per line. Each must be an object, and its `facts`, when present, a list of objects."""
     out = []
-    with open(path) as fh:
-        for n, line in enumerate(fh, 1):
-            if not line.strip():
-                continue
-            try:
-                out.append(json.loads(line))
-            except json.JSONDecodeError as e:
-                raise ConfigError("%s line %d is not valid JSON: %s" % (path, n, e.msg))
+    try:
+        with open(path, encoding="utf-8-sig") as fh:
+            for n, line in enumerate(fh, 1):
+                if not line.strip():
+                    continue
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError as e:
+                    raise ConfigError("%s line %d is not valid JSON: %s" % (path, n, e.msg))
+                facts = rec.get("facts") if isinstance(rec, dict) else None
+                if not isinstance(rec, dict) or not isinstance(facts or [], list) \
+                        or not all(isinstance(f, dict) for f in facts or []):
+                    raise ConfigError("%s line %d: a record is an object whose facts is a list of objects" % (path, n))
+                out.append(rec)
+    except UnicodeDecodeError:
+        raise ConfigError("%s is not UTF-8 text" % path)
     return out
 
 
 def _write_json(path, obj):
-    with open(path, "w") as fh:
+    with open(path, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(obj, fh, indent=2)
         fh.write("\n")
 
@@ -69,10 +78,10 @@ def cmd_score(a):
         paths["json"] = os.path.join(a.out_dir, "scorecard.json")
         _write_json(paths["json"], card)
         paths["md"] = os.path.join(a.out_dir, "scorecard.md")
-        with open(paths["md"], "w") as fh:
+        with open(paths["md"], "w", encoding="utf-8") as fh:
             fh.write(report.render_markdown(card))
     if a.detail_out:
-        with open(a.detail_out, "w") as fh:
+        with open(a.detail_out, "w", encoding="utf-8") as fh:
             for row in report.detail_rows(results):
                 fh.write(json.dumps(row) + "\n")
         paths["detail"] = a.detail_out
@@ -80,6 +89,11 @@ def cmd_score(a):
               file=sys.stderr)
     print(json.dumps({"headline": card["headline"], "ruler_digest": card["meta"]["ruler_digest"][:12],
                       "outputs": paths}, indent=2))
+    if a.enforce_gates:
+        blind = [k for k, g in card["safety"]["gates"].items() if g["passed"] is None]
+        if blind:
+            print("warning: nothing to measure for %s; these gates neither passed nor failed" % ", ".join(blind),
+                  file=sys.stderr)
     if a.enforce_gates and card["safety"]["gates_passed"] is False:
         failed = [k for k, g in card["safety"]["gates"].items() if g["passed"] is False]
         print("safety gates failed: %s" % ", ".join(failed), file=sys.stderr)
@@ -134,7 +148,10 @@ def cmd_freeze(a):
 def cmd_compare(a):
     ca, cb = load_json(a.a, "scorecard"), load_json(a.b, "scorecard")
     for path, card in ((a.a, ca), (a.b, cb)):
-        if not isinstance(card, dict) or "meta" not in card or "headline" not in card:
+        if not isinstance(card, dict) or not isinstance(card.get("meta"), dict) \
+                or not isinstance(card.get("headline"), dict) \
+                or any(k not in card["meta"] for k in ("gold_sha256", "ruler_digest", "scorer_version", "run_label")) \
+                or any(k not in card["headline"] for _, (_, k) in report.COMPARE_ROWS):
             raise ConfigError("%s is not an Iruka scorecard.json" % path)
     differ = report.comparable(ca, cb)
     if differ and not a.force:
@@ -172,6 +189,10 @@ def cmd_review_tally(a):
     if a.out:
         _write_json(a.out, out)
     print(json.dumps(out, indent=2))
+    if out["invalid_verdicts"]:
+        print("iruka: %d verdicts are not one of %s; they are counted as invalid and left out of the error rate"
+              % (out["invalid_verdicts"], " / ".join(review.VERDICTS)), file=sys.stderr)
+        return EXIT_USAGE
     return EXIT_OK
 
 
@@ -237,6 +258,6 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     try:
         return args.fn(args)
-    except (ConfigError, FileNotFoundError) as e:
+    except (ConfigError, OSError) as e:
         print("iruka: %s" % e, file=sys.stderr)
         return EXIT_USAGE

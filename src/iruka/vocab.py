@@ -26,6 +26,10 @@ VOCAB_KEYS = {"version", "applies_to", "entries", "categories", "ambiguous", "lo
 ENTRY_KEYS = {"canonical", "aliases", "category", "tags"}
 
 
+def text_ok(v):
+    return isinstance(v, str) and bool(v.strip())
+
+
 class Vocab:
     def __init__(self, data, canon):
         self.data = data
@@ -34,20 +38,35 @@ class Vocab:
         self.applies_to = tuple(data.get("applies_to") or ())
         self.ambiguous = frozenset(canon(a) for a in data.get("ambiguous") or ())
         self.drop_words = frozenset(t for w in data.get("drop_words") or () for t in canon(w).split())
-        self.look_alikes = tuple((a, b) for a, b in data.get("look_alikes") or ())
-        self.category_names = frozenset(canon(c) for c in data.get("categories") or {})
+        self._shape = []  # shape problems found while loading; reported by problems()
+        pairs = data.get("look_alikes") or ()
+        self.look_alikes = tuple(tuple(p) for p in pairs if isinstance(p, (list, tuple)) and len(p) == 2)
+        if len(self.look_alikes) != len(pairs):
+            self._shape.append("vocab: every look_alikes item must be a pair of names")
+        categories = data.get("categories") or {}
+        if not isinstance(categories, dict):
+            self._shape.append('vocab: categories must be an object like {"anticoagulant": ["blood thinner"]}')
+            categories = {}
+        self.category_names = frozenset(canon(c) for c in categories)
         # alias token tuple -> (replacement tokens, tags, category)
         self._index = {}
         self._clashes = []
-        for e in data.get("entries") or ():
+        entries = []
+        for i, e in enumerate(data.get("entries") or ()):
+            if isinstance(e, dict) and text_ok(e.get("canonical")):
+                entries.append(e)
+            else:
+                self._shape.append("vocab: entry %d has no canonical form" % i)
+        self.all_tags = frozenset(t for e in entries for t in e.get("tags") or ())
+        for e in entries:
             target = canon(e["canonical"]).split()
             for alias in [e["canonical"], *(e.get("aliases") or ())]:
                 self._add(alias, target, frozenset(e.get("tags") or ()), e.get("category"))
-        for cat, aliases in (data.get("categories") or {}).items():
+        for cat, aliases in categories.items():
             # a category carries every tag of its members: "no blood thinners" clears a high-risk class
-            tags = frozenset(t for e in data.get("entries") or () if e.get("category") == cat
+            tags = frozenset(t for e in entries if e.get("category") and canon(e["category"]) == canon(cat)
                              for t in e.get("tags") or ())
-            for alias in [cat, *aliases]:
+            for alias in [cat, *(aliases or ())]:
                 self._add(alias, canon(cat).split(), tags, cat)
         self._maxlen = max((len(k) for k in self._index), default=1)
 
@@ -103,12 +122,12 @@ class Vocab:
         return any({self._canon(x), self._canon(y)} == {ka, kb} for x, y in self.look_alikes)
 
     def problems(self):
-        out = []
+        out = list(self._shape)
         for k in set(self.data) - VOCAB_KEYS:
             out.append("vocab: unknown key %r" % k)
         for i, e in enumerate(self.data.get("entries") or ()):
-            if "canonical" not in e:
-                out.append("vocab: entry %d has no canonical form" % i)
+            if not isinstance(e, dict):
+                continue
             for k in set(e) - ENTRY_KEYS:
                 out.append("vocab: entry %d has unknown key %r" % (i, k))
             cat = e.get("category")

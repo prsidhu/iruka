@@ -2,7 +2,8 @@
 
 import unicodedata
 
-DEFAULT_STOPWORDS = ("a", "an", "the", "of", "for", "on", "with", "and")
+# No single letters: "vitamin a" and "hepatitis a" are names, and dropping the letter makes them match "vitamin d".
+DEFAULT_STOPWORDS = ("an", "the", "of", "for", "on", "with", "and")
 DEFAULT_PLURAL_MIN_LEN = 3
 
 

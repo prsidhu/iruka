@@ -1,0 +1,3 @@
+# The demo lock pins gold.jsonl by its bytes: keep line endings the same on every platform.
+*.jsonl text eol=lf
+*.json text eol=lf

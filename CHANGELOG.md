@@ -1,8 +1,16 @@
 # Changelog
 
-## 0.1.0 (unreleased) — scorer 1.0.0
+## 0.1.0 (unreleased) — scorer 1.1.0
 
 First cut.
+
+Scorer 1.1.0 (before first release, after a code review):
+
+- "a" is no longer a default stopword ("vitamin A" no longer equals "vitamin D").
+- Clearance: a blanket clearance conflicts with any non-negative gold fact of its type; conflicts are
+  limited to the prediction's own type; a clearance the gold also makes is never fabricated.
+- An abstain on a gold fact another prediction already took is not "justified".
+- The `set` comparator no longer truncates fractions.
 
 - Span location, overlap matching, greedy and optimal one-to-one assignment.
 - Tiered name matching with a pluggable vocabulary (aliases, categories, ambiguous terms, look-alikes).

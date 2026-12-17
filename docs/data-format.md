@@ -57,7 +57,7 @@ How a span is located:
   "matching": {                       // all optional; defaults shown
     "tau_span": 0.5,
     "assignment": "greedy",           // or "optimal"
-    "stopwords": ["a", "an", "the", "of", "for", "on", "with", "and"],
+    "stopwords": ["an", "the", "of", "for", "on", "with", "and"],
     "plural_min_len": 3,              // a trailing "s" is dropped from tokens longer than this
     "min_subset_token_len": 3         // token-subset rule: minimum length of a non-numeric token
   },
@@ -86,7 +86,8 @@ How a span is located:
 }
 ```
 
-Unknown keys are errors, so a typo cannot silently turn a setting off.
+Unknown keys are errors at every level, and a safety rule whose `tags` appear on no vocabulary entry is
+an error too, so a typo cannot silently turn a setting off. Files are read and written as UTF-8.
 
 ### Attribute comparators
 
@@ -112,6 +113,14 @@ class. Rules apply to gold facts (for recall) and to predicted facts (for precis
 
 A `clearance` rule marks claims that something is absent or safe: a fact whose intent is in the
 `negative` polarity group and that matches the rule's `types` and `tags`.
+
+A predicted clearance is **fabricated** when:
+
+- `conflict`: a gold fact of the same type names the same thing and is not negative. A clearance that
+  names nothing ("no known allergies") conflicts with *any* non-negative gold fact of its type.
+- `no_support`: no negative gold fact pairs with it or names the same thing.
+
+A clearance the gold also makes is never fabricated, even when the document contradicts itself.
 
 ### Vocabulary file
 

@@ -151,7 +151,7 @@ def small_student():
 
 
 def write(name, rows):
-    with open(os.path.join(HERE, name), "w") as fh:
+    with open(os.path.join(HERE, name), "w", encoding="utf-8", newline="\n") as fh:
         for r in rows:
             fh.write(json.dumps(r) + "\n")
 

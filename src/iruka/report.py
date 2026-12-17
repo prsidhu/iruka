@@ -147,7 +147,8 @@ COMPARE_ROWS = (
 
 def comparable(a, b):
     """Two scorecards compare only when they were measured with the same ruler on the same gold."""
-    return [k for k in ("gold_sha256", "ruler_digest", "scorer_version") if a["meta"][k] != b["meta"][k]]
+    return [k for k in ("gold_sha256", "ruler_digest", "scorer_version")
+            if a["meta"][k] != b["meta"][k] or a["meta"][k] is None]
 
 
 def render_compare(a, b):

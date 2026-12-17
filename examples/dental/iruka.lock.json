@@ -1,7 +1,7 @@
 {
   "gold_sha256": "b7089a6657dbea3943372818fff4b96aa8ede57d25592b2d79a1016b5005407f",
-  "ruler_digest": "c28b9e765fb8d2e5e9b3014b2bb5f9f381d47a2b20889a629b91441d4a6dcf66",
-  "scorer_version": "1.0.0",
+  "ruler_digest": "cb02e4b9ba6551e0bfa76406024937693dacebf094601f9c0c05ad79c78fd2c3",
+  "scorer_version": "1.1.0",
   "domain": "synthetic-dental",
   "gold_documents": 10,
   "gold_facts": 54,

@@ -75,10 +75,15 @@ def _empty(v):
 def _as_set(v):
     out = set()
     for x in (v if isinstance(v, (list, tuple, set)) else [v]):
-        try:
+        if isinstance(x, bool):
+            out.add(str(x).lower())
+        elif isinstance(x, int) or (isinstance(x, float) and x.is_integer()):
             out.add(int(x))
-        except (TypeError, ValueError):
-            out.add(str(x).strip().lower())
+        elif isinstance(x, float):
+            out.add(x)
+        else:
+            s = str(x).strip().lower()
+            out.add(int(s) if s.lstrip("-").isdigit() else s)
     return out
 
 
