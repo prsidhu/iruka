@@ -157,3 +157,23 @@ are. `iruka review tally` then gives each source an error rate, the gold key inc
 
 Run it before you trust a gold set, and again whenever a model "regresses" on facts you believed
 were settled.
+
+## 10. Compare two runs
+
+`iruka compare a/scorecard.json b/scorecard.json` prints the two side by side, and refuses when the
+gold hash, the ruler digest or the scorer version differ.
+
+A change in F1 comes with a 95% interval, because a gold set is a sample. With other documents the
+change would have come out a little different, and the interval says how different.
+
+1. Draw as many documents as the gold set has, at random, with repeats.
+2. Score both runs on that same draw and take B's F1 minus A's.
+3. Do this 2,000 times. The interval runs from the 2.5th to the 97.5th percentile of those differences.
+
+Both runs are scored on the same draw each time. A hard document pulls both runs down together, so it
+does not widen the interval on their difference. If the interval includes 0, this gold set does not show
+that one run is better.
+
+The draws start from a fixed seed (`--seed`, default 0), so the same two scorecards always give the
+same interval. `--resamples 0` turns it off. With fewer than 30 documents the table says the interval is
+rough. Intervals are given for strict F1 and located F1; the count rows have none.

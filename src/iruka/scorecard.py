@@ -9,7 +9,7 @@ import datetime
 from . import cost
 from .matching import NAME_RULES
 from .scoring import DROP_SUBTYPES, ERROR_CLASSES, FABRICATION_SUBTYPES, score_document
-from .stats import macro, prf, rate
+from .stats import RESAMPLE_COLUMNS, macro, prf, rate
 from .version import SCORER_VERSION, __version__
 
 
@@ -55,7 +55,10 @@ def aggregate(domain, results):
            "gold_facts": 0, "gold_ungrounded": 0, "gold_located_fold": 0, "gold_unknown_type": 0,
            "pred_facts": 0, "pred_invalid_type": 0, "pred_ungrounded": 0, "pred_located_fold": 0,
            "pred_abstained": 0}
+    per_doc = []
     for res in results:
+        doc = dict.fromkeys(RESAMPLE_COLUMNS, 0)
+        per_doc.append(doc)
         hyg["documents_missing_prediction"] += res["missing"]
         hyg["documents_empty_prediction"] += (not res["missing"]) and not res["preds"]
         for g in res["gold"]:
@@ -69,6 +72,9 @@ def aggregate(domain, results):
             t["gold"] += 1
             t["strict_tp"] += g["strict_tp"]
             t["located"] += g["paired_pred"] is not None
+            doc["gold"] += 1
+            doc["strict_tp"] += g["strict_tp"]
+            doc["located"] += g["paired_pred"] is not None
             t["name_only"] += g["name_only"]
             for e in g["errors"]:
                 t["errors"][e] += 1
@@ -96,6 +102,7 @@ def aggregate(domain, results):
             hyg["pred_ungrounded"] += not p["cands"]
             t = by_type[p["type"]]
             t["pred"] += 1
+            doc["pred"] += 1
             if p["fabrication"]:
                 t["errors"]["fabrication"] += 1
                 t["fabrication_subtypes"][p["fabrication"]] += 1
@@ -114,7 +121,10 @@ def aggregate(domain, results):
             "safety": _safety(domain, results),
             "calibration": _calibration(results),
             "attributes": _attributes(domain, results),
-            "hygiene": hyg}
+            "hygiene": hyg,
+            # Per-document counts in gold order, for the paired bootstrap in `compare`. Counts only: no ids.
+            "resample": {"unit": "document", "columns": list(RESAMPLE_COLUMNS),
+                         "rows": [[doc[c] for c in RESAMPLE_COLUMNS] for doc in per_doc]}}
 
 
 def _safety(domain, results):

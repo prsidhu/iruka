@@ -58,9 +58,20 @@ sheet would be tallied against new sources with no warning. A verdict outside co
 is counted as invalid and makes `tally` exit non-zero, because a silently dropped judgement changes
 the error rate.
 
-**Rates carry intervals; F1 does not.**
-Wilson intervals are well defined for a proportion. An interval on F1 needs a bootstrap, which adds
-randomness to a tool whose point is to be repeatable. Read the P and R intervals.
+**Rates carry Wilson intervals; an F1 change carries a seeded bootstrap interval.**
+Wilson intervals are well defined for a proportion, so every rate has one. F1 is not a proportion, and
+the question people ask of it is about a difference: is B better than A? `compare` answers with a
+paired bootstrap over documents (2,000 resamples, 2.5th to 97.5th percentile). A bootstrap is random,
+and this tool has to be repeatable, so the seed is fixed (0 unless you pass `--seed`) and the draws use
+only `random.Random(seed).random()`, which gives the same sequence on every platform and supported
+Python. A test pins the demo's interval. Cost: a single run's F1 still has no interval of its own, and
+below 30 documents the interval is rough; `compare` says so.
+
+**A scorecard carries per-document counts.**
+The bootstrap needs each document's gold, predicted, strict and located counts. They sit in the
+scorecard's `resample` block as rows of four numbers in gold order, with no ids. That keeps `compare`
+a function of two scorecards. Cost: the scorecard grows by one short row per document, and someone
+who holds the gold file can tell which row is which document. They could already score it themselves.
 
 **Two version numbers.**
 `__version__` is the package. `SCORER_VERSION` changes only when the same inputs could score
@@ -72,7 +83,7 @@ hashable. The Python API takes the same structure inline if you want to build it
 
 ## Not here yet
 
-- Bootstrap intervals on F1 and on the difference between two runs.
+- An interval on a single run's F1, and intervals on changes other than strict and located F1.
 - Relation and nested-structure scoring. Facts are flat.
 - A stemming rule for free-text names ("extraction" ~ "extract").
 - Per-document breakdowns in the scorecard (they would need document ids).

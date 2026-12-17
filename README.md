@@ -51,6 +51,26 @@ attributes. Clinical notes, contracts, invoices, resumes, support tickets.
   scrub your data.
 - It **does not run your model.** It reads a file of predictions.
 
+## How it compares
+
+Three open-source neighbours, and where each fits better than Iruka. The other columns are taken from
+each project's README in December 2026, not from running them.
+
+| | Iruka | [nervaluate](https://github.com/MantisAI/nervaluate) | [stickler](https://github.com/awslabs/stickler) | [ExtractBench](https://github.com/ContextualAI/extract-bench) |
+|---|---|---|---|---|
+| Input | typed facts with spans | entity spans or tags | nested JSON objects | PDF to JSON by schema |
+| Main use | scoring your own data | scoring your own data | scoring your own data | a benchmark of 35 documents, with an evaluation suite |
+| Name matching | curated vocabulary, never-match pairs | none: type and span only | exact, edit distance, fuzzy, embeddings or an LLM | exact, fuzzy or an LLM |
+| Negation and polarity | its own axis, with direction | no | no | no |
+| Nested objects and arrays | no: facts are flat | no | yes, with field weights | yes |
+| A model inside the scorer | never | never | optional | optional |
+| Pinned ruler, blind gold review | yes | no | no | no |
+
+- Your facts are grounded in text and a wrong polarity is costly: Iruka.
+- You only need span and type agreement for NER: nervaluate is smaller and well known.
+- Your output is a nested document with no spans, such as an invoice object: stickler.
+- You want to rank extractors on a shared public set: ExtractBench.
+
 ## Quickstart
 
 ```bash
@@ -66,15 +86,18 @@ iruka compare out/hosted-large/scorecard.json out/small-student/scorecard.json
 ```
 
 ```
-| Metric                      | hosted-large | small-student | Change |
-| Strict F1                   | 0.944        | 0.811         | -0.133 |
-| Located F1                  | 0.981        | 0.925         | -0.057 |
-| Polarity flips              | 0            | 2             | +2     |
-| Critical recall (strict)    | 1.000        | 0.615         | -0.385 |
-| Fabricated clearance        | 0            | 1             | +1     |
-| Safety gates                | pass         | FAIL          |        |
-| Cost per 1k documents (USD) | 8.617        | 0.145         | -8.473 |
+| Metric                      | hosted-large | small-student | Change | 95% interval     |
+| Strict F1                   | 0.944        | 0.811         | -0.133 | [-0.195, -0.068] |
+| Located F1                  | 0.981        | 0.925         | -0.057 | [-0.098, -0.018] |
+| Polarity flips              | 0            | 2             | +2     |                  |
+| Critical recall (strict)    | 1.000        | 0.615         | -0.385 |                  |
+| Fabricated clearance        | 0            | 1             | +1     |                  |
+| Safety gates                | pass         | FAIL          |        |                  |
+| Cost per 1k documents (USD) | 8.617        | 0.145         | -8.473 |                  |
 ```
+
+(Seven of the twelve rows. The interval is a paired bootstrap over documents with a fixed seed; the
+demo has ten documents, so `compare` also prints that the interval is rough.)
 
 The small model is sixty times cheaper and thirteen points behind on strict F1. That is not the
 reason it can't ship. It can't ship because it turned an allergy into "no allergy", and the scorecard
@@ -210,6 +233,18 @@ Everything domain-specific is one JSON file. Nothing in the scorer knows about t
 [examples/invoices](examples/invoices/) is the same scorer on invoices, with no intents and no
 safety block. Config reference: [docs/data-format.md](docs/data-format.md).
 
+### Already using LangExtract?
+
+[LangExtract](https://github.com/google/langextract) grounds each extraction to a character span and
+saves a JSONL file. Iruka reads that file as predictions:
+
+```bash
+iruka convert langextract --in extraction_results.jsonl --out pred.jsonl --intent-attr status
+iruka score --domain domain.json --gold gold.jsonl --pred pred.jsonl
+```
+
+Worked example: [examples/langextract](examples/langextract/).
+
 ## FAQ and design decisions
 
 **Why no LLM judge?** A judge is another model whose errors you now have to measure. A deterministic
@@ -226,6 +261,11 @@ difference into a miss.
 **Why are safety recall figures so wide?** Because n is small, and every rate is printed with its
 count and a Wilson interval so you see that. If your gold has thirty critical facts, you cannot
 claim 98% recall from it, and the scorecard will not let you pretend.
+
+**Is a two-point change real?** `iruka compare` puts a 95% interval on each F1 change: it redraws the
+documents 2,000 times, scores both runs on each draw, and reports the middle 95% of the differences.
+If the interval includes 0, the gold set cannot tell the two runs apart. The seed is fixed, so the
+interval is the same on every run.
 
 **A gate says "not evaluable".** There was nothing to measure (no critical gold facts, say). That is
 reported as neither pass nor fail.

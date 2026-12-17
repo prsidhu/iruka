@@ -3,6 +3,7 @@
 import json
 
 from .scoring import ERROR_CLASSES
+from .stats import DEFAULT_RESAMPLES, DEFAULT_SEED, RESAMPLE_COLUMNS, paired_bootstrap
 
 
 def _f(x, nd=3):
@@ -151,16 +152,53 @@ def comparable(a, b):
             if a["meta"][k] != b["meta"][k] or a["meta"][k] is None]
 
 
-def render_compare(a, b):
+FEW_DOCUMENTS = 30  # below this the compare table says its intervals are rough
+
+
+def _resample_rows(card):
+    block = card.get("resample")
+    if not isinstance(block, dict) or block.get("columns") != list(RESAMPLE_COLUMNS):
+        return None
+    rows = block.get("rows")
+    ok = isinstance(rows, list) and all(
+        isinstance(r, list) and len(r) == len(RESAMPLE_COLUMNS)
+        and all(isinstance(v, int) and not isinstance(v, bool) for v in r) for r in rows)
+    return rows if ok else None
+
+
+def compare_intervals(a, b, resamples=DEFAULT_RESAMPLES, seed=DEFAULT_SEED):
+    """The paired bootstrap for two scorecards, or None when either holds no per-document counts."""
+    ra, rb = _resample_rows(a), _resample_rows(b)
+    if ra is None or rb is None or not resamples:
+        return None
+    return paired_bootstrap(ra, rb, resamples=resamples, seed=seed)
+
+
+def render_compare(a, b, resamples=DEFAULT_RESAMPLES, seed=DEFAULT_SEED):
     la, lb = a["meta"]["run_label"] or "A", b["meta"]["run_label"] or "B"
+    boot = compare_intervals(a, b, resamples, seed)
     L = []
     rows = []
     for label, (blk, key) in COMPARE_ROWS:
         va, vb = a[blk][key], b[blk][key]
         num = all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (va, vb))
         fmt = "%+d" if all(isinstance(v, int) for v in (va, vb)) else "%+.3f"
-        rows.append([label, _f(va), _f(vb), (fmt % (vb - va)) if num else ""])
-    _table(L, ["Metric", la, lb, "Change"], rows)
+        ci = boot.get(key) if boot else None
+        rows.append([label, _f(va), _f(vb), (fmt % (vb - va)) if num else "",
+                     "[%+.3f, %+.3f]" % tuple(ci) if ci else ""])
+    _table(L, ["Metric", la, lb, "Change", "95% interval"], rows)
+    if boot:
+        L.append("Intervals: paired bootstrap over %d documents, %d resamples, seed %d. An interval that "
+                 "includes 0 does not show a difference." % (boot["documents"], boot["resamples"], boot["seed"]))
+        if boot["documents"] < FEW_DOCUMENTS:
+            L.append("Only %d documents: resampling so few gives a rough interval. Read it as a direction, "
+                     "not a measurement." % boot["documents"])
+    elif resamples:
+        L.append("No intervals: a scorecard holds no per-document counts, or the two hold different numbers of "
+                 "documents. Re-score both with this version.")
+    else:
+        L.append("No intervals: resampling is off.")
+    L.append("")
     return "\n".join(L)
 
 

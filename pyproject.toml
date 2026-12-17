@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "iruka"
+name = "iruka-eval"
 description = "An eval harness for LLM structured extraction: matching, name normalization, polarity, an error taxonomy and a frozen ruler."
 readme = "README.md"
 requires-python = ">=3.9"
@@ -19,6 +19,10 @@ classifiers = [
 ]
 dependencies = []
 dynamic = ["version"]
+
+[project.urls]
+Repository = "https://github.com/prsidhu/iruka"
+Changelog = "https://github.com/prsidhu/iruka/blob/main/CHANGELOG.md"
 
 [project.scripts]
 iruka = "iruka.cli:main"

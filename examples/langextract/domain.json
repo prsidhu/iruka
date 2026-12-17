@@ -1,0 +1,17 @@
+{
+  "name": "langextract-example",
+  "description": "Three invented notes, to show a LangExtract file scored as it comes.",
+  "types": ["medication", "allergy"],
+  "polarity": {"groups": {"POS": ["active"], "NEG": ["negated"]}, "negative": "NEG"},
+  "attributes": {"reaction": {"compare": "canon", "strict": false}},
+  "vocab": [
+    {
+      "version": "example-1",
+      "entries": [
+        {"canonical": "warfarin", "aliases": ["coumadin"]},
+        {"canonical": "clopidogrel", "aliases": ["plavix"]}
+      ],
+      "drop_words": ["allergy"]
+    }
+  ]
+}

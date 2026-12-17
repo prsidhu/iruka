@@ -4,6 +4,17 @@
 
 First cut.
 
+- The package is published as `iruka-eval` (the name `iruka` is taken on PyPI). The import name and the
+  command are still `iruka`.
+- `iruka convert langextract` reads a LangExtract JSONL file as Iruka predictions or gold. Example in
+  `examples/langextract`. No scoring change.
+- CI also runs on Windows and macOS.
+- `iruka compare` puts a 95% interval on the strict and located F1 change: a paired bootstrap over
+  documents with a fixed seed (`--resamples`, `--seed`). Scorecards carry per-document counts in a new
+  `resample` block for it; a scorecard written before this has no intervals until it is re-scored. No
+  scoring change.
+- README: a "How it compares" section.
+
 Scorer 1.1.0 (before first release, after a code review):
 
 - "a" is no longer a default stopword ("vitamin A" no longer equals "vitamin D").

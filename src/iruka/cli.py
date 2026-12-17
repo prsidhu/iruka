@@ -6,6 +6,7 @@
   iruka compare  A/scorecard.json B/scorecard.json          refuses when the ruler or the gold differ
   iruka review sheet --domain D --gold G --pred label=P ... --out-dir DIR
   iruka review tally --sheet S --key K
+  iruka convert langextract --in F --out P [--role gold]    another tool's output as Iruka records
 
 stdout carries counts and rates only. Text from your data goes only into files you ask for by name
 (--detail-out, the review sheet).
@@ -16,11 +17,28 @@ import json
 import os
 import sys
 
-from . import freeze, report, review
+from . import adapters, freeze, report, review
 from .config import ConfigError, load_domain, load_json
 from .scorecard import score
 
 EXIT_OK, EXIT_GATE, EXIT_USAGE = 0, 1, 2
+
+
+def _read_json_lines(path):
+    """One JSON value per line, blank lines skipped."""
+    out = []
+    try:
+        with open(path, encoding="utf-8-sig") as fh:
+            for n, line in enumerate(fh, 1):
+                if not line.strip():
+                    continue
+                try:
+                    out.append(json.loads(line))
+                except json.JSONDecodeError as e:
+                    raise ConfigError("%s line %d is not valid JSON: %s" % (path, n, e.msg))
+    except UnicodeDecodeError:
+        raise ConfigError("%s is not UTF-8 text" % path)
+    return out
 
 
 def read_jsonl(path):
@@ -160,7 +178,9 @@ def cmd_compare(a):
                           % ", ".join(differ))
     if differ:
         print("warning: %s differ; the change column is not a like-for-like comparison\n" % ", ".join(differ))
-    print(report.render_compare(ca, cb))
+    if a.resamples < 0:
+        raise ConfigError("--resamples takes 0 (no intervals) or a positive number")
+    print(report.render_compare(ca, cb, resamples=a.resamples, seed=a.seed))
     return EXIT_OK
 
 
@@ -193,6 +213,26 @@ def cmd_review_tally(a):
         print("iruka: %d verdicts are not one of %s; they are counted as invalid and left out of the error rate"
               % (out["invalid_verdicts"], " / ".join(review.VERDICTS)), file=sys.stderr)
         return EXIT_USAGE
+    return EXIT_OK
+
+
+def cmd_convert_langextract(a):
+    type_map = {}
+    for spec in a.type:
+        cls, sep, typ = spec.partition("=")
+        if not sep or not cls or not typ:
+            raise ConfigError("--type takes class=type, got %r" % spec)
+        type_map[cls] = typ
+    try:
+        records, counts = adapters.from_langextract(
+            _read_json_lines(a.inp), role=a.role, name=a.name, intent_attr=a.intent_attr,
+            concept_attr=a.concept_attr, type_map=type_map)
+    except ConfigError as e:
+        raise ConfigError("%s: %s" % (a.inp, e))
+    with open(a.out, "w", encoding="utf-8", newline="\n") as fh:
+        for rec in records:
+            fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(json.dumps({"wrote": a.out, "role": a.role, **counts}, indent=2))
     return EXIT_OK
 
 
@@ -233,6 +273,9 @@ def build_parser():
     cp.add_argument("a")
     cp.add_argument("b")
     cp.add_argument("--force", action="store_true")
+    cp.add_argument("--resamples", type=int, default=report.DEFAULT_RESAMPLES,
+                    help="bootstrap resamples for the 95%% interval on each F1 change; 0 turns it off")
+    cp.add_argument("--seed", type=int, default=report.DEFAULT_SEED, help="seed for the resampling")
     cp.set_defaults(fn=cmd_compare)
 
     rv = sub.add_parser("review", help="blind review").add_subparsers(dest="review_cmd", required=True)
@@ -251,6 +294,19 @@ def build_parser():
     tl.add_argument("--key", required=True)
     tl.add_argument("--out")
     tl.set_defaults(fn=cmd_review_tally)
+
+    cv = sub.add_parser("convert", help="another tool's output as Iruka records").add_subparsers(
+        dest="convert_cmd", required=True)
+    lx = cv.add_parser("langextract", help="a LangExtract JSONL file (save_annotated_documents)")
+    lx.add_argument("--in", dest="inp", required=True, metavar="FILE")
+    lx.add_argument("--out", required=True)
+    lx.add_argument("--role", choices=["pred", "gold"], default="pred", help="gold keeps each document's text")
+    lx.add_argument("--name", default="text", help="text (default), none, or attr:KEY")
+    lx.add_argument("--intent-attr", metavar="KEY", help="the attribute that holds the intent")
+    lx.add_argument("--concept-attr", metavar="KEY", help="the attribute that holds concept ids")
+    lx.add_argument("--type", action="append", default=[], metavar="CLASS=TYPE",
+                    help="rename an extraction class; repeatable")
+    lx.set_defaults(fn=cmd_convert_langextract)
     return ap
 
 

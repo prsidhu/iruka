@@ -42,6 +42,24 @@ How a span is located:
 3. If that fails, the fact is **ungrounded**. An ungrounded prediction never matches and is a
    `fabrication/ungrounded`. An ungrounded *gold* fact is a problem in your gold: `iruka check` fails on it.
 
+## Converting from LangExtract
+
+`iruka convert langextract --in FILE --out FILE` reads the JSONL that LangExtract's
+`save_annotated_documents` writes and writes Iruka records.
+
+| Flag | Does |
+|---|---|
+| `--role pred` (default) or `gold` | `gold` keeps each document's `text` |
+| `--name text` (default), `none`, `attr:KEY` | the fact's name: the extracted text, nothing, or one attribute |
+| `--intent-attr KEY` | the attribute that holds the intent |
+| `--concept-attr KEY` | the attribute that holds one concept id or a list |
+| `--type CLASS=TYPE` | rename an extraction class; repeatable |
+
+`extraction_class` becomes `type`, `extraction_text` becomes `span`, and `char_interval` becomes
+`offsets`. An extraction with no interval keeps its span and has no offsets, so the scorer looks for
+the text itself. Attributes not used by a flag pass through as `attributes`. stdout reports counts only.
+Example: [examples/langextract](../examples/langextract/).
+
 ## Domain config
 
 ```jsonc
@@ -164,5 +182,6 @@ A domain can have several vocabularies. Each type uses the first one that applie
 | `attributes` | non-strict attributes: gold coverage and field recall |
 | `cost` | cost per 1,000 documents and mean usage |
 | `hygiene` | missing documents, ungrounded facts, invalid types, duplicate records |
+| `resample` | per-document counts (`gold`, `pred`, `strict_tp`, `located`) in gold order, no ids; `compare` resamples them |
 
 Read `hygiene` first. A surprising score is often a join problem.

@@ -11,3 +11,8 @@ out/
 *.detail.jsonl
 review-sheet.csv
 review-key.json
+
+# The BC5CDR case downloads its corpus; the gold file holds abstracts and is rebuilt by build.py
+examples/bc5cdr/data/
+examples/bc5cdr/gold.jsonl
+examples/bc5cdr/out/
