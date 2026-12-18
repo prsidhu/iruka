@@ -16,3 +16,6 @@ review-key.json
 examples/bc5cdr/data/
 examples/bc5cdr/gold.jsonl
 examples/bc5cdr/out/
+
+# Local assistant instructions
+CLAUDE.md

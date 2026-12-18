@@ -87,7 +87,8 @@ each project's README in December 2026, not from running them.
 ## Quickstart
 
 ```bash
-pip install -e .            # from a clone; no dependencies
+git clone https://github.com/prsidhu/iruka && cd iruka
+pip install -e .            # no dependencies
 
 cd examples/dental
 iruka check  --domain domain.json --gold gold.jsonl
@@ -295,6 +296,9 @@ python examples/dental/make_demo.py   # rebuild the demo data
 
 The demo's ruler digest is pinned in the tests, so a change to a scoring default fails CI until
 `SCORER_VERSION` is bumped and the digest re-pinned. The repo is held to its own rule.
+
+The rules for a change are in [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see
+[SECURITY.md](SECURITY.md).
 
 ## License
 
