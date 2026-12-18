@@ -49,7 +49,7 @@ abstracts of BC5CDR, a public corpus of chemicals and diseases.
 Five and a half points of strict F1 (95% interval 4.7 to 6.4) were wording. The ruler also changes
 how far apart two models look: a small open model trails Haiku by 6.9 points when names are compared
 as written and by 10.0 with the vocabulary. The predictions, the scorecards and the steps to rebuild
-them are in [examples/bc5cdr](examples/bc5cdr/).
+them are in [examples/bc5cdr](https://github.com/prsidhu/iruka/tree/main/examples/bc5cdr/).
 
 ## What Iruka is, and is not
 
@@ -87,10 +87,9 @@ each project's README in December 2026, not from running them.
 ## Quickstart
 
 ```bash
-git clone https://github.com/prsidhu/iruka && cd iruka
-pip install -e .            # no dependencies
+pip install iruka-eval      # no dependencies; the command is `iruka`
 
-cd examples/dental
+git clone https://github.com/prsidhu/iruka && cd iruka/examples/dental   # the demo files
 iruka check  --domain domain.json --gold gold.jsonl
 iruka score  --domain domain.json --gold gold.jsonl --pred pred.hosted-large.jsonl \
              --label hosted-large --lock iruka.lock.json --out-dir out/hosted-large
@@ -115,7 +114,7 @@ demo has ten documents, so `compare` also prints that the interval is rough.)
 
 The small model is sixty times cheaper and thirteen points behind on strict F1. That is not the
 reason it can't ship. It can't ship because it turned an allergy into "no allergy", and the scorecard
-says so on its own line. (All demo data is invented. See [examples/dental](examples/dental/).)
+says so on its own line. (All demo data is invented. See [examples/dental](https://github.com/prsidhu/iruka/tree/main/examples/dental/).)
 
 From Python:
 
@@ -128,7 +127,7 @@ card["headline"]["strict_f1"]
 
 ### Inputs
 
-Two JSONL files, one record per document. Full reference: [docs/data-format.md](docs/data-format.md).
+Two JSONL files, one record per document. Full reference: [docs/data-format.md](https://github.com/prsidhu/iruka/blob/main/docs/data-format.md).
 
 ```jsonc
 // gold.jsonl
@@ -151,7 +150,7 @@ Two JSONL files, one record per document. Full reference: [docs/data-format.md](
 ## Core concepts
 
 Anyone can write an F1. These are the decisions underneath it. Longer version, with the reasoning:
-[docs/concepts.md](docs/concepts.md).
+[docs/concepts.md](https://github.com/prsidhu/iruka/blob/main/docs/concepts.md).
 
 **Matching.** A predicted fact and a gold fact are a candidate pair when they have the same type and
 their spans overlap by at least τ (default 0.5) of the *shorter* span, so a tight span inside a
@@ -244,9 +243,9 @@ Everything domain-specific is one JSON file. Nothing in the scorer knows about t
 5. Optionally declare `safety` rules and gates, and a `pricing` table.
 6. `iruka check`, then `iruka freeze`.
 
-[examples/invoices](examples/invoices/) is the same scorer on invoices, with no intents and no
-safety block. [examples/bc5cdr](examples/bc5cdr/) is a public corpus with real model output.
-Config reference: [docs/data-format.md](docs/data-format.md).
+[examples/invoices](https://github.com/prsidhu/iruka/tree/main/examples/invoices/) is the same scorer on invoices, with no intents and no
+safety block. [examples/bc5cdr](https://github.com/prsidhu/iruka/tree/main/examples/bc5cdr/) is a public corpus with real model output.
+Config reference: [docs/data-format.md](https://github.com/prsidhu/iruka/blob/main/docs/data-format.md).
 
 ### Already using LangExtract?
 
@@ -258,7 +257,7 @@ iruka convert langextract --in extraction_results.jsonl --out pred.jsonl --inten
 iruka score --domain domain.json --gold gold.jsonl --pred pred.jsonl
 ```
 
-Worked example: [examples/langextract](examples/langextract/).
+Worked example: [examples/langextract](https://github.com/prsidhu/iruka/tree/main/examples/langextract/).
 
 ## FAQ and design decisions
 
@@ -285,7 +284,7 @@ interval is the same on every run.
 **A gate says "not evaluable".** There was nothing to measure (no critical gold facts, say). That is
 reported as neither pass nor fail.
 
-More: [docs/design-decisions.md](docs/design-decisions.md).
+More: [docs/design-decisions.md](https://github.com/prsidhu/iruka/blob/main/docs/design-decisions.md).
 
 ## Development
 
@@ -297,9 +296,9 @@ python examples/dental/make_demo.py   # rebuild the demo data
 The demo's ruler digest is pinned in the tests, so a change to a scoring default fails CI until
 `SCORER_VERSION` is bumped and the digest re-pinned. The repo is held to its own rule.
 
-The rules for a change are in [CONTRIBUTING.md](CONTRIBUTING.md). To report a security problem, see
-[SECURITY.md](SECURITY.md).
+The rules for a change are in [CONTRIBUTING.md](https://github.com/prsidhu/iruka/blob/main/CONTRIBUTING.md). To report a security problem, see
+[SECURITY.md](https://github.com/prsidhu/iruka/blob/main/SECURITY.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/prsidhu/iruka/blob/main/LICENSE).

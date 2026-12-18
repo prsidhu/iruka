@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased) — scorer 1.2.0
+## 0.1.0 (2026-12-17) — scorer 1.2.0
 
 First cut.
 
